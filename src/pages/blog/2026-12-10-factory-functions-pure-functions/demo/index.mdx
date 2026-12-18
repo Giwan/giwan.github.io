@@ -1,0 +1,58 @@
+---
+layout: "../../../../layouts/BlogArticle.astro"
+title: "Basket Logic Demo: Live Tests, Timeline, and Source"
+description: "An interactive companion to the factory functions article: race two requests, force a failure, watch the pure transitions, and download the tested source files."
+createdDate: "2026-12-11"
+status: "draft"
+readTime: 4
+tags: ["Clean Code", "Software Architecture", "React", "TS", "Code Review"]
+category: "Technology"
+---
+
+import BasketDemo from "./_BasketDemo";
+
+This is the working companion to [Factory Functions and Pure Functions Reduce Bug Surface
+Area](/blog/2026-12-10-factory-functions-pure-functions/). The article argues that separating
+server truth from optimistic deltas makes a whole class of bugs unrepresentable. Here you can
+try it: every button applies the exact pure transitions from the article, and the panels below
+show the state, the transition log, and two charts updating together. The test panel runs the
+same scenarios as the real Jest suite. They run in your browser, against the same module.
+
+<BasketDemo client:load />
+
+## Things worth trying
+
+1. **Add bananas, then milk, with instant responses.** The badge counts units (`totalItems`), not
+   keys, so two bananas and one milk read as three.
+2. **Switch to slow responses, then "Race two banana adds".** Two deltas are pending at once.
+   When the first response arrives the display stays at 2. One delta is released, not all of
+   them. Deleting the whole pending entry, as the original refactor did, would drop it to 1.
+3. **Check "Fail next response" and add milk while a banana request is in flight.** The failed
+   add records an error and releases only its own delta. The confirmed bananas are never rolled
+   back, because there is no stale snapshot to restore.
+
+The controls stop accepting adds at the 99-unit cap; the guard is the pure `canAdd` read, which
+also fixes the original off-by-one.
+
+## Reading the panels
+
+The **state** table shows `confirmed` (server truth) and `pending` (in-flight deltas) separately,
+plus the displayed quantity their sum produces. The **transition log** names each controller
+call in the order it happened. The **timeline** plots displayed quantity per product as a step
+line, with an accent marker where a request failed. The **stacked bars** split each product into
+confirmed and pending units, so you can see how much of what you are looking at is still a guess.
+
+The test panel is not a screenshot. It imports `_basket.scenarios.ts`, the same table that
+`basket.test.ts` consumes with `test.each`. If a scenario fails in the browser, it fails in Jest.
+
+## Download the code
+
+These files are served directly from the source the demo imports and the tests run, so they
+cannot drift from what you just used:
+
+- <a href="./basket" download="basket.ts">basket.ts</a>: transitions, read helpers, controller, orchestration
+- <a href="./scenarios" download="basket.scenarios.ts">basket.scenarios.ts</a>: shared scenario table
+- <a href="./basket-test" download="basket.test.ts">basket.test.ts</a>: the Jest suite
+- <a href="./readme" download="README.md">README.md</a>: how to run the tests locally
+
+Back to [the article](/blog/2026-12-10-factory-functions-pure-functions/).

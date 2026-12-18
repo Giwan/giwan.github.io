@@ -14,6 +14,8 @@ directory:
   Scripts for running, testing, and building the project.
 - [**Coding Guidelines**](file:///Users/giwan/Projects/blog-astro-github/agent-docs/guidelines.md):
   Best practices for Astro, React, styling, and TypeScript.
+- [**Article Demos**](file:///Users/giwan/Projects/blog-astro-github/agent-docs/article-demos.md):
+  Rules for companion demos, runnable code, tests, and charts.
 - [**Agent Protocol**](file:///Users/giwan/Projects/blog-astro-github/agent-docs/protocol.md):
   The systematic approach agents must take for every task.
 

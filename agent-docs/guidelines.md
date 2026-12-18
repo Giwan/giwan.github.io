@@ -44,3 +44,6 @@ Standardized practices for code quality and maintainability.
 2. **Validation**:
    - Run `npm run validate:blog-seo` before publishing to ensure compliance with
      SEO and structural standards.
+3. **Companion demos**: Any runnable demo, test panel, or chart that accompanies
+   an article must follow [article-demos.md](./article-demos.md). Its own code
+   must practice the principles the article advocates.
