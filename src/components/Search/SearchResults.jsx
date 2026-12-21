@@ -74,7 +74,7 @@ const ResultItem = ({ result }) => (
     <Card className={STYLES.RESULT_CARD}>
         <CardContent className="p-6">
             <a 
-                href={`/blog/${result.id}`} 
+                href={`/blog/${result.id}/`} 
                 className="focus-editorial block group"
                 aria-label={`Read article: ${result.title}`}
             >

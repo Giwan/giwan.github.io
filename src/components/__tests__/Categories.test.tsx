@@ -26,8 +26,18 @@ describe('Categories Component', () => {
 
     newCategories.forEach(category => {
       const link = screen.getByRole('link', { name: new RegExp(category, 'i') });
-      expect(link).toHaveAttribute('href', `/tools/${category}`);
+      expect(link).toHaveAttribute('href', `/tools/${category}/`);
     });
+  });
+
+  it('links to the trailing-slash URL of every category', () => {
+    render(<Categories {...defaultProps} />);
+
+    const links = screen.getAllByRole('link');
+
+    expect(links.map((link) => link.getAttribute('href'))).toEqual(
+      categoriesList.map((category) => `/tools/${category}/`)
+    );
   });
 
   it('shows correct visual feedback for selected category', () => {

@@ -12,7 +12,7 @@ const CategoryItem = ({ c, selectedCategory }: TProps) => {
     return (
         <li>
             <a
-                href={`/tools/${c}`}
+                href={`/tools/${c}/`}
                 aria-current={isSelected ? "page" : undefined}
                 className={cn(
                     "focus-editorial inline-flex h-9 items-center rounded-none border px-4 text-[11px] font-bold uppercase tracking-widest transition-colors",

@@ -17,6 +17,12 @@ const SearchQuery = function ({ handleSearch }) {
     const [modifierKey, setModifierKey] = useState("⌘");
     const inputRef = useRef(null);
 
+    // Focus the field as soon as the search page mounts so typing can start
+    // immediately, without reaching for the mouse or the keyboard shortcut.
+    useEffect(() => {
+        inputRef.current?.focus();
+    }, []);
+
     // Sync input value and trigger search when URL query param changes
     useEffect(() => {
         if (queryValue === undefined) return;

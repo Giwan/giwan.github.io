@@ -6,7 +6,7 @@ const SearchResultItem = function ({ result }) {
             <Card className="hover:bg-muted/50 transition-colors">
                 <CardContent className="p-4">
                     <a
-                        href={`/blog/${result.id}`}
+                        href={`/blog/${result.id}/`}
                         alt={result.title}
                         className="block hover:no-underline"
                     >
