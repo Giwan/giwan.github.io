@@ -1,5 +1,5 @@
 ---
-description: "Deploy and test the project directly from the remote server."
+description: "Deploy and test the React SPA and serverless function from the previous post on Netlify, then verify the live endpoint from the remote server."
 title: "Deploy a React SPA with serverless functions to Netlify"
 
 createdDate: "2020-10-08"
@@ -58,3 +58,7 @@ The `netlify.toml` allows for this configuration:
 ```
 
 The **`[build]` section** is important. I if `base = "/"` is not configured, it will fail.
+
+## Verify the live function
+
+Call the deployed endpoint directly with `curl` or a browser. A 200 response with the expected JSON means the function is wired to the route correctly. A 404 usually means the `functions` path in `netlify.toml` does not match the folder you deployed, or the client-side redirect is missing. Keep the [Netlify redirects reference](https://docs.netlify.com/routing/redirects/) open while checking, since the rewrite is what lets `/admin` reach the client router.

@@ -1,5 +1,5 @@
 ---
-description: Running in Docker requires special considerations in the front-end. It should dynamically retrieve the backend end-point. For multiple environments, the same docker image could be used while moving from TST to ACC for example.
+description: "Serve a React app from Express in Docker while discovering the backend API host at runtime, so one image works across test, acceptance and production."
 
 title: "React App Served by Express in Docker"
 
@@ -12,7 +12,7 @@ layout: "../../../layouts/BlogArticle.astro"
 author: "Giwan Persaud"
 ---
 
-import Boxes from "./_Boxes.jsx";
+import Boxes from "./_Boxes.tsx";
 
 Running in Docker requires special considerations in the front-end. It should dynamically retrieve the backend end-point. For multiple environments, the same docker image could be used while moving from TST to ACC for example.
 Build a Docker container and the static assets are fixed.
@@ -163,7 +163,7 @@ That server, A node / express server, can be used to provide the **`apiHost`** t
 2. The container receives and passes the environment variables on to the express server
 3. The express server passes that variable to the front-end
 
-<Boxes />
+<Boxes client:visible />
 
 ```bash
 ## run docker image with environment variables

@@ -1,0 +1,36 @@
+---
+layout: "../../../../layouts/BlogArticle.astro"
+title: "Modulo Demo: Remainder vs Modulo, Step by Step"
+description: "An interactive companion to the modulo arithmetic article: negative dividends, wrap-around slots, and pure helper results side by side."
+createdDate: "2026-11-19"
+status: "draft"
+readTime: 4
+tags: ["JavaScript", "Math", "TS", "Clean Code"]
+categories: ["Technology"]
+---
+
+import ModuloDemo from "./_ModuloDemo";
+
+This is the working companion to [Modulo Arithmetic in JavaScript](/blog/2026-11-18-modulo-arithmetic/). Every number below comes from the same pure helpers the article describes. The highlighted slot is mathematical modulo; the muted slot is what JavaScript's `%` returned before the correction.
+
+<ModuloDemo client:load />
+
+## Things worth trying
+
+1. **Set 17 divided by 5.** The remainder and the modulo agree, so the two slots coincide and the steps panel says "Already in range".
+2. **Check "Make dividend negative" with 7 divided by 5.** JavaScript returns `-2`; modulo returns `3`. The steps panel shows the extra divisor addition that moves the value into `[0, 5)`, and the two slots separate.
+3. **Try a divisor of 1.** Every value wraps to slot 0, and `isMultipleOf` is always true — a useful sanity check on `mod`.
+
+The visualization has `role="img"` with a text description and a visually hidden table with one row per slot, so the data it draws is also available to a screen reader.
+
+## Download the code
+
+These files are served from the source the demo imports and the tests run, so they cannot drift from what you just used:
+
+- <a href="./modulo" download="modulo.ts">modulo.ts</a>: pure modulo, remainder, wrap, distribute, normalise, and gcd helpers
+- <a href="./modulo-test" download="modulo.test.ts">modulo.test.ts</a>: the Jest suite
+- <a href="./visual-data" download="visualData.ts">visualData.ts</a>: pure derivations for the demo view
+- <a href="./visual-data-test" download="visualData.test.ts">visualData.test.ts</a>: tests for those derivations
+- <a href="./readme" download="README.md">README.md</a>: how to run the tests locally
+
+Back to [the article](/blog/2026-11-18-modulo-arithmetic/).

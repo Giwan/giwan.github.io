@@ -21,6 +21,11 @@ const SEO_LIMITS = {
 
 const REQUIRED_FRONTMATTER = ['title', 'description', 'pubDate', 'status', 'readTime'];
 
+// URL permanence beats a cosmetic format fix. These slugs predate the
+// YYYY-MM-DD convention and must keep their published URLs — see
+// agent-docs/editorial-design-seo.md.
+const LEGACY_SLUGS = new Set(['2020-1-16-css-grid']);
+
 // --- Types & Constants ---
 
 /**
@@ -116,7 +121,7 @@ const extractImages = (content) => {
  * @returns {ValidationResult}
  */
 const checkSlugFormat = ({ slug }) => {
-  const isValid = /^\d{4}-\d{2}-\d{2}-[\w-]+$/.test(slug);
+  const isValid = LEGACY_SLUGS.has(slug) || /^\d{4}-\d{2}-\d{2}-[\w-]+$/.test(slug);
   return {
     errors: isValid ? [] : [`Invalid slug format: "${slug}". Expected YYYY-MM-DD-slug`],
     warnings: []

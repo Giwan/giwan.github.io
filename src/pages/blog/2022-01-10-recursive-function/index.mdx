@@ -1,6 +1,6 @@
 ---
 description: "Loop over an array with a recursive function. In this case the array entry has a URL that should be validated before moving on to the next"
-title: "Recursive JS function"
+title: "Recursive JavaScript Functions: Validating URLs in a List"
 
 createdDate: "2022-01-10"
 published: "2022-01-10"
@@ -11,7 +11,13 @@ layout: "../../../layouts/BlogArticle.astro"
 ---
 
 Validating a long list of websites can take a lot of time. In addition, it's not clear how much time is required to load the details of a given site.
-This simple post, looks at the approach taken to solve the issue.
+This simple post, looks at the approach taken to solve the issue. See [MDN's functions guide](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions) for the recursion basics behind it.
+
+> Prefer [the interactive demo](/blog/2022-01-10-recursive-function/demo/)?
+> Toggle between the recursive walk and its loop equivalent, watch the call
+> trace, and run the same scenarios as the Jest suite in your browser.
+
+## Starting with a recursive walk
 
 Starting with a list of sites to validate, each site is checked individually.
 Let's first look at a basic recursion example. It takes a starting index and an array.

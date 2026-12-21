@@ -1,0 +1,19 @@
+---
+import { Image } from 'astro:assets';
+import radar from './_radar.png';
+---
+
+<figure class="not-prose my-8 font-sans">
+  <Image
+    src={radar}
+    alt="A radar screen on a black background: a thin green circle with a green sweep wedge rotating from its centre dot."
+    width={600}
+    height={600}
+    loading="lazy"
+    decoding="async"
+    class="mx-auto h-auto w-full max-w-[600px] rounded-none border border-border bg-background"
+  />
+  <figcaption class="mt-2 text-center text-xs text-muted-foreground">
+    The finished animation — a green sweep rotating inside a fixed canvas.
+  </figcaption>
+</figure>

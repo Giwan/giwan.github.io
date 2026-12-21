@@ -1,7 +1,7 @@
 ---
-description: "The uncanny valley is time needed for browsers to process JS code and build your application"
+description: "The uncanny valley is the pause while a browser parses JavaScript before a single-page app is interactive. See why bundles hurt UX and how code splitting helps."
 
-title: "JavaScript's Uncanny Valley"
+title: "JavaScript's Uncanny Valley: Why Large Bundles Slow Down SPAs"
 
 createdDate: "2020-09-25"
 published: "2020-09-25"
@@ -47,6 +47,6 @@ Should the user click on it, it's downloaded and made available. That download t
 
 With server side rendering the browser **first** receives static HTML. This initial page is **not** interactive on a SPA. To make it interactive, the JS needs to be executed. This allows all the buttons, links etc. to actually trigger the functions defined in the SPA's JS code. Hydration refers to this last step where the static HTML page receives that last bit it needs to make the page interactive.
 
-Hydration can be fast but obviously it depends on the size of your JS bundle. If there is a large amount of JavaScript to download _and_ process, then the user will **not** be able to interact with your app.
+Hydration can be fast but obviously it depends on the size of your JS bundle. If there is a large amount of JavaScript to download _and_ process, then the user will **not** be able to interact with your app. In React this step is handled by [hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot), which attaches listeners to markup that is already on the page.
 
 On newer machines this is not as easy to spot to the untrained eye. And yes, there are devs out there who are blind to this. On older machines with a lesser CPU one quickly notices that it should not take this long to load a simple app.

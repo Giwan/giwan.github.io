@@ -1,5 +1,5 @@
 ---
-description: After setting up a basic ElectronJS, this article discusses the preload.js script. It's used to communicate between the main electron process and the unsafe renderer process. The latter is not allowed to access the fs API for security reasons.
+description: "After a basic ElectronJS setup, use preload.js to bridge renderer and main processes. The browser cannot touch the fs API, so file saving belongs in main."
 
 title: "Electron's main and renderer process communication"
 

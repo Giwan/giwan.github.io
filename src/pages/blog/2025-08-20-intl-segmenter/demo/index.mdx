@@ -1,0 +1,49 @@
+---
+layout: "../../../../layouts/BlogArticle.astro"
+title: "Intl.Segmenter Demo: Quotes, Locales, and Abbreviations"
+description: "An interactive companion to the Intl.Segmenter article: segment the article's quoted dialogue, switch locales, and test the pure abbreviation helpers."
+createdDate: "2025-08-21"
+status: "draft"
+readTime: 3
+tags: ["javascript", "i18n", "webdev", "text-processing"]
+categories: ["Technology"]
+---
+
+import Demo from "./_SegmentDemo";
+
+Prefer the article? [Back to the article](/blog/2025-08-20-intl-segmenter/).
+
+This is the working companion to [Sentence Segmentation with JavaScript's
+Intl.Segmenter](/blog/2025-08-20-intl-segmenter/). The article replaced a
+rule-based splitter that choked on quoted dialogue with a locale-aware factory.
+Here you can try that claim yourself: edit the text, switch the locale, and watch
+the rows and stats derive from the exact module the Jest suite imports.
+
+<Demo client:load />
+
+## Things worth trying
+
+1. **Keep the quoted dialogue.** The starting text is the `"Art history." She
+   smiled.` example from the article. `Intl.Segmenter` keeps the quoted sentence
+   whole — the case where the old `sbd` library failed.
+2. **Switch the locale to Japanese.** The article notes that segmentation is
+   locale-sensitive and handles complex scripts. Changing the locale configures
+   the factory once; every row below is recomputed from that same segmenter.
+3. **Test the abbreviation helper.** Replace the text with `Dr. Smith arrived.
+   He smiled.` and toggle **Protect abbreviations**. The pure helper hides the
+   period in `Dr.` before segmenting and restores it afterwards, so it is never
+   mistaken for a boundary.
+4. **Clear the text.** Empty input is a valid case, not an error: it returns no
+   segments and the panel shows an editorial note instead of a destructive
+   warning.
+
+## Download the code
+
+These files are served from the same source the demo imports and the tests run,
+so they cannot drift from what you just used:
+
+- <a href="./segment" download="segment.ts">segment.ts</a>: the locale factory, pure segmentation and stats helpers, and abbreviation workarounds
+- <a href="./segment-test" download="segment.test.ts">segment.test.ts</a>: the table-driven Jest suite
+- <a href="./readme" download="README.md">README.md</a>: how to run the tests locally
+
+Back to [the article](/blog/2025-08-20-intl-segmenter/).

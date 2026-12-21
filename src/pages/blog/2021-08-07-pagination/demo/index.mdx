@@ -1,0 +1,49 @@
+---
+layout: "../../../../layouts/BlogArticle.astro"
+title: "Pagination Demo: One Pure Window, Live Controls, and Source"
+description: "An interactive companion to the pagination component article: set the total and current pages, watch the five-page window and ellipses move, inspect the state table, and download the tested source."
+createdDate: "2026-12-18"
+status: "draft"
+readTime: 3
+tags: ["React", "TypeScript", "Accessibility", "Clean Code"]
+categories: ["Technology"]
+---
+
+import PaginationDemo from "./_PaginationDemo";
+
+This is the working companion to [Pagination component in React](/blog/2021-08-07-pagination/). The article
+derives a five-button window with a chain of `isValid` checks. Here the same window comes from one pure
+`describePages(current, total, siblings)` call: the nav, the status line, and both tables read that single
+result, so they cannot disagree.
+
+<PaginationDemo client:load />
+
+## Things worth trying
+
+1. **Set total pages to 1, then to 0.** A single page shows just `1` with every arrow disabled. Zero pages
+   shows no page buttons at all and reports that there is nothing to paginate.
+2. **Walk from page 1 to page 10 with total pages at 10.** The window starts at `1 2 3 4 5`, slides through
+   centred ranges like `3 4 5 6 7`, and ends at `6 7 8 9 10`. First and previous stay disabled at the start;
+   next and last stay disabled at the end.
+3. **Jump to page 5 of 20.** The window is centred and both ellipses appear. The hidden page-model table names
+   each visible page as before, current, or after.
+4. **Type a current page past the total, or a decimal.** The nav empties, the arrows disable, and an editorial
+   alert explains exactly which rule broke. Nothing throws.
+
+## Reading the panels
+
+The **state** table is the `PageSummary` object the pure helper returned: visible pages, both ellipsis flags,
+and the two navigation guards. The live status line above the nav is derived from that same object. A screen
+reader also gets a visually hidden table describing each visible page's position, plus `aria-current="page"`
+on the active page.
+
+## Download the code
+
+These files are served straight from the source the demo imports and Jest runs, so they cannot drift from
+what you just used:
+
+- <a href="./page-numbers" download="pageNumbers.ts">pageNumbers.ts</a>: the pure window, guards, and summary model
+- <a href="./page-numbers-test" download="pageNumbers.test.ts">pageNumbers.test.ts</a>: the Jest suite
+- <a href="./readme" download="README.md">README.md</a>: how to run the tests locally
+
+Back to [the article](/blog/2021-08-07-pagination/).

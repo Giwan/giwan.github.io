@@ -2,10 +2,10 @@
 title: "The Agent Standard Wars: Comparing Developer Platforms for the LLM Era"
 description: "From AGENTS.md to MCP and Skills.sh, the LLM dev ecosystem is fragmenting. We compare leading platforms, pricing, and protocols to help you choose your stack."
 createdDate: "2026-03-05"
-published: true
+published: "2026-03-05"
 status: "published"
 pubDate: "2026-03-05"
-readTime: "12 min read"
+readTime: 12
 layout: "../../../layouts/BlogArticle.astro"
 categories: ["AI", "Development", "Tools"]
 tags: ["LLM", "Agents", "Cursor", "Windsurf", "Claude Code", "MCP", "Mistral", "Gemini"]

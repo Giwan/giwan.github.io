@@ -5,10 +5,10 @@ description: "Separating pure state transitions from factory orchestration shrin
 pubDate: "2026-12-10"
 createdDate: "2026-12-10"
 status: "published"
-published: true
+published: "2026-12-10"
 readTime: 7
 tags: ["Clean Code", "Software Architecture", "React", "TS", "Code Review"]
-category: "Technology"
+categories: ["Technology"]
 ---
 
 A pull request adds a feature: shoppers can add products to a basket from a
@@ -84,14 +84,14 @@ snapshot taken before the optimistic update.
 
 **The client and the server disagree, silently.**
 
-The bugs are _symptoms_. It migth seem that a good review should catch these,
+The bugs are _symptoms_. It might seem that a good review should catch these,
 however the way the code is written requires the developer to mentally trace
 every possible path to ensure there are none. That's unnecessary cognitive load.
 
 That's a setup for failure.
 
 It's a **large bug surface area**. One that can easily be reduced. The
-techniques were already known but I beleive AI makes it easier to write this
+techniques were already known but I believe AI makes it easier to write this
 kind of code on a daily basis. In the past it was harder to make that case. When
 suggesting refactoring a component like this, it's easy to get pushback:
 
@@ -102,7 +102,7 @@ restructure the code when there are deadlines was a tough sell.
 
 What's my suggestion? Two simple patterns from **Functional programming** shrink
 that surface: pure functions and factory functions. Most teams underuse them.
-With AI I think we aught to double down on these. They allow for much more
+With AI I think we ought to double down on these. They allow for much more
 contained unit testing where requirements can also be written as code with TDD.
 
 ## Separate the concerns the state was conflating

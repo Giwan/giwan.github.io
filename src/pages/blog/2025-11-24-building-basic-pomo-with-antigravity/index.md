@@ -1,6 +1,6 @@
 ---
 title: "Building Basic Pomodoro with Antigravity"
-description: "A quick look at building the basic-pomo project using the Antigravity IDE."
+description: "Build a pomodoro PWA with Google's Antigravity IDE and SolidJS. See how a standalone app stays fast and works offline, plus where the IDE helped and struggled."
 createdDate: "2025-11-24"
 published: "2025-11-24"
 status: "published"

@@ -1,6 +1,6 @@
 ---
 title: "Debugging with Visual Studio Code"
-description: "How debugging works with visual studio code. It's especially useful when debugging server side projects like NodeJS. Set breakpoint in the editor while developing."
+description: "Learn to debug with Visual Studio Code: set breakpoints, attach to a running Chrome process, and use conditional breakpoints in server-side NodeJS projects."
 createdDate: "2018-01-23"
 published: "2018-01-23"
 status: "published"
@@ -59,6 +59,10 @@ Pause execution directly in VSCode.
 
 Con:
 The source maps need to be setup correctly or you might get confusing output
+
+## What to check when a breakpoint does not hit
+
+If execution never stops, check three things in order. First, confirm that `webRoot` in `launch.json` points at the folder actually served to the browser — with a bundler this is often `dist` or `build`, not the source folder. Second, open the Sources panel and verify that sourcemaps resolve back to your original `.js` or `.tsx` files; clicking a mapped file there should show the code you recognise. Third, make sure the front-end was started before you pressed play, otherwise Chrome attaches to a page that has already finished loading. A wrong `webRoot` is the cause in most cases.
 
 ## Resources
 

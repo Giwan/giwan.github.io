@@ -1,5 +1,5 @@
 ---
-description: "Breakpoints are great but seem to be troublesome in some cases"
+description: "Browser breakpoints are powerful but can fail in create-react-app. See how hot module reloading makes them catch sporadically and what to check next."
 title: "Browser debugging with breakpoints (React)"
 
 createdDate: "2020-10-15"
@@ -36,3 +36,15 @@ There is an active thread on GitHub about this:
 https://github.com/facebook/create-react-app/issues/6074
 
 The problem, it seems is related to the way that Chrome handles **hot module reloading (HMR)**. Why this is not an issue in Firefox though?
+
+## A checklist when breakpoints misbehave
+
+Before blaming the framework, work through the small things that silently invalidate a breakpoint:
+
+1. Open DevTools **before** navigating to the page, so early module evaluation is observable.
+2. Add one `debugger` statement. If that stops reliably, the issue is breakpoint binding rather than execution.
+3. Disable the cache in DevTools and confirm the source map points at the file you are editing.
+4. Try the same breakpoint in Firefox. If it stops there, the problem is Chrome-specific and not in your code.
+5. Check the [Chrome DevTools debugging guide](https://developer.chrome.com/docs/devtools/javascript) for source-map and ignore-list settings.
+
+Each step removes one variable. In my case HMR remained the culprit, but ruling out the others made that conclusion trustworthy.

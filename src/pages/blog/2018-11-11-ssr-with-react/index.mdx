@@ -11,7 +11,7 @@ readTime: 2
 layout: "../../../layouts/BlogArticle.astro"
 ---
 
-Mytoori.com's front-end is built with React as a single page application (SPA). Typically these do not play nice with web crawlers from google or bing. This can be seen in the network tab of dev tools. The first response would look like this.
+Mytoori.com's front-end is built with React as a single page application (SPA). Typically these do not play nice with web crawlers from google or bing. This can be seen in the network tab of dev tools. The first response would look like this. The [React server rendering guide](https://react.dev/reference/react-dom/server) describes the APIs used later in this post.
 
 ```html
 <!-- first response from https://mytoori.com/ -->
@@ -276,7 +276,7 @@ Now that the client, web-crawler or web-browser, has the html it needs, the Java
 
 The SPA can be read but is not interactive. If the user were to click an element with an `onClick` event nothing would happen.
 
-Once the JavaScript bundle has been downloaded, the hydrating step can take place. Effectively this makes the server rendered application **interactive** for the end-user.
+Once the JavaScript bundle has been downloaded, the hydrating step can take place. Effectively this makes the server rendered application **interactive** for the end-user. React calls this step [hydrateRoot](https://react.dev/reference/react-dom/client/hydrateRoot): it attaches event handlers to the HTML that was already sent instead of rebuilding the DOM from scratch.
 
 ```js
 // --- index.js

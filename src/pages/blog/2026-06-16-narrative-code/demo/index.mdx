@@ -1,0 +1,34 @@
+---
+layout: "../../../../layouts/BlogArticle.astro"
+title: "Narrative Code Demo: A Discount Story You Can Run"
+description: "An interactive companion to the narrative code article: change the cart, read the pure transition log, and download the tested domain module."
+createdDate: "2026-06-17"
+status: "draft"
+readTime: 4
+tags: ["Clean Code", "Software Architecture", "React", "TS"]
+categories: ["Technology"]
+---
+
+import DiscountDemo from "./_DiscountDemo";
+
+This is the working companion to [Narrative Coding & Decoupling Logic from Framework](/blog/2026-06-16-narrative-code/). The article argues that business logic should read like a story in a framework-free core. Here the discount story is exactly that: pure decisions, named transitions, and an audit sink injected at the boundary. Change an input and watch the log describe what happened.
+
+<DiscountDemo client:load />
+
+## Things worth trying
+
+1. **Check "Premium member" with a total of 200 and no categories.** The discount becomes $20.00 — the standard rate. Eligibility is one pure predicate; the rate is another.
+2. **Check "electronics".** The rate changes to 15% and the log records a `premium` transition. No component knows why the rate changed; the domain story decided.
+3. **Drop the total to 100 or uncheck "Premium member".** The discount returns to $0.00. There is no stale snapshot to restore because the transition only describes the new state.
+
+The log is announced with `role="log"`, and the domain table has a caption and scoped headers.
+
+## Download the code
+
+These files are served from the source the demo imports and the tests run, so they cannot drift from what you just used:
+
+- <a href="./discount" download="discount.ts">discount.ts</a>: the pure story, named transitions, controller, and audit factory
+- <a href="./discount-test" download="discount.test.ts">discount.test.ts</a>: the Jest suite
+- <a href="./readme" download="README.md">README.md</a>: how to run the tests locally
+
+Back to [the article](/blog/2026-06-16-narrative-code/).

@@ -1,6 +1,6 @@
 ---
 title: "Note-Taking Tools for Web Developers in 2025"
-description: "A developer-focused guide to the best note-taking tools for technical documentation, code snippets, project planning, and knowledge management. Find your perfect coding companion."
+description: "A developer guide to note-taking tools for code snippets, technical docs, and planning. Compare Obsidian, VS Code with Foam, and Notion to find the right fit."
 createdDate: "2025-08-27"
 published: "2025-08-27"
 status: "published"
@@ -9,7 +9,7 @@ readTime: 10
 layout: "../../../layouts/BlogArticle.astro"
 ---
 
-This developer-focused guide explores the best note-taking tools for web developers in 2025, covering everything from quick code snippet storage to comprehensive technical documentation systems.
+This developer-focused guide explores the best note-taking tools for web developers in 2025, covering everything from quick code snippet storage to comprehensive technical documentation systems. Start with [Obsidian](https://obsidian.md) if local, linked Markdown notes matter most.
 
 > **TL;DR**: For developers, I recommend starting with **Obsidian** for knowledge management, **VS Code + Foam** for code-integrated notes, or **Notion** for project management. Jump to any section below for detailed comparisons.
 

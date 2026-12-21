@@ -8,7 +8,7 @@ pubDate: "2026-01-13"
 readTime: 10
 layout: "../../../layouts/BlogArticle.astro"
 tags: ["AI", "Ecommerce", "UCP", "Agentic Commerce", "Standardization"]
-category: "Technology"
+categories: ["Technology"]
 ---
 
 The way we buy things is about to change. For a long time, online shopping meant

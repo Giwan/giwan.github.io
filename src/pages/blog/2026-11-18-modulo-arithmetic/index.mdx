@@ -1,0 +1,107 @@
+---
+layout: "../../../layouts/BlogArticle.astro"
+title: "Modulo Arithmetic in JavaScript: Remainder vs Modulo"
+description: "JavaScript's % is a remainder, not mathematical modulo. See how negatives differ and use pure helpers to wrap indexes, share work, and avoid off-by-one bugs."
+createdDate: "2026-11-18"
+pubDate: "2026-11-18"
+published: "2026-11-18"
+status: "published"
+readTime: 6
+tags: ["JavaScript", "Math", "TS", "Clean Code"]
+categories: ["Technology"]
+---
+
+Modulo shows up in small, practical places: cycling through a list, spreading work across workers, converting an angle back into a turn, deciding whether a number is even. In JavaScript it usually arrives as a single `%` character, which makes it easy to assume the operator is "modulo". It isn't, and the difference only appears when a negative number walks into the room.
+
+> Prefer [the interactive demo](/blog/2026-11-18-modulo-arithmetic/demo/)? Change the inputs, watch the remainder and the modulo separate for negatives, and download the tested helpers.
+
+## JavaScript's `%` is a remainder, not modulo
+
+The [remainder operator](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Remainder) divides and keeps what is left. The sign of the result follows the **dividend**, not the divisor:
+
+```ts
+17 % 5;  //  2
+-17 % 5; // -2
+17 % -5; //  2
+```
+
+All three results are valid remainders. Mathematical [modulo](https://en.wikipedia.org/wiki/Modulo_operation), used in number theory and in most wrap-around code, takes the sign of the divisor. With a positive divisor it always returns a value in `[0, divisor)`. That makes it safe as an array index.
+
+The two coincide for positive inputs, which is why the distinction hides until a negative input appears.
+
+## Negative numbers are where it shows
+
+Suppose a carousel lets the user step backwards from the first slide. The index becomes `-1`, and `-1 % 5` is `-1` — not a valid slot. The fix is one extra step: take the remainder, add the divisor, then take the remainder again.
+
+```ts
+export const remainder = (value: number, divisor: number): number =>
+  value === 0 ? 0 : value % divisor;
+
+export const mod = (value: number, divisor: number): number =>
+  (remainder(value, divisor) + divisor) % divisor;
+
+mod(-17, 5); // 3
+mod(-1, 5);  // 4
+```
+
+The `value === 0` guard avoids handing callers a signed zero: `-8 % 4` evaluates to `-0`, which looks wrong in a table even though it compares equal to zero. Normalising it to ordinary zero costs nothing and removes a class of confusing output.
+
+## Wrap an index without going out of range
+
+`wrapIndex` is `mod` with a name that says what the caller wants. It makes "previous slide" and "next slide" the same operation:
+
+```ts
+const wrapIndex = (index: number, length: number): number => mod(index, length);
+
+wrapIndex(-1, 5); // 4
+wrapIndex(5, 5);  // 0
+```
+
+This removes the usual pair of `if` branches at the ends of the list. There is no special case for "before the first" because there is no invalid state to handle: every integer maps into `[0, length)`.
+
+## Share work evenly with the leftover
+
+Dividing `total` items across `bucketCount` buckets is the same idea. Each bucket gets `floor(total / bucketCount)`; the remainder says how many buckets get one extra. Because `mod` is non-negative even when `total` is negative, the early buckets are chosen consistently.
+
+```ts
+const distributeEvenly = (total: number, bucketCount: number): number[] => {
+  const perBucket = Math.floor(total / bucketCount);
+  const leftover = mod(total, bucketCount);
+  return Array.from(
+    { length: bucketCount },
+    (_, index) => perBucket + (index < leftover ? 1 : 0),
+  );
+};
+
+distributeEvenly(17, 5); // [4, 4, 3, 3, 3]
+```
+
+No two buckets differ by more than one, and the extra items always go to the earliest buckets. That determinism matters when the same distribution has to be reproduced on a client and a server.
+
+## Normalise a range and compute a gcd
+
+`normalise(value, lower, upper)` wraps into an arbitrary half-open range by shifting `mod` with the lower bound. `gcd` uses `mod` at every step of Euclid's algorithm; using `mod` instead of `%` keeps the intermediate values non-negative, so the loop behaves the same for negative inputs.
+
+```ts
+const normalise = (value: number, lower: number, upper: number): number =>
+  lower + mod(value - lower, upper - lower);
+
+const gcd = (a: number, b: number): number => {
+  let larger = Math.abs(a);
+  let smaller = Math.abs(b);
+  while (smaller !== 0) {
+    const next = mod(larger, smaller);
+    larger = smaller;
+    smaller = next;
+  }
+  return larger;
+};
+```
+
+Both are pure: the same arguments always produce the same result, and neither reads a clock or touches an array outside its arguments.
+
+## Keep the helpers pure and test them
+
+Every function above is a value-in, value-out function with no React import, no global state, and no side effect. That makes the edge cases cheap to pin down with a table-driven test: positive and negative dividends, a divisor of one, exact multiples (including the signed-zero case), and invalid divisors. A test that asserts `wrapIndex(-1, 5) === 4` encodes the requirement directly; a test that asserts `-1 % 5 === -1` would encode the bug as correct.
+
+The [interactive demo](/blog/2026-11-18-modulo-arithmetic/demo/) uses these exact modules. Change the inputs and the step-by-step panel shows the remainder first, then the extra divisor addition, and the slot grid highlights both results so you can see why they differ.

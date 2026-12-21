@@ -1,0 +1,58 @@
+---
+layout: "../../../../layouts/BlogArticle.astro"
+title: "Recursive vs Loop Validation: Live Call Trace and Tests"
+description: "An interactive companion to the recursive function article: switch between a recursive walk and its loop equivalent, watch the call trace, and run the same scenarios as the Jest suite."
+createdDate: "2026-12-18"
+status: "draft"
+readTime: 3
+tags: ["JavaScript", "Recursion", "Clean Code", "Testing"]
+categories: ["Technology"]
+---
+
+import RecursiveDemo from "./_RecursiveDemo";
+
+This is the working companion to [Recursive JS function](/blog/2022-01-10-recursive-function/) and
+[Using a function instead of a loop](/blog/2020-10-18-loop-vs-function/). Both articles ask the same
+question from different sides: what does a function-based walk buy you over a `for` loop? Here the
+two versions sit side by side. They share one pure implementation of the per-URL check, record the
+same steps, and stop at the same first invalid URL. Switch the strategy and the call trace updates,
+but the result does not change — that equivalence is the point.
+
+The network read from the article is replaced by a deterministic check: a URL is accepted when it is
+a well-formed `https:` address. That keeps the demo offline and the logic pure, so the control flow —
+the part the articles are actually about — is all you are looking at.
+
+<RecursiveDemo client:load />
+
+## Things worth trying
+
+1. **Start with the default list.** The insecure `http://` entry stops the walk at step 3, so the
+   fourth URL is never visited. Toggle between Recursive and Loop: the trace and the FAIL badge stay
+   identical.
+2. **Fix the broken URL.** Change `http://insecure.example.com` to `https://insecure.example.com`.
+   The fourth URL is now visited and the result flips to PASS under both strategies.
+3. **Add an empty row with "Add URL".** An empty entry is rejected as `empty entry`, which shows that
+   the stop condition comes from a typed reason, not from reading the rendered text.
+4. **Clear the list.** With no URLs the walk makes no calls and passes. Both strategies agree — the
+   recursive base case and the loop's initial condition describe the same empty result.
+
+## Reading the panels
+
+The **call trace** lists each URL in the order it was checked, with an outcome and the structured
+reason behind it; the `role="alert"` message marks the URL where the walk stopped. The **test panel**
+is not a screenshot: it imports `_validate.scenarios.ts`, the same table `validate.test.ts` consumes
+with `test.each`. Every scenario also asserts that recursive and loop produce equal results, so a
+change to one can never quietly drift from the other.
+
+## Download the code
+
+These files are served directly from the source the demo imports and the tests run, so they cannot
+drift from what you just used:
+
+- <a href="./validate" download="validate.ts">validate.ts</a>: the pure check, both walks, and the shared summary
+- <a href="./scenarios" download="validate.scenarios.ts">validate.scenarios.ts</a>: the shared scenario table
+- <a href="./validate-test" download="validate.test.ts">validate.test.ts</a>: the Jest suite
+- <a href="./readme" download="README.md">README.md</a>: how to run the tests locally
+
+Back to [the recursive function article](/blog/2022-01-10-recursive-function/) or
+[the loop vs function article](/blog/2020-10-18-loop-vs-function/).

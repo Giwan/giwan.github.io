@@ -22,7 +22,7 @@ tags: [
   "MiniMax",
   "AI Coding Assistant",
 ]
-category: "Technology"
+categories: ["Technology"]
 image: "./opencode-models-comparison.png"
 ---
 

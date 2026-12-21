@@ -1,5 +1,5 @@
 ---
-description: "Configure Jest coverage in Create React App. Coverage indicates how much of the code is tested. A higher than 80% coverage is a decent indicator that the code is working as expected. "
+description: "Configure Jest coverage in Create React App and read the report with confidence. Add a coverage script, run it in CI, and see why 100% still isn't bug-free."
 title: "Jest coverage in Create React App"
 
 createdDate: "2019-12-13"
@@ -32,6 +32,7 @@ npm run test
 ## Coverage
 
 With the default tests passing, the next step is to check how much of the code was covered.
+See the [Jest coverage options](https://jestjs.io/docs/coverage) for the full list of flags you can pass on the command line.
 Add the following to `package.json`.
 
 ```json
@@ -50,6 +51,10 @@ By setting CI to true, the test is prevented from going into watch mode.
 
 Since the test script has already been defined, it's reused in the `test:coverage` script.
 The `--coverage --color` flag shows the coverage report in colour.
+
+## What to check in the report
+
+The report has four columns: statements, branches, functions and lines. A high statements number can hide untested branches — an `if` with no test for its `else` path still counts as covered statements. Look for files with a low branch percentage first; those are where a boolean flag or an error path is never exercised. Treat coverage as a signal for where to write the next test, not as a target to chase. A tested function can still be wrong, and tests themselves contain bugs.
 
 ## Bonus: Bitbucket pipeline
 

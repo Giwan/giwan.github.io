@@ -1,6 +1,6 @@
 ---
-description: "What if a user's passwords were a list of UUIDs instead? A list that can be generated in a less traditional means."
-title: "Using UUIDs as passwords?"
+description: "What if a password were a list of UUIDs picked from an emoji pincode? See how NoMergency's login scheme works and why it relies on obscurity for security."
+title: "Using UUIDs as Passwords: a Security Through Obscurity Experiment"
 
 createdDate: "2020-09-29"
 published: "2020-09-29"
@@ -13,6 +13,8 @@ layout: "../../../layouts/BlogArticle.astro"
 Instead of a traditional password input field, NoMergency uses a pincode entry system which shows 0-9 emojis. These are converted into UUIDs that, when pressed, add a UUID to the list that is sent to the backend. Why is this?
 
 I should preface this: **I'm not a security expert**. It's just a silly idea I had while building NoMergency. It's silly because it doubles down on security through obscurity. It tries to make it harder for an attacker to guess.
+
+For background, UUIDs are specified in [RFC 4122](https://www.rfc-editor.org/rfc/rfc4122), while [OWASP's authentication guidance](https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html) explains why obscurity is no substitute for strong secrets.
 
 ---
 

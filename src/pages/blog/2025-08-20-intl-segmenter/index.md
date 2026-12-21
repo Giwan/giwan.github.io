@@ -1,6 +1,6 @@
 ---
 title: "Sentence Segmentation with JavaScript's Intl.Segmenter"
-description: "Explore how the Intl.Segmenter API can be used to split text into sentences."
+description: "See how JavaScript's Intl.Segmenter splits text into sentences across locales, handles quoted dialogue and abbreviations, and replaces brittle splitter rules."
 createdDate: "2025-08-20"
 published: "2025-08-20"
 status: "published"
@@ -16,6 +16,9 @@ split the text into sentences for
 <a href="https://mytoori.com" target="_blank">Mytoori.com</a>. Upon uploading
 the text, it would get split into sentences which would then be saved to the
 MongoDB database.
+
+> Prefer [the interactive demo](/blog/2025-08-20-intl-segmenter/demo/)? Edit the
+> text, switch locales, and test the same abbreviation helpers the Jest suite uses.
 
 ## Some problems
 

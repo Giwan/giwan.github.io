@@ -5,10 +5,10 @@ description: "Many frameworks mix logic and framework glue-code. Narrative Code 
 pubDate: "2026-06-16"
 createdDate: "2026-06-16"
 status: "published"
-published: true
-readTime: "7 min read"
+published: "2026-06-16"
+readTime: 7
 tags: ["Clean Code", "Software Architecture", "React", "TS"]
-category: "Technology"
+categories: ["Technology"]
 ---
 
 > Programs must be written for people to read, and only incidentally for
@@ -31,6 +31,10 @@ most common.
 **Agents.md** (project instructions for AI agents) and **reusable skills**
 rewrite "dirty" implementations cleanly. Agent hooks and skills help apply a
 narrative style.
+
+> Prefer [the interactive demo](/blog/2026-06-16-narrative-code/demo/)? Change the
+> premium flag and cart in your browser, read the pure transition log, and
+> download the tested domain module.
 
 ## TLDR: The Narrative Protocol
 
@@ -358,6 +362,118 @@ output toward clean, domain-first code.
 
 ---
 
+## What to ask for in the PR
+
+The review that spots a buried business rule can ask for three concrete things:
+
+1. **Can the rule be read as a sentence without the framework?** If understanding
+   the discount needs a `useEffect` dependency array, the story is hiding in the
+   machinery.
+2. **Can it be tested without mounting a component?** If "premium cart with
+   electronics over the threshold" needs a DOM, the rule is not a domain rule
+   yet — it is a render side effect.
+3. **Can side effects be injected at the boundary?** Give the logger a clock and
+   an `append` callback. Then the audit trail is a pure description of before
+   and after, not a snapshot taken inside a component.
+
+These are shape requests, not style nitpicks. Each one moves a bug class out of
+the code.
+
+## What this changes
+
+Three practical consequences:
+
+1. **Business rules become testable on their own terms.** Eligibility, the rate
+   choice, and the threshold each become a pure function with a test that
+   encodes the requirement. A test written against the component would pass
+   against the wrong rule just as happily.
+2. **Framework migration becomes a lift-and-shift.** The domain file imports
+   nothing from React. Upgrade React, move to a server component, switch to
+   Svelte: the story and its tests do not change. Only the thin adapter is
+   rewritten.
+3. **Agents get a high-resolution signal.** A file containing only the business
+   story gives an AI coding agent fewer places to misread intent. That is the
+   practical case for the extra small files.
+
+## The complete picture
+
+The same story, end to end: pure decisions, a factory that applies transitions
+by name, an injected audit sink, and a hook that is only wiring.
+
+```ts
+// discount.ts — the domain story. No React, no timers, no global state.
+type Money = number;
+type User = { isPremium: boolean };
+type Cart = { total: Money; items: { category: string }[] };
+type State = { user: User; cart: Cart };
+type Transition = (state: State) => State;
+
+const ELECTRONICS = 'electronics';
+const PREMIUM_RATE = 0.15;
+const STANDARD_RATE = 0.10;
+const THRESHOLD = 100;
+
+const isElectronicSpecial = (cart: Cart): boolean =>
+  cart.items.some((item) => item.category === ELECTRONICS);
+
+const isEligibleForDiscount = (user: User, cart: Cart): boolean =>
+  user.isPremium && cart.total > THRESHOLD;
+
+const getRate = (special: boolean): ((total: Money) => Money) =>
+  special ? (total) => total * PREMIUM_RATE : (total) => total * STANDARD_RATE;
+
+const discountOf = (state: State): Money =>
+  isEligibleForDiscount(state.user, state.cart)
+    ? getRate(isElectronicSpecial(state.cart))(state.cart.total)
+    : 0;
+
+const describeTransition = (before: State, after: State) => ({
+  label: `$${discountOf(before).toFixed(2)} → $${discountOf(after).toFixed(2)}`,
+  discount: discountOf(after),
+});
+
+// One job: apply transitions. In a test, `apply` is a log.
+const createDiscountController = (apply: (t: Transition) => void) => ({
+  setPremium: (isPremium: boolean) => apply((s) => ({ ...s, user: { ...s.user, isPremium } })),
+  setCartTotal: (total: Money) => apply((s) => ({ ...s, cart: { ...s.cart, total } })),
+});
+
+// Side effects are injected, never created inside the core.
+const createDiscountAudit = ({ append, now = () => Date.now() }) => ({
+  record: (before: State, after: State) =>
+    append({ ...describeTransition(before, after), at: now() }),
+});
+```
+
+```tsx
+// useDiscount.ts — the adapter. React owns state; factories own the logic.
+import { useMemo, useReducer } from 'react';
+
+const initialState = (): State => ({
+  user: { isPremium: false },
+  cart: { total: 0, items: [] },
+});
+
+const reducer = (state: State, transition: Transition): State => transition(state);
+
+export function useDiscount() {
+  const [state, apply] = useReducer(reducer, undefined, initialState);
+  const controller = useMemo(() => createDiscountController(apply), []);
+  const audit = useMemo(
+    () => createDiscountAudit({ append: (entry) => console.log(entry) }),
+    [],
+  );
+  return { state, controller, audit, discount: discountOf(state) };
+}
+```
+
+Every layer is testable on its own terms: decisions against values, the
+controller against a log, and the audit against an injected clock. The hook is
+the only React-specific code, and it contains no business rule at all. The
+[interactive demo](/blog/2026-06-16-narrative-code/demo/) runs this exact module.
+
+---
+
 ## 📌 Conclusion: Building Portable Assets
 
 Frameworks come and go. If your logic is mixed with the framework, maintenance
@@ -376,6 +492,11 @@ Next time you open a file, ask: _Is this a story, or just glue?_ Based on that
 answer, you can then decide whether it is worthwile to refactor the code to be
 more narrative. Do not refactor everything at once. Instead, refactor one file
 at a time. The benefits will become obvious over time.
+
+For a fully worked example — pure transitions, injected factories, a live test
+panel, and downloadable sources — see
+[Factory Functions and Pure Functions Reduce Bug Surface Area](/blog/2026-12-10-factory-functions-pure-functions/).
+It is these ideas applied to a real race condition.
 
 ---
 
