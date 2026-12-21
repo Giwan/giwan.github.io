@@ -102,6 +102,8 @@
         "@emnapi/runtime": "1.11.3",
         "@emnapi/core": "1.11.3",
         "@emnapi/wasi-threads": "2.3.0",
-        "postcss-selector-parser": "^7.1.6"
+        "postcss-selector-parser": "^7.1.6",
+        "css-what": "8.1.0",
+        "terser": "^5.51.4"
     }
 }
