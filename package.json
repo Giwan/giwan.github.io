@@ -104,6 +104,9 @@
         "@emnapi/wasi-threads": "2.3.0",
         "postcss-selector-parser": "^7.1.6",
         "css-what": "8.1.0",
-        "terser": "^5.51.4"
+        "terser": "^5.51.4",
+        "jsdom": "^31.3.0",
+        "@types/jsdom": "^30.0.0",
+        "parse5": "^8.1.1"
     }
 }
