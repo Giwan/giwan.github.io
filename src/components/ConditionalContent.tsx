@@ -1,5 +1,11 @@
+import React from "react";
 import { useStore } from "@nanostores/react";
 import { $isMobileMenuOpen } from "../stores/mobileMenuStore";
+
+interface ConditionalContentProps {
+  children: React.ReactNode;
+  hideWhenMenuOpen?: boolean;
+}
 
 /**
  * ConditionalContent component that conditionally renders its children
@@ -10,7 +16,7 @@ import { $isMobileMenuOpen } from "../stores/mobileMenuStore";
  * @param {boolean} [props.hideWhenMenuOpen=true] - Whether to hide content when menu is open
  * @returns {React.ReactNode|null} The children or null based on menu state
  */
-const ConditionalContent = ({ children, hideWhenMenuOpen = true }) => {
+const ConditionalContent = ({ children, hideWhenMenuOpen = true }: ConditionalContentProps) => {
   const isMobileMenuOpen = useStore($isMobileMenuOpen);
 
   return (

@@ -2,7 +2,7 @@ import filteredList from './helpers/filteredList.ts';
 import type {IPost} from '../types/post.d.ts';
 import type {TRouter, TTarget} from '../types/router.d.ts';
 
-const isString = (a): a is string => typeof a === 'string';
+const isString = (a: unknown): a is string => typeof a === 'string';
 
 export {
     filteredList,

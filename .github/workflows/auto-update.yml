@@ -29,6 +29,12 @@ jobs:
           npx --yes npm-check-updates --target minor -u
           npm install
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Check types
+        run: npm run check
+
       - name: Build project
         run: npm run build:pwa
 

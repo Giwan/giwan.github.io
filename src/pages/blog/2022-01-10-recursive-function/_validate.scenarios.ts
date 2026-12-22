@@ -98,7 +98,7 @@ export const validateScenarios: Scenario[] = [
   },
 ];
 
-export type ExpectationResult = Expectation & { actualValue: ExpectationValue; passed: boolean };
+export type ExpectationResult = Omit<Expectation, 'actual'> & { actualValue: ExpectationValue; passed: boolean };
 
 export const runScenario = (scenario: Scenario): ExpectationResult[] => {
   const recursive = validateRecursive(scenario.urls);
@@ -106,7 +106,12 @@ export const runScenario = (scenario: Scenario): ExpectationResult[] => {
 
   const results: ExpectationResult[] = scenario.expectations.map((expectation) => {
     const actualValue = expectation.actual(recursive);
-    return { ...expectation, actualValue, passed: actualValue === expectation.expected };
+    return {
+      label: expectation.label,
+      expected: expectation.expected,
+      actualValue,
+      passed: actualValue === expectation.expected,
+    };
   });
 
   const agree = resultsEqual(recursive, loop);

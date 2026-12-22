@@ -6,12 +6,13 @@ Guidelines for running and maintaining the project.
 
 - **Start Dev Server**: `npm run dev` (Runs on `http://localhost:4321`)
 - **Linting**: `npm run lint` (Ensure code style consistency)
-- **Type Checking**: `npm run check` (Run Astro/TypeScript checks)
+- **Type Checking**: `npm run check` (Checks `.astro` and TypeScript files; CI runs it before every
+  deploy)
 
 ## Testing
 
 - **Run All Tests**: `npm run test`
-- **Watch Mode**: `npm run test:watch`
+- **Watch Mode**: `npm test -- --watch`
 
 ## Build and Deployment
 

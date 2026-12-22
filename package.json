@@ -31,6 +31,7 @@
         "maintenance:checklist": "node scripts/maintenance-scheduler.js checklist",
         "maintenance:complete": "node scripts/maintenance-scheduler.js complete",
         "tools:freshness": "tsx scripts/tools-cli.ts freshness",
+        "check": "astro check --minimumFailingSeverity error --minimumSeverity error",
         "lint": "eslint src --ext .ts,.tsx,.astro",
         "lint:putout": "npx putout \"src/**/*.{js,ts,tsx,json,md}\"",
         "lint:putout:fix": "npx putout \"src/**/*.{js,ts,tsx,json,md}\" --fix"
@@ -63,6 +64,7 @@
         "tailwindcss": "^4.3.5"
     },
     "devDependencies": {
+        "@astrojs/check": "0.9.12",
         "@babel/core": "8.1.9",
         "@babel/preset-env": "8.1.5",
         "@babel/preset-react": "8.1.5",

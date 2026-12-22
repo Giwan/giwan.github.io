@@ -20,7 +20,7 @@ interface LoadingSpinnerProps {
 export function LoadingSpinner({ 
   size = 'medium', 
   color = 'primary' 
-}: LoadingSpinnerProps): JSX.Element {
+}: LoadingSpinnerProps): React.JSX.Element {
   const sizeClasses = {
     small: 'w-4 h-4',
     medium: 'w-6 h-6',

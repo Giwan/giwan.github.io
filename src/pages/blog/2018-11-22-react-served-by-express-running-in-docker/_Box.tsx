@@ -1,3 +1,4 @@
+import React from 'react';
 import type { FlowBox } from './_boxes';
 
 type Props = {

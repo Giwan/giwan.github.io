@@ -94,6 +94,7 @@ const ResultItem = ({ result }) => (
     </Card>
 );
 
+/** @type {React.NamedExoticComponent<{ searchData?: { keyword: string; results?: { id: string; date: string; title: string }[] } }>} */
 const SearchResults = React.memo(function ({ searchData }) {
     if (!searchData?.keyword) return <EmptyState />;
     

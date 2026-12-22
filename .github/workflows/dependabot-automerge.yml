@@ -53,6 +53,10 @@ jobs:
         if: steps.state.outputs.state != 'DIRTY'
         run: npm run lint
 
+      - name: Check types
+        if: steps.state.outputs.state != 'DIRTY'
+        run: npm run check
+
       - name: Test
         if: steps.state.outputs.state != 'DIRTY'
         run: npm test

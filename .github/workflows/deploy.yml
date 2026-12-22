@@ -40,6 +40,12 @@ jobs:
       - name: Validate tool catalog
         run: npm run validate:tools
 
+      - name: Lint
+        run: npm run lint
+
+      - name: Check types
+        run: npm run check
+
       - name: Build project (including PWA validation)
         run: npm run build:pwa
 

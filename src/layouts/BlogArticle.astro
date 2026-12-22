@@ -293,14 +293,14 @@ const articleSchema = {
       }, { passive: true });
     }
 
-    let tocObserver;
+    let tocObserver: IntersectionObserver | undefined;
 
     function initArticleToc() {
       tocObserver?.disconnect();
       const links = Array.from(document.querySelectorAll('[data-toc-link]'));
       if (!links.length || !('IntersectionObserver' in window)) return;
 
-      const setActive = (id) => {
+      const setActive = (id: string) => {
         links.forEach((link) => {
           const active = link.getAttribute('href') === `#${id}`;
           link.classList.toggle('text-editorial', active);
@@ -310,18 +310,19 @@ const articleSchema = {
         });
       };
 
-      tocObserver = new IntersectionObserver(
+      const observer = new IntersectionObserver(
         (entries) => {
           const visible = entries.find((entry) => entry.isIntersecting);
           if (visible) setActive(visible.target.id);
         },
         { rootMargin: '0px 0px -70% 0px', threshold: 0 }
       );
+      tocObserver = observer;
 
       links.forEach((link) => {
         const href = link.getAttribute('href') || '';
         const heading = document.getElementById(decodeURIComponent(href.slice(1)));
-        if (heading) tocObserver.observe(heading);
+        if (heading) observer.observe(heading);
       });
     }
 
