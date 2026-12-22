@@ -86,7 +86,7 @@ export const categoryPages: Readonly<Record<TSubCategory, TCategoryPage>> = {
         heading: "IDEs and Code Editors",
         title: "IDEs, code editors and AI app builders",
         description:
-            "Code editors and development environments for desktop and browser, including AI editors and builders that turn a prompt into an app, with their prices.",
+            "Code editors, desktop apps for coding agents, and browser environments, including AI builders that turn a prompt into an app, with ratings and prices.",
     },
     Hosting: {
         slug: "Hosting",

@@ -20,6 +20,8 @@ export type TTool = {
     description: string;
     pricing: TPricing;
     category: TCategory;
+    /** Other category pages that list this tool too. */
+    alsoIn?: readonly TCategory[];
     labels: TLabel[];
     rating?: TRating;
     lastVerified?: string;

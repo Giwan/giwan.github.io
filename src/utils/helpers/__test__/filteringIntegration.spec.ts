@@ -1,5 +1,6 @@
 import filteredList from "../filteredList";
 import catalog from "../../../data/tools";
+import { categoriesOf } from "../../tools/domain";
 import { subCategories } from "../../../data/categories";
 
 const tools = Object.values(catalog);
@@ -19,8 +20,20 @@ describe("Filtering Integration with Canonical Tool Catalog", () => {
             const matched = filteredList(tools, category);
             expect(matched.length).toBeGreaterThanOrEqual(minimum);
             matched.forEach((tool) => {
-                expect(tool.category).toBe(category);
+                expect(categoriesOf(tool)).toContain(category);
             });
+        }
+    });
+
+    it("lists a tool on each of its category pages, and once in the full list", () => {
+        const titlesIn = (category: string) =>
+            filteredList(tools, category).map((tool) => tool.title);
+
+        for (const title of ["Devin", "Antigravity"]) {
+            expect(titlesIn(subCategories.AGENTS_CLI)).toContain(title);
+            expect(titlesIn(subCategories.IDE)).toContain(title);
+            expect(titlesIn(subCategories.SOFTWARE)).not.toContain(title);
+            expect(titlesIn("all").filter((name) => name === title)).toHaveLength(1);
         }
     });
 

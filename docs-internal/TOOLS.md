@@ -17,6 +17,7 @@ banners and point here.
 | `description` | `string` | At least 20 characters |
 | `pricing` | `TPricing` | `{ kind: "free" }`, `{ kind: "freemium" }`, or `{ kind: "paid", amount: number, currency: "USD" \| "EUR" \| "GBP" }` with `amount > 0`; see [Pricing](#pricing) |
 | `category` | `TCategory` | One of the 12 values in `subCategories` (`src/data/categories.ts`) |
+| `alsoIn` | `TCategory[]?` | Other categories that list the tool too; no repeats |
 | `labels` | `TLabel[]` | 1 to 5 unique values from `src/data/labels.ts` |
 | `rating` | `TRating?` | `{ stars, reason }` with 1 to 5 whole `stars` and a `reason` of 20 to 90 characters; leave out for unrated tools |
 | `lastVerified` | `string?` | Past or current ISO date (`YYYY-MM-DD`) |
@@ -60,13 +61,16 @@ missing rating never reads as a low score.
 ## Categories and labels
 
 `subCategories` in `src/data/categories.ts` defines 12 categories. `categoriesList`
-adds `"all"` for the category navigation. Each tool belongs to exactly one
-primary category, chosen by its main function. Three
-categories hold AI tools:
+adds `"all"` for the category navigation. Each tool has one main `category`,
+chosen by its main function. `alsoIn` adds it to other category pages; `/tools/`
+still lists it once. Three categories hold AI tools:
 
 - **Agents (CLI)**: coding agents you can run from a terminal, even when they also
   have a web or desktop app.
 - **IDE**: code editors, editor assistants, and browser app builders.
+  An agent with its own desktop app for opening files and reviewing code changes
+  also belongs here through `alsoIn`. An extension for someone else's editor is
+  not enough.
 - **Software**: general chat and search assistants.
 
 `categoryPages` in the same file holds the URL slug, page title, and description

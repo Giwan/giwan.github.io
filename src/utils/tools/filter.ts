@@ -1,5 +1,5 @@
 import type { TTool } from "../../types/tools.d";
-import { formatPrice } from "./domain";
+import { categoriesOf, formatPrice } from "./domain";
 
 const normalize = (text: string): string =>
     text
@@ -9,7 +9,13 @@ const normalize = (text: string): string =>
 
 export const toSearchText = (tool: TTool): string =>
     normalize(
-        [tool.title, tool.description, tool.category, ...tool.labels, formatPrice(tool.pricing)].join(" ")
+        [
+            tool.title,
+            tool.description,
+            ...categoriesOf(tool),
+            ...tool.labels,
+            formatPrice(tool.pricing),
+        ].join(" ")
     );
 
 /** Matches when every word of the query appears somewhere in the text. */

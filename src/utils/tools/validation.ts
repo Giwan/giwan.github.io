@@ -1,7 +1,7 @@
 import type { CurrencyCode, TPricing, TTool, TToolCatalog } from "../../types/tools.d";
 import { subCategories } from "../../data/categories";
 import labels from "../../data/labels";
-import { MAX_RATING, slugFromUrl } from "./domain";
+import { MAX_RATING, categoriesOf, slugFromUrl } from "./domain";
 
 export type ValidationIssue = {
     slug?: string;
@@ -74,6 +74,15 @@ export const validateTool = (
 
     if (!validCategories.includes(tool.category)) {
         add(errors, "category", `"${tool.category}" is not a defined category`);
+    }
+
+    for (const category of tool.alsoIn ?? []) {
+        if (!validCategories.includes(category)) {
+            add(errors, "alsoIn", `"${category}" is not a defined category`);
+        }
+    }
+    if (new Set(categoriesOf(tool)).size !== categoriesOf(tool).length) {
+        add(errors, "alsoIn", "must not repeat a category");
     }
 
     if (!Array.isArray(tool.labels) || tool.labels.length === 0) {

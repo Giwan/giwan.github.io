@@ -34,6 +34,9 @@ describe("pure tool validation", () => {
     it.each([
         ["url", { url: "not-a-url" }],
         ["category", { category: "Removed" }],
+        ["alsoIn", { alsoIn: ["Removed"] }],
+        ["alsoIn", { alsoIn: ["Developer"] }],
+        ["alsoIn", { alsoIn: ["IDE", "IDE"] }],
         ["labels", { labels: ["undefined-label"] }],
         ["pricing.amount", { pricing: { kind: "paid", amount: 0, currency: "USD" } as const }],
         ["pricing.currency", { pricing: { kind: "paid", amount: 5, currency: "XXX" } as const }],

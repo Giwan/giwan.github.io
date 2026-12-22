@@ -1,4 +1,4 @@
-import type { TPricing, TRating, TTool } from "../../types/tools.d";
+import type { TCategory, TPricing, TRating, TTool } from "../../types/tools.d";
 
 export const MAX_RATING = 5;
 
@@ -14,6 +14,9 @@ export const slugFromUrl = (url: string): string => {
 
     return route ? `${host}/${route}` : host;
 };
+
+/** Every category page that lists the tool, starting with its main category. */
+export const categoriesOf = ({ category, alsoIn = [] }: TTool): TCategory[] => [category, ...alsoIn];
 
 export const formatPrice = (pricing: TPricing): string => {
     switch (pricing.kind) {
