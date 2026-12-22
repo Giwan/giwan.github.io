@@ -2,7 +2,7 @@ import { defineConfig } from "astro/config";
 import sharpImageService from "astro/assets/services/sharp";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
-import { default as VitePWA } from "@vite-pwa/astro";
+import { AstroPWAIntegration } from "@vite-pwa/astro";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import headersIntegration from "./src/integrations/headers";
@@ -17,7 +17,7 @@ export default defineConfig({
     vite: {
         plugins: [tailwindcss()],
     },
-    integrations: [mdx(), react(), sitemap(), headersIntegration(), VitePWA({
+    integrations: [mdx(), react(), sitemap(), headersIntegration(), AstroPWAIntegration({
         scope: '/',
         registerType: 'prompt',
         manifestFilename: 'manifest.json',
