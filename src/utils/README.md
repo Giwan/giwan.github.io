@@ -1,3 +1,6 @@
+> NOTE: Obsolete. The tools catalog, its rules, and its commands are documented in
+> `docs-internal/TOOLS.md`.
+
 # Tool Data Validation Utilities
 
 This directory contains comprehensive validation utilities for the tools system, ensuring data quality and consistency across all tool entries.

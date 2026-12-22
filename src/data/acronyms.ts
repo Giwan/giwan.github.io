@@ -55,9 +55,3 @@ export const acronyms: AcronymDefinition[] = [
   { acronym: 'XML', fullForm: 'eXtensible Markup Language', url: 'https://en.wikipedia.org/wiki/XML' },
   { acronym: 'YAML', fullForm: 'YAML Ain\'t Markup Language', url: 'https://yaml.org/' },
 ];
-
-export const acronymSet = new Set(acronyms.map(a => a.acronym.toLowerCase()));
-
-export function getAcronymDefinition(acronym: string): AcronymDefinition | undefined {
-  return acronyms.find(a => a.acronym.toLowerCase() === acronym.toLowerCase());
-}

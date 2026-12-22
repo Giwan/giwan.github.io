@@ -1,3 +1,6 @@
+> NOTE: Obsolete. The tools catalog, its rules, and its commands are documented in
+> `docs-internal/TOOLS.md`.
+
 # Tools System Maintenance Procedures
 
 ## Overview

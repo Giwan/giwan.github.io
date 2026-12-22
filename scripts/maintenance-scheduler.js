@@ -20,18 +20,18 @@ const MAINTENANCE_SCHEDULE = {
         name: 'Daily Tasks',
         frequency: 1, // days
         tasks: [
-            'URL health checks (automated)',
-            'Build validation (automated)',
-            'Performance monitoring (automated)'
+            'Run catalog validation (npm run validate:tools:quick)',
+            'Run build validation (npm run build)',
+            'Review URL audit failures (npm run validate:tools:urls)'
         ],
-        automated: true
+        automated: false
     },
     weekly: {
         name: 'Weekly Tasks',
         frequency: 7, // days
         tasks: [
             'Run quick validation (npm run validate:tools:quick)',
-            'Review TODO comments for new tools',
+            'Review catalog for new tools',
             'Check community feedback and reports',
             'Verify filtering and display performance'
         ],

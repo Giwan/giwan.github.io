@@ -1,16 +1,13 @@
-import type { TTool } from "../../types/tools";
+import type { TTool } from "../../types/tools.d";
 
 /**
- * Filters a list of items based on the array of filter items
- * Each tool has a list of labels.
- * The filter list is a list of labels that should match.
+ * Filters tools by exact category match, case-insensitively.
  */
-export const filteredList = (tools: TTool[], category?: string) => {
+export const filteredList = (tools: readonly TTool[], category?: string): TTool[] => {
+    if (!category || category.toLowerCase() === "all") return [...tools];
 
-    if (!category || /all/i.test(category)) return tools;
-
-    const regCategory = new RegExp(category, "i");
-    return tools.filter((t) => regCategory.test(t.category));
+    const target = category.toLowerCase();
+    return tools.filter((tool) => tool.category.toLowerCase() === target);
 };
 
 export default filteredList;

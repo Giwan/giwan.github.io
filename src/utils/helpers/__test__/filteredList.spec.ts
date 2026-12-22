@@ -1,14 +1,15 @@
 import filteredList from "../filteredList";
+import type { TTool } from "../../../types/tools.d";
 
 describe("filtered list ", () => {
     it("should return the parent object if the label was found", () => {
-        const toolTemplate = {
-            category: "",
+        const toolTemplate: TTool = {
+            category: "Developer",
             title: "",
             url: "",
             description: "",
-            price: 0,
-            labels: [""]
+            pricing: { kind: "free" },
+            labels: []
         }
 
         let tools = [{ ...toolTemplate }];
@@ -18,15 +19,15 @@ describe("filtered list ", () => {
         tools = [
             {
                 ...toolTemplate,
-                category: "design",
+                category: "Design",
             },
         ];
         expect(filteredList(tools, "design")).toEqual(tools);
 
-        tools.push({ ...toolTemplate, category: "writing" });
+        tools.push({ ...toolTemplate, category: "Writing" });
         expect(filteredList(tools, "writing")).toMatchObject([
-            { category: "writing" },
+            { category: "Writing" },
         ]);
-        expect(filteredList(tools, "design")).toMatchObject([{ category: "design" }]);
+        expect(filteredList(tools, "design")).toMatchObject([{ category: "Design" }]);
     });
 });

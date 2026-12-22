@@ -18,15 +18,14 @@ describe('Categories Component', () => {
     });
   });
 
-  it('renders new categories with correct links', () => {
+  it('renders new categories with encoded links', () => {
     render(<Categories {...defaultProps} />);
-    
-    // Test new categories specifically
+
     const newCategories = ['IDE & Agents', 'Hosting', 'Frameworks', 'Testing', 'Monitoring'];
 
     newCategories.forEach(category => {
       const link = screen.getByRole('link', { name: new RegExp(category, 'i') });
-      expect(link).toHaveAttribute('href', `/tools/${category}/`);
+      expect(link).toHaveAttribute('href', `/tools/${encodeURIComponent(category)}/`);
     });
   });
 
@@ -36,7 +35,9 @@ describe('Categories Component', () => {
     const links = screen.getAllByRole('link');
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      categoriesList.map((category) => `/tools/${category}/`)
+      categoriesList.map((category) =>
+        category === 'all' ? '/tools/' : `/tools/${encodeURIComponent(category)}/`
+      )
     );
   });
 
@@ -79,8 +80,8 @@ describe('Categories Component', () => {
     // Verify that the component can handle the expanded set of categories
     // without breaking and that all expected categories are present
     const expectedCategories = [
-      'all', 'Design', 'Writing', 'Reading', 'Developer', 'Wireframe',
-      'Project Management', 'Software', 'Social', 'Data', 'Search',
+      'all', 'Design', 'Writing', 'Reading', 'Developer',
+      'Project Management', 'Software',
       'IDE & Agents', 'Hosting', 'Frameworks', 'Testing', 'Monitoring'
     ];
 

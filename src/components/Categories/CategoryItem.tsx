@@ -6,13 +6,16 @@ type TProps = {
     c: string;
 };
 
+const categoryHref = (category: string) =>
+    category === "all" ? "/tools/" : `/tools/${encodeURIComponent(category)}/`;
+
 const CategoryItem = ({ c, selectedCategory }: TProps) => {
     const isSelected = isCategorySelected(c, selectedCategory);
 
     return (
         <li>
             <a
-                href={`/tools/${c}/`}
+                href={categoryHref(c)}
                 aria-current={isSelected ? "page" : undefined}
                 className={cn(
                     "focus-editorial inline-flex h-9 items-center rounded-none border px-4 text-[11px] font-bold uppercase tracking-widest transition-colors",

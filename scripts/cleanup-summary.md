@@ -1,3 +1,6 @@
+> NOTE: Describes an early tool data cleanup (49 to 47 tools). The canonical
+> catalog now lives in `src/data/tools.ts`; see `docs-internal/TOOLS.md`.
+
 # Tool Data Cleanup Summary
 
 ## Overview

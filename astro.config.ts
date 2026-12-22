@@ -131,6 +131,12 @@ export default defineConfig({
     redirects: {
         // Legacy orphan page — the real search lives at /search/.
         "/search/results": "/search/",
+        // Category pages that were merged into another page.
+        "/tools/all": "/tools/",
+        "/tools/Social": "/tools/Software/",
+        "/tools/Data": "/tools/Software/",
+        "/tools/Wireframe": "/tools/Design/",
+        "/tools/Search": "/tools/IDE & Agents/",
     },
     markdown: {
         shikiConfig: {

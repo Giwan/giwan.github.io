@@ -1,3 +1,6 @@
+> NOTE: Obsolete. The tools catalog, its rules, and its commands are documented in
+> `docs-internal/TOOLS.md`.
+
 # Implementation Plan
 
 - [x] 1. Audit and clean up existing tool data

@@ -1,3 +1,6 @@
+> NOTE: Obsolete. The tools catalog, its rules, and its commands are documented in
+> `docs-internal/TOOLS.md`.
+
 # Tools System Maintenance Scripts
 
 This directory contains scripts and utilities for maintaining the tools system, ensuring data quality, and automating regular maintenance tasks.
