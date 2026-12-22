@@ -16,7 +16,7 @@ banners and point here.
 | `url` | `string` | Canonical HTTP or HTTPS URL, unique across the catalog |
 | `description` | `string` | At least 20 characters |
 | `pricing` | `TPricing` | `{ kind: "free" }`, `{ kind: "freemium" }`, or `{ kind: "paid", amount: number, currency: "USD" \| "EUR" \| "GBP" }` with `amount > 0`; see [Pricing](#pricing) |
-| `category` | `TCategory` | One of the 11 values in `subCategories` (`src/data/categories.ts`) |
+| `category` | `TCategory` | One of the 12 values in `subCategories` (`src/data/categories.ts`) |
 | `labels` | `TLabel[]` | 1 to 5 unique values from `src/data/labels.ts` |
 | `rating` | `TRating?` | `{ stars, reason }` with 1 to 5 whole `stars` and a `reason` of 20 to 90 characters; leave out for unrated tools |
 | `lastVerified` | `string?` | Past or current ISO date (`YYYY-MM-DD`) |
@@ -59,9 +59,15 @@ missing rating never reads as a low score.
 
 ## Categories and labels
 
-`subCategories` in `src/data/categories.ts` defines 11 categories. `categoriesList`
+`subCategories` in `src/data/categories.ts` defines 12 categories. `categoriesList`
 adds `"all"` for the category navigation. Each tool belongs to exactly one
-primary category, chosen by its main function.
+primary category, chosen by its main function. Three
+categories hold AI tools:
+
+- **Agents (CLI)**: coding agents you can run from a terminal, even when they also
+  have a web or desktop app.
+- **IDE**: code editors, editor assistants, and browser app builders.
+- **Software**: general chat and search assistants.
 
 `categoryPages` in the same file holds the URL slug, page title, and description
 of each category. TypeScript rejects a category without an entry, and

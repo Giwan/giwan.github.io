@@ -12,13 +12,13 @@ export function getStaticPaths() {
 }
 
 const { category } = Astro.props;
-const { title, description } = categoryPages[category];
+const { title, description, heading = `${category} Tools` } = categoryPages[category];
 ---
 
 <PageLayout content={{ title, description }}>
     <div class="space-y-8">
         <header>
-            <h1 class="text-3xl font-serif font-bold tracking-tight mb-4">{category} Tools</h1>
+            <h1 class="text-3xl font-serif font-bold tracking-tight mb-4">{heading}</h1>
             <p class="text-muted-foreground text-lg">{description}</p>
         </header>
         <Categories category={category} />

@@ -135,9 +135,10 @@ export default defineConfig({
         "/tools/Social": "/tools/Software/",
         "/tools/Data": "/tools/Software/",
         "/tools/Wireframe": "/tools/Design/",
-        "/tools/Search": "/tools/ide-agents/",
+        "/tools/Search": "/tools/Software/",
+        // Split into /tools/agents-cli/ and /tools/ide/; most of its tools are agents.
+        "/tools/IDE & Agents": "/tools/agents-cli/",
         // Category pages that moved to a clean URL.
-        "/tools/IDE & Agents": "/tools/ide-agents/",
         "/tools/Project Management": "/tools/project-management/",
     },
     markdown: {

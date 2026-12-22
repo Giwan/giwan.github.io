@@ -6,7 +6,7 @@ const tool: TTool = {
     url: "https://editor.example/",
     description: "Edits code in the terminal.",
     pricing: { kind: "freemium" },
-    category: "IDE & Agents",
+    category: "Agents (CLI)",
     labels: ["ai-powered", "opensource"],
 };
 
@@ -31,7 +31,7 @@ describe("tool filter rules", () => {
 
     it("treats special characters as plain text", () => {
         expect(matchesQuery(text, ".*")).toBe(false);
-        expect(matchesQuery(text, "(")).toBe(false);
+        expect(matchesQuery(text, "[a-z]")).toBe(false);
     });
 
     it("describes the result, and stays silent without a query", () => {

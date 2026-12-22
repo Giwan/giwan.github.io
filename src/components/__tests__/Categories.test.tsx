@@ -13,7 +13,7 @@ describe('Categories Component', () => {
     
     // Check that all categories from categoriesList are rendered
     categoriesList.forEach(category => {
-      const link = screen.getByRole('link', { name: new RegExp(category, 'i') });
+      const link = screen.getByRole('link', { name: category });
       expect(link).toBeInTheDocument();
     });
   });
@@ -21,7 +21,8 @@ describe('Categories Component', () => {
   it('links categories with spaces or symbols to a clean URL', () => {
     render(<Categories {...defaultProps} />);
 
-    expect(screen.getByRole('link', { name: 'IDE & Agents' })).toHaveAttribute('href', '/tools/ide-agents/');
+    expect(screen.getByRole('link', { name: 'Agents (CLI)' })).toHaveAttribute('href', '/tools/agents-cli/');
+    expect(screen.getByRole('link', { name: 'IDE' })).toHaveAttribute('href', '/tools/ide/');
     expect(screen.getByRole('link', { name: 'Project Management' })).toHaveAttribute('href', '/tools/project-management/');
     expect(screen.getByRole('link', { name: 'Testing' })).toHaveAttribute('href', '/tools/Testing/');
   });
@@ -77,11 +78,11 @@ describe('Categories Component', () => {
     const expectedCategories = [
       'all', 'Design', 'Writing', 'Reading', 'Developer',
       'Project Management', 'Software',
-      'IDE & Agents', 'Hosting', 'Frameworks', 'Testing', 'Monitoring'
+      'Agents (CLI)', 'IDE', 'Hosting', 'Frameworks', 'Testing', 'Monitoring'
     ];
 
     expectedCategories.forEach(category => {
-      const link = screen.getByRole('link', { name: new RegExp(category, 'i') });
+      const link = screen.getByRole('link', { name: category });
       expect(link).toBeInTheDocument();
     });
   });

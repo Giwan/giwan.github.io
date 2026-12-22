@@ -68,7 +68,7 @@ describe("tool domain rules", () => {
             url: "https://github.com/features/copilot",
             description: "AI code completion.",
             pricing: { kind: "paid", amount: 10, currency: "USD" },
-            category: "IDE & Agents",
+            category: "IDE",
             labels: ["ai-powered"],
         };
 

@@ -7,7 +7,8 @@ const tools = Object.values(catalog);
 describe("Filtering Integration with Canonical Tool Catalog", () => {
     it("should filter tools correctly for all new categories", () => {
         const expectations: Array<[string, number]> = [
-            [subCategories.IDE_AGENTS, 5],
+            [subCategories.AGENTS_CLI, 5],
+            [subCategories.IDE, 5],
             [subCategories.HOSTING, 5],
             [subCategories.FRAMEWORKS, 5],
             [subCategories.TESTING, 5],

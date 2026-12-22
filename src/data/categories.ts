@@ -5,7 +5,8 @@ export const subCategories = {
     DEVELOPER: "Developer",
     PROJECT_MANAGEMENT: "Project Management",
     SOFTWARE: "Software",
-    IDE_AGENTS: "IDE & Agents",
+    AGENTS_CLI: "Agents (CLI)",
+    IDE: "IDE",
     HOSTING: "Hosting",
     FRAMEWORKS: "Frameworks",
     TESTING: "Testing",
@@ -24,6 +25,8 @@ export type TPageMeta = {
 export type TCategoryPage = TPageMeta & {
     /** The path segment under `/tools/`. Changing it needs a redirect. */
     slug: string;
+    /** Page heading, for names that read badly in front of "Tools". */
+    heading?: string;
 };
 
 export const categoriesList: readonly TCategoryFilter[] = ["all", ...Object.values(subCategories)];
@@ -57,7 +60,7 @@ export const categoryPages: Readonly<Record<TSubCategory, TCategoryPage>> = {
         slug: "Developer",
         title: "Developer tools for APIs, databases and code",
         description:
-            "Everyday developer tools: API clients, database managers, online code playgrounds, and editors, with prices and a note on which ones have a free plan.",
+            "Everyday developer tools: API clients, database managers, ORMs, and online code playgrounds, with prices and a note on which ones have a free plan.",
     },
     "Project Management": {
         slug: "project-management",
@@ -67,15 +70,23 @@ export const categoryPages: Readonly<Record<TSubCategory, TCategoryPage>> = {
     },
     Software: {
         slug: "Software",
-        title: "Handy web apps for sharing and publishing",
+        title: "AI assistants and handy web apps",
         description:
-            "Useful web apps that fit no other category: send large files, publish API documentation, discover new products, and earn money from the work you share.",
+            "AI chat assistants and other useful web apps: send large files, publish API documentation, discover new products, and earn money from work you share.",
     },
-    "IDE & Agents": {
-        slug: "ide-agents",
-        title: "AI coding agents, IDEs and assistants",
+    "Agents (CLI)": {
+        slug: "agents-cli",
+        heading: "CLI Agents",
+        title: "AI coding agents for the command line",
         description:
-            "AI coding agents for the terminal, AI code editors, app builders, and chat assistants compared, with star ratings, prices, and a short reason per rating.",
+            "AI coding agents that work from your terminal, from open-source projects to commercial products, with star ratings, prices, and the reason per rating.",
+    },
+    IDE: {
+        slug: "ide",
+        heading: "IDEs and Code Editors",
+        title: "IDEs, code editors and AI app builders",
+        description:
+            "Code editors and development environments for desktop and browser, including AI editors and builders that turn a prompt into an app, with their prices.",
     },
     Hosting: {
         slug: "Hosting",
