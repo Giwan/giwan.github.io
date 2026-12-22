@@ -7,7 +7,10 @@ Step-by-step protocol for AI agents to ensure high-quality output.
 1. **Analyze Requirements**: Thoroughly read the user request.
 2. **Read Docs**: Start by reading `AGENTS.md` and relevant files in
    `agent-docs/`.
-3. **Draft Plan**: Create an `implementation_plan.md` (for complex tasks) and
+3. **Decide on a Companion Demo**: For new articles, decide whether to ship an
+   interactive MDX demo at `/blog/<slug>/demo/` and record the rationale in the
+   plan, following `article-demos.md`.
+4. **Draft Plan**: Create an `implementation_plan.md` (for complex tasks) and
    get user approval.
 
 ## Phase 2: Implementation

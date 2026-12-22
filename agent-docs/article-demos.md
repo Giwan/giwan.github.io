@@ -4,6 +4,19 @@ Companion pages must practice what the article preaches. A demo that explains
 pure functions and factories while its own React component holds timers, refs,
 and inline rules contradicts the article and readers notice.
 
+## Decision for new articles
+
+Every article plan must decide whether to ship a companion demo at
+`/blog/<slug>/demo/` as an MDX page (`index.mdx`) with a React island, and
+record the reason when declining. Articles that teach a runnable technique,
+algorithm, state model, or testing strategy should include one so readers can
+exercise the exact logic and run its scenarios in the browser. Narrative,
+opinion, and release-notes articles can skip it.
+
+An included demo follows the rules below. Its `index.mdx` uses `createdDate`
+and `status: "draft"` only (rule 8), and the article links to it with a
+trailing slash.
+
 ## Rules
 
 1. **One canonical logic module.** Put the implementation in a plain `.ts` file

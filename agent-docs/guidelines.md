@@ -34,6 +34,27 @@ Standardized practices for code quality and maintainability.
 - **Multi-line JSX**: Wrap in parentheses, indent children.
 - **No intermediate variables**: Prefer inline expressions for simple return values.
 
+## Architecture and Plan Review
+
+Every implementation plan and code change must follow the architecture rules in
+`src/pages/blog/2026-12-10-factory-functions-pure-functions/index.md`:
+
+1. Put business rules in pure functions that take values and return values,
+   with no framework, timer, or I/O dependencies, and test them against values.
+2. Put orchestration and side effects in factory functions with injected
+   dependencies, so failure paths are tested as call logs without mocking the
+   network or filesystem.
+3. Keep the framework in the shell. React holds state and wires factories;
+   core logic does not import React.
+4. Shape state so invalid states are unrepresentable by construction instead of
+   relying on documentation or reviewer vigilance.
+5. Write tests that assert requirements such as counts and out-of-order
+   interleavings, not implementation details that would pass against a bug.
+
+Check every plan against these five rules before delivering it, and state where
+it conforms or diverges. CI gates and linters complement code shape; they do
+not replace it.
+
 ## Content Guidelines (Blog)
 
 1. **Title and Headers**:
@@ -44,6 +65,8 @@ Standardized practices for code quality and maintainability.
 2. **Validation**:
    - Run `npm run validate:blog-seo` before publishing to ensure compliance with
      SEO and structural standards.
-3. **Companion demos**: Any runnable demo, test panel, or chart that accompanies
-   an article must follow [article-demos.md](./article-demos.md). Its own code
-   must practice the principles the article advocates.
+3. **Companion demos**: Every new article plan must decide whether to ship an
+   interactive MDX companion demo at `/blog/<slug>/demo/`, recording the reason
+   when declining. Follow [article-demos.md](./article-demos.md) for the
+   decision criteria and implementation rules. Its own code must practice the
+   principles the article advocates.

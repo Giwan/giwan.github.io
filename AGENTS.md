@@ -15,7 +15,8 @@ directory:
 - [**Coding Guidelines**](file:///Users/giwan/Projects/blog-astro-github/agent-docs/guidelines.md):
   Best practices for Astro, React, styling, and TypeScript.
 - [**Article Demos**](file:///Users/giwan/Projects/blog-astro-github/agent-docs/article-demos.md):
-  Rules for companion demos, runnable code, tests, and charts.
+  Mandatory companion-demo decision for new articles, plus rules for MDX demos,
+  runnable code, tests, and charts.
 - [**Agent Protocol**](file:///Users/giwan/Projects/blog-astro-github/agent-docs/protocol.md):
   The systematic approach agents must take for every task.
 
@@ -23,6 +24,12 @@ directory:
 
 Before starting any task, an agent **must** read this file and `@import` it into
 its context.
+
+## Architecture and Plan Review
+
+Apply the five pure-function and injected-dependency factory rules in
+`agent-docs/guidelines.md` to every implementation plan and code change without
+being asked. Check plans against those rules before presenting them.
 
 ## External Documentation
 

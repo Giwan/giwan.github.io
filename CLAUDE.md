@@ -171,6 +171,7 @@ import heroImg from '../assets/hero.jpg';
 
 ## Communication Rules
 - Follow requirements precisely
+- Check every plan against the architecture and plan review rules in `agent-docs/guidelines.md` before presenting it
 - Plan in pseudocode before coding
 - Write complete, functional code
 - Include all imports and proper file structure
