@@ -15,6 +15,11 @@ export default defineConfig({
     trailingSlash: 'always',
     vite: {
         plugins: [tailwindcss()],
+        build: {
+            // The Content-Security-Policy only allows fonts from this site, so an
+            // inlined `data:` font would be blocked. Other assets keep the default.
+            assetsInlineLimit: (filePath) => (/\.woff2?$/.test(filePath) ? false : undefined),
+        },
     },
     integrations: [mdx(), react(), sitemap(), headersIntegration(), AstroPWAIntegration({
         scope: '/',
