@@ -495,7 +495,7 @@ at a time. The benefits will become obvious over time.
 
 For a fully worked example — pure transitions, injected factories, a live test
 panel, and downloadable sources — see
-[Factory Functions and Pure Functions Reduce Bug Surface Area](/blog/2026-12-10-factory-functions-pure-functions/).
+[Factory and Pure Functions Reduce Bug Surface Area](/blog/2026-12-10-factory-functions-pure-functions/).
 It is these ideas applied to a real race condition.
 
 ---

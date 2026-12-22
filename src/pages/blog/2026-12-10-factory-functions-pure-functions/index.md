@@ -1,6 +1,6 @@
 ---
 layout: "../../../layouts/BlogArticle.astro"
-title: "Factory Functions and Pure Functions Reduce Bug Surface Area"
+title: "Factory and Pure Functions Reduce Bug Surface Area"
 description: "Separating pure state transitions from factory orchestration shrinks bug surface area, eliminates race conditions, and keeps logic framework-free."
 pubDate: "2026-12-10"
 createdDate: "2026-12-10"
