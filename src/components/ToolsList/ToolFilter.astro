@@ -1,0 +1,27 @@
+---
+/**
+ * Text filter for the tool cards on the page. The controls stay hidden until the
+ * script runs, so visitors without JavaScript see the full list and no dead input.
+ */
+---
+
+<search class="block" data-tool-filter hidden>
+    <label for="tool-filter" class="mb-2 block text-sm text-muted-foreground">
+        Search by name, description, or tag
+    </label>
+    <input
+        id="tool-filter"
+        type="search"
+        autocomplete="off"
+        spellcheck="false"
+        class="focus-editorial h-11 w-full max-w-md rounded-none border border-border bg-background px-3 text-base text-foreground"
+    />
+    <p class="mt-2 min-h-6 text-sm text-muted-foreground" role="status" data-tool-filter-status></p>
+</search>
+
+<script>
+    import { initToolFilter } from "../../scripts/toolFilter";
+
+    // Client-side navigation swaps the page without reloading scripts.
+    document.addEventListener("astro:page-load", () => initToolFilter(document));
+</script>

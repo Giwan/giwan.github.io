@@ -1,4 +1,4 @@
-import type { CurrencyCode, TTool, TToolCatalog } from "../../types/tools.d";
+import type { CurrencyCode, TPricing, TTool, TToolCatalog } from "../../types/tools.d";
 import { subCategories } from "../../data/categories";
 import labels from "../../data/labels";
 import { MAX_RATING, slugFromUrl } from "./domain";
@@ -15,6 +15,8 @@ export type ValidationResult = {
     warnings: ValidationIssue[];
 };
 
+const PRICING_KINDS: readonly TPricing["kind"][] = ["free", "freemium", "paid"];
+const REASON_LENGTH = { min: 20, max: 90 };
 const CURRENCIES: readonly CurrencyCode[] = ["USD", "EUR", "GBP"];
 const validCategories: readonly string[] = Object.values(subCategories);
 const validLabels: readonly string[] = Object.values(labels);
@@ -59,8 +61,8 @@ export const validateTool = (
         add(errors, "description", "must be at least 20 characters");
     }
 
-    if (!tool.pricing || (tool.pricing.kind !== "free" && tool.pricing.kind !== "paid")) {
-        add(errors, "pricing", "must have kind 'free' or 'paid'");
+    if (!tool.pricing || !PRICING_KINDS.includes(tool.pricing.kind)) {
+        add(errors, "pricing", `must have kind ${PRICING_KINDS.join(", ")}`);
     } else if (tool.pricing.kind === "paid") {
         if (!Number.isFinite(tool.pricing.amount) || tool.pricing.amount <= 0) {
             add(errors, "pricing.amount", "must be a positive number");
@@ -92,11 +94,19 @@ export const validateTool = (
         }
     }
 
-    if (
-        tool.rating !== undefined &&
-        (!Number.isInteger(tool.rating) || tool.rating < 1 || tool.rating > MAX_RATING)
-    ) {
-        add(errors, "rating", `must be a whole number from 1 to ${MAX_RATING}`);
+    if (tool.rating !== undefined) {
+        const { stars, reason } = tool.rating;
+        if (!Number.isInteger(stars) || stars < 1 || stars > MAX_RATING) {
+            add(errors, "rating.stars", `must be a whole number from 1 to ${MAX_RATING}`);
+        }
+        const length = reason?.trim().length ?? 0;
+        if (length < REASON_LENGTH.min || length > REASON_LENGTH.max) {
+            add(
+                errors,
+                "rating.reason",
+                `must be ${REASON_LENGTH.min} to ${REASON_LENGTH.max} characters`
+            );
+        }
     }
 
     if (tool.lastVerified !== undefined && !isValidIsoDate(tool.lastVerified, now)) {

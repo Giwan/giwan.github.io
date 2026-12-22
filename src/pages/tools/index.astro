@@ -1,21 +1,19 @@
 ---
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../config";
 import Categories from "../../components/Categories/Categories";
+import ToolFilter from "../../components/ToolsList/ToolFilter.astro";
 import ToolsList from "../../components/ToolsList/ToolsList";
-import { categoriesList as categories } from "../../data/categories";
+import { toolsPage } from "../../data/categories";
 import PageLayout from "../../layouts/PageLayout.astro";
-
-const category = String(categories[0]); // just to be sure
 ---
 
-<PageLayout content={{ title: SITE_TITLE, description: SITE_DESCRIPTION }}>
+<PageLayout content={toolsPage}>
     <div class="space-y-8">
         <header>
             <h1 class="text-3xl font-serif font-bold tracking-tight mb-4">Developer Tools</h1>
-            <p class="text-muted-foreground text-lg">A curated collection of useful tools for developers and designers.</p>
+            <p class="text-muted-foreground text-lg">{toolsPage.description}</p>
         </header>
-        <Categories {...{ category }} />
-        <ToolsList {...{ category }} />
+        <Categories category="all" />
+        <ToolFilter />
+        <ToolsList category="all" />
     </div>
 </PageLayout>
-

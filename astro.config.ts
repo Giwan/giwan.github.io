@@ -1,5 +1,4 @@
 import { defineConfig } from "astro/config";
-import sharpImageService from "astro/assets/services/sharp";
 import mdx from "@astrojs/mdx";
 import react from "@astrojs/react";
 import { AstroPWAIntegration } from "@vite-pwa/astro";
@@ -22,6 +21,7 @@ export default defineConfig({
         registerType: 'prompt',
         manifestFilename: 'manifest.json',
         minify: false,
+        maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3MB limit
         manifest: {
             name: PWA_CONFIG.name,
             short_name: PWA_CONFIG.shortName,
@@ -42,7 +42,6 @@ export default defineConfig({
             disableDevLogs: true,
             navigateFallback: '/offline.html',
             globPatterns: ['**/*.{js,css,html,ico,png,svg,webp,woff,woff2}'],
-            maximumFileSizeToCacheInBytes: 3 * 1024 * 1024, // 3MB limit
             // Cache cleanup and management policies
             cleanupOutdatedCaches: true, // Remove old caches automatically
             skipWaiting: true, // Activate new service worker immediately
@@ -136,15 +135,15 @@ export default defineConfig({
         "/tools/Social": "/tools/Software/",
         "/tools/Data": "/tools/Software/",
         "/tools/Wireframe": "/tools/Design/",
-        "/tools/Search": "/tools/IDE & Agents/",
+        "/tools/Search": "/tools/ide-agents/",
+        // Category pages that moved to a clean URL.
+        "/tools/IDE & Agents": "/tools/ide-agents/",
+        "/tools/Project Management": "/tools/project-management/",
     },
     markdown: {
         shikiConfig: {
             theme: 'github-dark',
             wrap: true
-        },
-        image: {
-            service: sharpImageService,
         }
     }
 });

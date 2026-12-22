@@ -2,11 +2,10 @@ import {
     describePricing,
     formatAriaLabel,
     formatPrice,
-    isFreeTool,
     slugFromUrl,
     sortByRating,
 } from "./domain";
-import type { TTool } from "../../types/tools.d";
+import type { TStars, TTool } from "../../types/tools.d";
 
 describe("tool domain rules", () => {
     describe("slugFromUrl", () => {
@@ -28,9 +27,13 @@ describe("tool domain rules", () => {
 
     describe("pricing", () => {
         it("formats free pricing", () => {
-            expect(isFreeTool({ kind: "free" })).toBe(true);
             expect(formatPrice({ kind: "free" })).toBe("Free");
             expect(describePricing({ kind: "free" })).toBe("Free tool.");
+        });
+
+        it("does not call a tool with paid options simply free", () => {
+            expect(formatPrice({ kind: "freemium" })).toBe("Free plan");
+            expect(describePricing({ kind: "freemium" })).toBe("Free plan, with paid options.");
         });
 
         it.each([
@@ -38,21 +41,20 @@ describe("tool domain rules", () => {
             [{ kind: "paid", amount: 9.99, currency: "EUR" } as const, "EUR 9.99"],
             [{ kind: "paid", amount: 30, currency: "GBP" } as const, "GBP 30"],
         ])("formats paid pricing with a currency code and space", (pricing, expected) => {
-            expect(isFreeTool(pricing)).toBe(false);
             expect(formatPrice(pricing)).toBe(expected);
             expect(describePricing(pricing)).toBe(`Pricing starts at ${expected}.`);
         });
     });
 
     it("puts top rated tools first, unrated last, and keeps ties in order", () => {
-        const make = (title: string, rating?: TTool["rating"]): TTool => ({
+        const make = (title: string, stars?: TStars): TTool => ({
             title,
             url: `https://${title}.example/`,
             description: "A tool.",
             pricing: { kind: "free" },
             category: "Developer",
             labels: [],
-            rating,
+            rating: stars && { stars, reason: "A reason." },
         });
         const tools = [make("a"), make("b", 1), make("c", 4), make("d"), make("e", 5), make("f", 4)];
 
@@ -73,8 +75,8 @@ describe("tool domain rules", () => {
         expect(formatAriaLabel(tool)).toBe(
             "Visit GitHub Copilot. AI code completion. Pricing starts at USD 10."
         );
-        expect(formatAriaLabel({ ...tool, rating: 4 })).toBe(
-            "Visit GitHub Copilot. AI code completion. Pricing starts at USD 10. Rated 4 out of 5 stars."
+        expect(formatAriaLabel({ ...tool, rating: { stars: 4, reason: "Works well." } })).toBe(
+            "Visit GitHub Copilot. AI code completion. Pricing starts at USD 10. Rated 4 out of 5 stars: Works well."
         );
     });
 });

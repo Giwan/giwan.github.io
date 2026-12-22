@@ -1,13 +1,13 @@
+import React from "react";
+import { categoryPath } from "../../data/categories";
+import type { TCategoryFilter } from "../../data/categories";
 import { isCategorySelected } from "../../utils/helpers/isCategorySelected";
 import { cn } from "@/lib/utils";
 
 type TProps = {
-    selectedCategory?: string;
-    c: string;
+    selectedCategory?: TCategoryFilter;
+    c: TCategoryFilter;
 };
-
-const categoryHref = (category: string) =>
-    category === "all" ? "/tools/" : `/tools/${encodeURIComponent(category)}/`;
 
 const CategoryItem = ({ c, selectedCategory }: TProps) => {
     const isSelected = isCategorySelected(c, selectedCategory);
@@ -15,7 +15,7 @@ const CategoryItem = ({ c, selectedCategory }: TProps) => {
     return (
         <li>
             <a
-                href={categoryHref(c)}
+                href={categoryPath(c)}
                 aria-current={isSelected ? "page" : undefined}
                 className={cn(
                     "focus-editorial inline-flex h-9 items-center rounded-none border px-4 text-[11px] font-bold uppercase tracking-widest transition-colors",

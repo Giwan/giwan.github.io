@@ -58,7 +58,7 @@ describe("Filtering Integration with Canonical Tool Catalog", () => {
             expect(typeof tool.url).toBe("string");
             expect(typeof tool.description).toBe("string");
             expect(Array.isArray(tool.labels)).toBe(true);
-            expect(["free", "paid"]).toContain(tool.pricing.kind);
+            expect(["free", "freemium", "paid"]).toContain(tool.pricing.kind);
         });
     });
 

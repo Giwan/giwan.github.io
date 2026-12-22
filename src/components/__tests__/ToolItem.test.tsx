@@ -23,6 +23,14 @@ describe("ToolItem", () => {
         );
     });
 
+    it("shows a Free plan badge, not a Free one, for tools with paid options", () => {
+        render(<ToolItem tool={{ ...baseTool, pricing: { kind: "freemium" } }} />);
+
+        expect(screen.getByText("Free plan")).toBeInTheDocument();
+        expect(screen.queryByText("Free")).not.toBeInTheDocument();
+        expect(screen.queryByText(/Rate:/)).not.toBeInTheDocument();
+    });
+
     it("shows formatted paid pricing without a Free badge", () => {
         render(
             <ToolItem
@@ -36,12 +44,16 @@ describe("ToolItem", () => {
             .toBeInTheDocument();
     });
 
-    it("shows stars and announces the rating only for rated tools", () => {
-        const { rerender } = render(<ToolItem tool={{ ...baseTool, rating: 4 }} />);
+    it("shows stars with their reason and announces them only for rated tools", () => {
+        const { rerender } = render(
+            <ToolItem tool={{ ...baseTool, rating: { stars: 4, reason: "Works with many models." } }} />
+        );
 
         expect(screen.getByText("★★★★")).toBeInTheDocument();
         expect(screen.getByText("☆")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Rated 4 out of 5 stars/ })).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /Rated 4 out of 5 stars: Works with many models/ }))
+            .toBeInTheDocument();
+        expect(screen.getByText("Works with many models.")).toBeInTheDocument();
 
         rerender(<ToolItem tool={baseTool} />);
 

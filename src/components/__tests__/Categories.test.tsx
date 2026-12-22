@@ -1,11 +1,11 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
 import Categories from '../Categories/Categories';
-import { categoriesList } from '../../data/categories';
+import { categoriesList, categoryPath } from '../../data/categories';
 
 describe('Categories Component', () => {
   const defaultProps = {
-    category: 'all',
+    category: 'all' as const,
   };
 
   it('renders all categories including new ones', () => {
@@ -18,15 +18,12 @@ describe('Categories Component', () => {
     });
   });
 
-  it('renders new categories with encoded links', () => {
+  it('links categories with spaces or symbols to a clean URL', () => {
     render(<Categories {...defaultProps} />);
 
-    const newCategories = ['IDE & Agents', 'Hosting', 'Frameworks', 'Testing', 'Monitoring'];
-
-    newCategories.forEach(category => {
-      const link = screen.getByRole('link', { name: new RegExp(category, 'i') });
-      expect(link).toHaveAttribute('href', `/tools/${encodeURIComponent(category)}/`);
-    });
+    expect(screen.getByRole('link', { name: 'IDE & Agents' })).toHaveAttribute('href', '/tools/ide-agents/');
+    expect(screen.getByRole('link', { name: 'Project Management' })).toHaveAttribute('href', '/tools/project-management/');
+    expect(screen.getByRole('link', { name: 'Testing' })).toHaveAttribute('href', '/tools/Testing/');
   });
 
   it('links to the trailing-slash URL of every category', () => {
@@ -35,9 +32,7 @@ describe('Categories Component', () => {
     const links = screen.getAllByRole('link');
 
     expect(links.map((link) => link.getAttribute('href'))).toEqual(
-      categoriesList.map((category) =>
-        category === 'all' ? '/tools/' : `/tools/${encodeURIComponent(category)}/`
-      )
+      categoriesList.map(categoryPath)
     );
   });
 

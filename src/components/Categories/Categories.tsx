@@ -1,9 +1,10 @@
 import React from "react";
 import { categoriesList } from "../../data/categories";
+import type { TCategoryFilter } from "../../data/categories";
 import CategoryItem from "./CategoryItem";
 
 export type TCategoryProps = {
-    category: string;
+    category: TCategoryFilter;
 };
 
 /**

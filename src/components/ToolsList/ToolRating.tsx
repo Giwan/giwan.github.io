@@ -7,13 +7,17 @@ type TProps = {
 };
 
 /**
- * Decorative stars: the card link announces the rating through its aria-label.
+ * Hidden from screen readers: the card link announces the rating and its reason
+ * through its aria-label.
  */
-const ToolRating = ({ rating }: TProps) => (
-    <p className="mb-3 text-base leading-none tracking-widest" aria-hidden="true" data-rating={rating}>
-        <span className="text-editorial">{"★".repeat(rating)}</span>
-        <span className="text-muted-foreground">{"☆".repeat(MAX_RATING - rating)}</span>
-    </p>
+const ToolRating = ({ rating: { stars, reason } }: TProps) => (
+    <div className="mb-3" aria-hidden="true" data-rating={stars}>
+        <p className="text-base leading-none tracking-widest">
+            <span className="text-editorial">{"★".repeat(stars)}</span>
+            <span className="text-muted-foreground">{"☆".repeat(MAX_RATING - stars)}</span>
+        </p>
+        <p className="mt-2 text-sm leading-snug text-muted-foreground">{reason}</p>
+    </div>
 );
 
 export default ToolRating;

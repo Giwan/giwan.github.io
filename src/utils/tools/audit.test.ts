@@ -58,6 +58,7 @@ describe("URL audit factory", () => {
             "https://ok.example/": { status: 200, finalUrl: "https://ok.example/" },
             "https://blocked.example/": { status: 403, finalUrl: "https://blocked.example/" },
             "https://gone.example/": { status: 404, finalUrl: "https://gone.example/" },
+            "https://old.example/": { status: 200, finalUrl: "https://new.example/" },
         };
         const fetchUrl: FetchUrl = async (url) => responses[url];
 
@@ -65,6 +66,7 @@ describe("URL audit factory", () => {
             "ok.example": tool("https://ok.example/"),
             "blocked.example": tool("https://blocked.example/"),
             "gone.example": tool("https://gone.example/"),
+            "old.example": tool("https://old.example/"),
         };
 
         const auditor = createUrlAuditor({
@@ -83,11 +85,13 @@ describe("URL audit factory", () => {
             "GET blocked.example",
             "HEAD gone.example",
             "GET gone.example",
+            "HEAD old.example",
         ]);
         expect(report).toEqual({
             checkedAt: NOW.toISOString(),
-            total: 3,
+            total: 4,
             ok: 1,
+            moved: 1,
             broken: 1,
             inconclusive: 1,
             issues: [
@@ -106,6 +110,14 @@ describe("URL audit factory", () => {
                     status: "broken",
                     httpStatus: 404,
                     finalUrl: "https://gone.example/",
+                },
+                {
+                    slug: "old.example",
+                    title: "Example",
+                    url: "https://old.example/",
+                    status: "moved",
+                    httpStatus: 200,
+                    finalUrl: "https://new.example/",
                 },
             ],
         });

@@ -7,13 +7,19 @@ import { formatValidationIssues, validateCatalog } from "../src/utils/tools/vali
 import { analyzeFreshness } from "../src/utils/tools/freshness";
 import { createUrlAuditor } from "../src/utils/tools/audit";
 import type { FetchResult, FetchUrl } from "../src/utils/tools/audit";
+import { formatAuditSummary } from "../src/utils/tools/auditSummary";
+import { createIssueSync } from "../src/utils/tools/auditIssue";
+import { createGitHubIssues } from "./github-issues";
 
 const reportDir = path.join(path.dirname(fileURLToPath(import.meta.url)), "reports");
 
-const writeJson = (name: string, report: unknown) => {
+const writeText = (name: string, text: string) => {
     fs.mkdirSync(reportDir, { recursive: true });
-    fs.writeFileSync(path.join(reportDir, name), `${JSON.stringify(report, null, 2)}\n`);
+    fs.writeFileSync(path.join(reportDir, name), text);
 };
+
+const writeJson = (name: string, report: unknown) =>
+    writeText(name, `${JSON.stringify(report, null, 2)}\n`);
 
 const fetchUrl: FetchUrl = async (url, method): Promise<FetchResult> => {
     const response = await fetch(url, {
@@ -52,14 +58,23 @@ const main = async () => {
         const auditor = createUrlAuditor({
             fetchUrl,
             now,
-            writeReport: (report) => writeJson("audit-report.json", report),
+            writeReport: (report) => {
+                writeJson("audit-report.json", report);
+                writeText("audit-summary.md", formatAuditSummary(report));
+            },
             log: quick ? () => {} : (line) => console.log(line),
         });
         const report = await auditor.audit(catalog);
         console.log(
-            `URL audit: ${report.ok} ok, ${report.broken} broken, ${report.inconclusive} inconclusive`
+            `URL audit: ${report.ok} ok, ${report.moved} moved, ${report.broken} broken, ` +
+            `${report.inconclusive} inconclusive`
         );
-        console.log(`Report written to ${path.join(reportDir, "audit-report.json")}`);
+        console.log(`Reports written to ${reportDir}: audit-report.json, audit-summary.md`);
+
+        if (flags.includes("--issue")) {
+            const syncIssue = createIssueSync(createGitHubIssues(process.env));
+            console.log(`GitHub issue: ${await syncIssue(report)}`);
+        }
         return;
     }
 
@@ -75,7 +90,7 @@ const main = async () => {
     }
 
     console.error(`Unknown command: ${command ?? "(none)"}`);
-    console.error("Usage: tools-cli.ts <validate|urls|freshness> [--quick]");
+    console.error("Usage: tools-cli.ts <validate|urls|freshness> [--quick] [--issue]");
     process.exitCode = 1;
 };
 

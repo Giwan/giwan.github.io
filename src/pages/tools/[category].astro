@@ -1,28 +1,27 @@
 ---
-import { SITE_TITLE, SITE_DESCRIPTION } from "../../config";
 import Categories from "../../components/Categories/Categories";
 import ToolsList from "../../components/ToolsList/ToolsList";
-import { categoriesList as categories } from "../../data/categories";
+import { categoryPages, subCategories } from "../../data/categories";
 import PageLayout from "../../layouts/PageLayout.astro";
 
 export function getStaticPaths() {
-    return categories
-        .filter((c) => c !== "all")
-        .map((c) => ({
-            params: { category: c },
-        }));
+    return Object.values(subCategories).map((category) => ({
+        params: { category: categoryPages[category].slug },
+        props: { category },
+    }));
 }
 
-const category = String(Astro.params.category);
+const { category } = Astro.props;
+const { title, description } = categoryPages[category];
 ---
 
-<PageLayout content={{ title: SITE_TITLE, description: SITE_DESCRIPTION }}>
+<PageLayout content={{ title, description }}>
     <div class="space-y-8">
         <header>
-            <h1 class="text-3xl font-serif font-bold tracking-tight mb-4 capitalize">{category} Tools</h1>
-            <p class="text-muted-foreground text-lg">Discover {category.toLowerCase()} tools to enhance your workflow.</p>
+            <h1 class="text-3xl font-serif font-bold tracking-tight mb-4">{category} Tools</h1>
+            <p class="text-muted-foreground text-lg">{description}</p>
         </header>
-        <Categories {...{ category }} />
-        <ToolsList {...{ category }} />
+        <Categories category={category} />
+        <ToolsList category={category} />
     </div>
 </PageLayout>

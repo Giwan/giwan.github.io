@@ -15,25 +15,39 @@ export const slugFromUrl = (url: string): string => {
     return route ? `${host}/${route}` : host;
 };
 
-export const isFreeTool = (pricing: TPricing): boolean => pricing.kind === "free";
+export const formatPrice = (pricing: TPricing): string => {
+    switch (pricing.kind) {
+        case "free":
+            return "Free";
+        case "freemium":
+            return "Free plan";
+        case "paid":
+            return `${pricing.currency} ${pricing.amount}`;
+    }
+};
 
-export const formatPrice = (pricing: TPricing): string =>
-    pricing.kind === "free" ? "Free" : `${pricing.currency} ${pricing.amount}`;
-
-export const describePricing = (pricing: TPricing): string =>
-    pricing.kind === "free"
-        ? "Free tool."
-        : `Pricing starts at ${formatPrice(pricing)}.`;
+export const describePricing = (pricing: TPricing): string => {
+    switch (pricing.kind) {
+        case "free":
+            return "Free tool.";
+        case "freemium":
+            return "Free plan, with paid options.";
+        case "paid":
+            return `Pricing starts at ${formatPrice(pricing)}.`;
+    }
+};
 
 export const describeRating = (rating?: TRating): string =>
-    rating === undefined ? "" : ` Rated ${rating} out of ${MAX_RATING} stars.`;
+    rating === undefined
+        ? ""
+        : ` Rated ${rating.stars} out of ${MAX_RATING} stars: ${rating.reason}`;
 
 /**
  * Orders tools from highest to lowest rating. Unrated tools come last, and
  * tools with equal ratings keep their original order.
  */
 export const sortByRating = (tools: readonly TTool[]): TTool[] =>
-    [...tools].sort((a, b) => (b.rating ?? 0) - (a.rating ?? 0));
+    [...tools].sort((a, b) => (b.rating?.stars ?? 0) - (a.rating?.stars ?? 0));
 
 export const formatAriaLabel = (tool: TTool): string => {
     const separator = tool.description.trimEnd().endsWith(".") ? " " : ". ";

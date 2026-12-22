@@ -5,10 +5,13 @@ export type TCategory = (typeof subCategories)[keyof typeof subCategories];
 export type TLabel = (typeof labels)[keyof typeof labels];
 export type CurrencyCode = "USD" | "EUR" | "GBP";
 
-export type TRating = 1 | 2 | 3 | 4 | 5;
+export type TStars = 1 | 2 | 3 | 4 | 5;
+
+export type TRating = { stars: TStars; reason: string };
 
 export type TPricing =
     | { kind: "free" }
+    | { kind: "freemium" }
     | { kind: "paid"; amount: number; currency: CurrencyCode };
 
 export type TTool = {

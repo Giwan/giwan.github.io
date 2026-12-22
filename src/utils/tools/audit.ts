@@ -1,4 +1,5 @@
 import type { TTool, TToolCatalog } from "../../types/tools.d";
+import { hasMoved } from "./moved";
 import { poolAll } from "./pool";
 
 export type FetchResult = { status: number; finalUrl: string };
@@ -8,7 +9,7 @@ export type UrlCheck = {
     slug: string;
     title: string;
     url: string;
-    status: "ok" | "broken" | "inconclusive";
+    status: "ok" | "moved" | "broken" | "inconclusive";
     httpStatus?: number;
     finalUrl?: string;
     error?: string;
@@ -18,6 +19,7 @@ export type AuditReport = {
     checkedAt: string;
     total: number;
     ok: number;
+    moved: number;
     broken: number;
     inconclusive: number;
     issues: UrlCheck[];
@@ -35,10 +37,15 @@ const BOT_BLOCK_STATUSES = new Set([401, 403, 405, 429]);
 
 type Attempt = { result?: FetchResult; error?: string };
 
-export const classifyStatus = (status?: number): UrlCheck["status"] => {
+export const classifyStatus = (status?: number): Exclude<UrlCheck["status"], "moved"> => {
     if (status !== undefined && status >= 200 && status < 400) return "ok";
     if (status !== undefined && BOT_BLOCK_STATUSES.has(status)) return "inconclusive";
     return "broken";
+};
+
+const classifyAttempt = (url: string, { result }: Attempt): UrlCheck["status"] => {
+    const status = classifyStatus(result?.status);
+    return status === "ok" && result && hasMoved(url, result.finalUrl) ? "moved" : status;
 };
 
 const toCheck = (
@@ -77,13 +84,13 @@ export const createUrlAuditor = ({
         log(`HEAD ${slug}`);
         const head = await attempt(tool.url, "HEAD");
         if (classifyStatus(head.result?.status) === "ok") {
-            return toCheck(tool, slug, "ok", head);
+            return toCheck(tool, slug, classifyAttempt(tool.url, head), head);
         }
 
         log(`GET ${slug}`);
         const get = await attempt(tool.url, "GET");
-        const status = classifyStatus(get.result?.status ?? head.result?.status);
-        return toCheck(tool, slug, status, get.result ? get : head);
+        const final = get.result ? get : head;
+        return toCheck(tool, slug, classifyAttempt(tool.url, final), final);
     };
 
     const audit = async (catalog: TToolCatalog): Promise<AuditReport> => {
@@ -92,12 +99,16 @@ export const createUrlAuditor = ({
             checkUrl(slug, tool)
         );
 
+        const count = (status: UrlCheck["status"]) =>
+            checks.filter((check) => check.status === status).length;
+
         const report: AuditReport = {
             checkedAt: now().toISOString(),
             total: checks.length,
-            ok: checks.filter((check) => check.status === "ok").length,
-            broken: checks.filter((check) => check.status === "broken").length,
-            inconclusive: checks.filter((check) => check.status === "inconclusive").length,
+            ok: count("ok"),
+            moved: count("moved"),
+            broken: count("broken"),
+            inconclusive: count("inconclusive"),
             issues: checks.filter((check) => check.status !== "ok"),
         };
 
