@@ -20,4 +20,11 @@ describe("tool filter rules", () => {
             expect(matchesQuery(text, query)).toBe(true);
         }
     );
+
+    it("finds a European tool by region and by country", () => {
+        const dutchText = toSearchText({ ...tool, europeanCountry: "NL" });
+        expect(matchesQuery(dutchText, "europe")).toBe(true);
+        expect(matchesQuery(dutchText, "netherlands")).toBe(true);
+        expect(matchesQuery(text, "europe")).toBe(false);
+    });
 });

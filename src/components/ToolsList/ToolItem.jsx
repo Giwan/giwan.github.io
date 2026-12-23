@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/card";
 import PricingBadge from "./PricingBadge";
 import ToolRating from "./ToolRating";
-import { formatAriaLabel, formatPrice } from "../../utils/tools/domain";
+import { formatAriaLabel, formatPrice, labelsOf } from "../../utils/tools/domain";
 import { toSearchText } from "../../utils/tools/filter";
 
 const STYLES = {
@@ -85,7 +85,7 @@ const ToolItem = React.memo(({ tool }) => {
                 </a>
             </CardContent>
 
-            <ToolFooterLabels labels={tool.labels} toolUrl={tool.url} />
+            <ToolFooterLabels labels={labelsOf(tool)} toolUrl={tool.url} />
         </Card>
     );
 });

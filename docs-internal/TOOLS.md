@@ -19,6 +19,7 @@ banners and point here.
 | `category` | `TCategory` | One of the 12 values in `subCategories` (`src/data/categories.ts`) |
 | `alsoIn` | `TCategory[]?` | Other categories that list the tool too; no repeats |
 | `labels` | `TLabel[]` | 1 to 5 unique values from `src/data/labels.ts` |
+| `europeanCountry` | `TEuropeanCountry?` | Home country of a European maker, a code from `src/data/countries.ts` |
 | `rating` | `TRating?` | `{ stars, reason }` with 1 to 5 whole `stars` and a `reason` of 20 to 90 characters; leave out for unrated tools |
 | `lastVerified` | `string?` | Past or current ISO date (`YYYY-MM-DD`) |
 
@@ -112,6 +113,11 @@ The Keyboard Navigation switch in the footer's accessibility panel turns `/` off
 Labels are predefined strings in `src/data/labels.ts`. Add a label there before
 using it, keep 2 to 5 labels per tool, and remove unused labels when entries are
 removed.
+
+`europeanCountry` adds two labels to the card and the search text: "european" and
+the country name. Do not write them in `labels`. Use the country where the maker
+is based, not where it hosts its servers. "European" includes countries outside
+the EU, such as Switzerland.
 
 ## Code shape
 

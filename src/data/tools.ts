@@ -8,6 +8,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Software",
         labels: ["ai-powered", "privacy", "opensource", "productivity"],
+        europeanCountry: "ES",
         lastVerified: "2026-12-23",
     },
     "aider.chat": {
@@ -144,6 +145,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "privacy", "search", "productivity"],
+        europeanCountry: "LU",
         lastVerified: "2026-12-23",
     },
     "chatgpt.com": {
@@ -333,6 +335,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "paid", amount: 12, currency: "EUR" },
         category: "Software",
         labels: ["ai-powered", "privacy", "gdpr", "productivity"],
+        europeanCountry: "EE",
         lastVerified: "2026-12-23",
     },
     "devin.ai": {
@@ -416,6 +419,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "search", "productivity"],
+        europeanCountry: "DE",
         lastVerified: "2026-12-23",
     },
     "etherpad.org": {
@@ -434,6 +438,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "privacy", "productivity", "writing"],
+        europeanCountry: "CH",
         lastVerified: "2026-12-23",
     },
     "evanesca.app": {
@@ -443,6 +448,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "paid", amount: 5, currency: "EUR" },
         category: "Software",
         labels: ["ai-powered", "privacy", "productivity", "api"],
+        europeanCountry: "FR",
         lastVerified: "2026-12-23",
     },
     "excalidraw.com": {
@@ -506,6 +512,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "privacy", "gdpr", "productivity"],
+        europeanCountry: "DK",
         lastVerified: "2026-12-23",
     },
     "ghost.org": {
@@ -587,6 +594,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "paid", amount: 4.5, currency: "EUR" },
         category: "Software",
         labels: ["ai-powered", "privacy", "productivity", "api"],
+        europeanCountry: "NL",
         lastVerified: "2026-12-23",
     },
     "grok.com/product-build": {
@@ -760,6 +768,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "productivity", "writing", "privacy"],
+        europeanCountry: "NL",
         lastVerified: "2026-12-22",
     },
     "logrocket.com": {
@@ -833,6 +842,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Agents (CLI)",
         alsoIn: ["IDE"],
         labels: ["ai-powered", "engineering", "terminal", "productivity"],
+        europeanCountry: "FR",
         rating: { stars: 3, reason: "Open-source CLI with a free plan, built around Mistral's own models." },
         lastVerified: "2026-12-22",
     },
@@ -1161,6 +1171,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         alsoIn: ["Agents (CLI)"],
         labels: ["ai-powered", "privacy", "productivity", "terminal", "opensource"],
+        europeanCountry: "CH",
         lastVerified: "2026-12-23",
     },
     "radix-ui.com/colors": {
@@ -1592,6 +1603,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "privacy", "opensource", "search"],
+        europeanCountry: "LU",
         lastVerified: "2026-12-23",
     },
     "zed.dev": {

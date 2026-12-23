@@ -1,3 +1,4 @@
+import { europeanCountries } from "../../data/countries";
 import type { TCategory, TPricing, TRating, TTool } from "../../types/tools.d";
 
 export const MAX_RATING = 5;
@@ -17,6 +18,12 @@ export const slugFromUrl = (url: string): string => {
 
 /** Every category page that lists the tool, starting with its main category. */
 export const categoriesOf = ({ category, alsoIn = [] }: TTool): TCategory[] => [category, ...alsoIn];
+
+/** The labels a card shows: the tool's own, then "european" and its country. */
+export const labelsOf = ({ labels, europeanCountry }: TTool): string[] =>
+    europeanCountry === undefined
+        ? [...labels]
+        : [...labels, "european", europeanCountries[europeanCountry]];
 
 const formatAmount = (amount: number): string =>
     Number.isInteger(amount) ? String(amount) : amount.toFixed(2);

@@ -1,5 +1,6 @@
 import type { CurrencyCode, TPricing, TTool, TToolCatalog } from "../../types/tools.d";
 import { subCategories } from "../../data/categories";
+import { europeanCountries } from "../../data/countries";
 import labels from "../../data/labels";
 import { MAX_RATING, categoriesOf, slugFromUrl } from "./domain";
 
@@ -101,6 +102,10 @@ export const validateTool = (
         if (tool.labels.length > 5) {
             add(warnings, "labels", "has more than 5 labels");
         }
+    }
+
+    if (tool.europeanCountry !== undefined && !(tool.europeanCountry in europeanCountries)) {
+        add(errors, "europeanCountry", `"${tool.europeanCountry}" is not in src/data/countries.ts`);
     }
 
     if (tool.rating !== undefined) {

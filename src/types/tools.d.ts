@@ -1,8 +1,10 @@
 import type { subCategories } from "../data/categories";
+import type { europeanCountries } from "../data/countries";
 import type labels from "../data/labels";
 
 export type TCategory = (typeof subCategories)[keyof typeof subCategories];
 export type TLabel = (typeof labels)[keyof typeof labels];
+export type TEuropeanCountry = keyof typeof europeanCountries;
 export type CurrencyCode = "USD" | "EUR" | "GBP";
 
 export type TStars = 1 | 2 | 3 | 4 | 5;
@@ -23,6 +25,8 @@ export type TTool = {
     /** Other category pages that list this tool too. */
     alsoIn?: readonly TCategory[];
     labels: TLabel[];
+    /** Home country of a European maker. Adds the "european" and country labels. */
+    europeanCountry?: TEuropeanCountry;
     rating?: TRating;
     lastVerified?: string;
 };
