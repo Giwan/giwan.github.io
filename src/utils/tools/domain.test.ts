@@ -1,4 +1,5 @@
 import {
+    labelsOf,
     describePricing,
     formatAriaLabel,
     formatPrice,
@@ -79,5 +80,28 @@ describe("tool domain rules", () => {
         expect(formatAriaLabel({ ...tool, rating: { stars: 4, reason: "Works well." } })).toBe(
             "Visit GitHub Copilot. AI code completion. Pricing starts at USD 10. Rated 4 out of 5 stars: Works well."
         );
+    });
+
+    describe("labelsOf", () => {
+        const base: TTool = {
+            title: "Example",
+            url: "https://example.com",
+            description: "A description that is long enough.",
+            pricing: { kind: "free" },
+            category: "Hosting",
+            labels: ["hosting"],
+        };
+
+        it("shows only the tool's own labels when no European country is set", () => {
+            expect(labelsOf(base)).toEqual([{ text: "hosting" }]);
+        });
+
+        it("adds the European and country labels, each with its flag", () => {
+            expect(labelsOf({ ...base, europeanCountry: "NL" })).toEqual([
+                { text: "hosting" },
+                { text: "european", flag: "EU" },
+                { text: "netherlands", flag: "NL" },
+            ]);
+        });
     });
 });

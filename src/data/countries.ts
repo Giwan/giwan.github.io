@@ -5,7 +5,10 @@ export const europeanCountries = Object.freeze({
     DK: "denmark",
     EE: "estonia",
     ES: "spain",
+    FI: "finland",
     FR: "france",
     LU: "luxembourg",
     NL: "netherlands",
+    SE: "sweden",
+    SI: "slovenia",
 } as const);

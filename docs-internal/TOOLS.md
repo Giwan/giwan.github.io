@@ -115,7 +115,9 @@ using it, keep 2 to 5 labels per tool, and remove unused labels when entries are
 removed.
 
 `europeanCountry` adds two labels to the card and the search text: "european" and
-the country name. Do not write them in `labels`. Use the country where the maker
+the country name, each with a flag on the card. A new country needs its name in
+`src/data/countries.ts` and its flag in `src/components/ToolsList/Flag.tsx`; the
+type check fails without the flag. Do not write the two labels in `labels`. Use the country where the maker
 is based, not where it hosts its servers. "European" includes countries outside
 the EU, such as Switzerland.
 

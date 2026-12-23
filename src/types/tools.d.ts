@@ -5,6 +5,9 @@ import type labels from "../data/labels";
 export type TCategory = (typeof subCategories)[keyof typeof subCategories];
 export type TLabel = (typeof labels)[keyof typeof labels];
 export type TEuropeanCountry = keyof typeof europeanCountries;
+export type TFlag = "EU" | TEuropeanCountry;
+/** A label on a tool card, with a flag when it names a place. */
+export type TCardLabel = { text: string; flag?: TFlag };
 export type CurrencyCode = "USD" | "EUR" | "GBP";
 
 export type TStars = 1 | 2 | 3 | 4 | 5;

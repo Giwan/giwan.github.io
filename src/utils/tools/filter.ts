@@ -8,7 +8,7 @@ export const toSearchText = (tool: TTool): string =>
             tool.title,
             tool.description,
             ...categoriesOf(tool),
-            ...labelsOf(tool),
+            ...labelsOf(tool).map(({ text }) => text),
             formatPrice(tool.pricing),
         ].join(" ")
     );
