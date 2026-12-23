@@ -92,13 +92,19 @@ HTML with their search text in `data-tool-search`, so `src/scripts/toolFilter.ts
 only shows and hides them. Without JavaScript the box stays hidden and the full
 list remains.
 
-Keyboard control:
+The article search on `/search/` works the same way. Both searches share:
+
+- `src/components/SearchField/`: the field, the key hints, and the panel that
+  appears when nothing matches.
+- `src/utils/search/`: the matching rules, the key rules, and the `q` URL
+  parameter that makes a search shareable.
+- `src/scripts/searchShortcut.ts`: the `/` shortcut.
 
 | Key | Where | Result |
 | --- | --- | --- |
-| `/` | Anywhere on `/tools/`, except in a text field | Focuses the box and selects its text |
-| Down or Enter | In the box | Focuses the first matching tool |
-| Escape | In the box | Clears the text and shows all tools |
+| `/` | Anywhere on the page, except in a text field | Focuses the field and selects its text |
+| Down or Enter | In the field | Focuses the first result |
+| Escape | In the field | Clears the search |
 
 The Keyboard Navigation switch in the footer's accessibility panel turns `/` off.
 
@@ -113,8 +119,7 @@ Pure modules under `src/utils/tools/` hold the domain rules and take values:
 - `domain.ts` derives slugs, pricing text, and aria labels, and sorts tools by rating.
 - `validation.ts` validates one tool and the whole catalog, including duplicate
   titles, URLs, categories, labels, pricing, and verification dates.
-- `filter.ts` builds the search text of a tool and matches a query against it.
-- `filterKeys.ts` maps key presses to filter actions.
+- `filter.ts` builds the search text of a tool.
 - `freshness.ts` classifies tools by verification age against an injected `now`.
 - `pool.ts` bounds concurrency for async work.
 - `audit.ts` exports `createUrlAuditor`, a factory with injected `fetchUrl`,

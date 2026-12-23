@@ -1,21 +1,31 @@
-import { createFilterShortcut, initToolFilter } from "./toolFilter";
+import { initToolFilter } from "./toolFilter";
 
-const renderPage = (value = "") => {
+const renderPage = (restored = "", urlQuery = "") => {
     document.body.innerHTML = `
         <div data-tool-filter hidden>
-            <input type="search" value="${value}" />
-            <p data-tool-filter-status></p>
+            <input type="search" data-search-field value="${restored}" />
+            <p data-search-status></p>
         </div>
         <div data-tool-search="aider terminal"><a href="/aider">Aider</a></div>
-        <div data-tool-search="figma design"><a href="/figma">Figma</a></div>`;
-    initToolFilter(document);
+        <div data-tool-search="figma design"><a href="/figma">Figma</a></div>
+        <div data-search-no-results hidden>
+            <span data-search-no-results-query></span>
+            <button data-search-clear>Clear search</button>
+        </div>`;
+    const written: string[] = [];
+    initToolFilter(document, { read: () => urlQuery, write: (query) => written.push(query) });
     return {
         input: document.querySelector("input") as HTMLInputElement,
         visible: () =>
             [...document.querySelectorAll<HTMLElement>("[data-tool-search]")]
                 .filter((card) => !card.hidden)
                 .map((card) => card.textContent),
-        status: () => document.querySelector("[data-tool-filter-status]")?.textContent,
+        status: () => document.querySelector("[data-search-status]")?.textContent,
+        noResults: () => {
+            const panel = document.querySelector<HTMLElement>("[data-search-no-results]");
+            return panel?.hidden ? null : panel?.querySelector("span")?.textContent;
+        },
+        written,
     };
 };
 
@@ -56,45 +66,6 @@ describe("tool filter with a keyboard", () => {
         expect(page.visible()).toEqual(["Aider", "Figma"]);
         expect(document.activeElement).toBe(page.input);
     });
-
-    describe("the / shortcut", () => {
-        const readPreferences = jest.fn<string | null, []>(() => null);
-        const shortcut = createFilterShortcut({ root: document, readPreferences });
-
-        beforeEach(() => {
-            readPreferences.mockReturnValue(null);
-            document.addEventListener("keydown", shortcut);
-        });
-        afterEach(() => document.removeEventListener("keydown", shortcut));
-
-        it("returns from a result to the field", () => {
-            const { input } = renderPage();
-            const link = document.querySelector("a") as HTMLAnchorElement;
-            link.focus();
-            expect(pressKey(link, "/").defaultPrevented).toBe(true);
-            expect(document.activeElement).toBe(input);
-        });
-
-        it("lets a visitor type a slash in the field", () => {
-            const { input } = renderPage();
-            input.focus();
-            expect(pressKey(input, "/").defaultPrevented).toBe(false);
-        });
-
-        it("does nothing when the visitor switched shortcuts off", () => {
-            readPreferences.mockReturnValue('{"keyboardNavigation":false}');
-            renderPage();
-            const link = document.querySelector("a") as HTMLAnchorElement;
-            link.focus();
-            expect(pressKey(link, "/").defaultPrevented).toBe(false);
-            expect(document.activeElement).toBe(link);
-        });
-
-        it("does nothing on a page without the filter", () => {
-            document.body.innerHTML = "<p>Article</p>";
-            expect(pressKey(document.body, "/").defaultPrevented).toBe(false);
-        });
-    });
 });
 
 describe("tool filter on the page", () => {
@@ -113,10 +84,32 @@ describe("tool filter on the page", () => {
 
         type(page.input, "nothing");
         expect(page.visible()).toEqual([]);
-        expect(page.status()).toContain("No tools match");
+        expect(page.status()).toBe('No tools found for "nothing".');
 
         type(page.input, "");
         expect(page.visible()).toEqual(["Aider", "Figma"]);
+    });
+
+    it("says clearly when nothing matches, and offers to clear the search", () => {
+        const page = renderPage();
+        type(page.input, "design");
+        expect(page.noResults()).toBeNull();
+
+        type(page.input, " nothing ");
+        expect(page.noResults()).toBe("nothing");
+
+        document.querySelector<HTMLElement>("[data-search-clear]")?.click();
+        expect(page.noResults()).toBeNull();
+        expect(page.visible()).toEqual(["Aider", "Figma"]);
+        expect(document.activeElement).toBe(page.input);
+    });
+
+    it("keeps the query in the URL and applies the query of a shared link", () => {
+        const page = renderPage("", "figma");
+        expect(page.input.value).toBe("figma");
+        expect(page.visible()).toEqual(["Figma"]);
+        type(page.input, "aider");
+        expect(page.written).toEqual(["aider"]);
     });
 
     it("applies a query the browser restored", () => {
@@ -125,6 +118,6 @@ describe("tool filter on the page", () => {
 
     it("does nothing on a page without the filter", () => {
         document.body.innerHTML = '<div data-tool-search="aider">Aider</div>';
-        expect(() => initToolFilter(document)).not.toThrow();
+        expect(() => initToolFilter(document, { read: () => "", write: () => {} })).not.toThrow();
     });
 });

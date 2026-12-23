@@ -1,4 +1,5 @@
-import { describeMatches, matchesQuery, toSearchText } from "./filter";
+import { matchesQuery } from "../search/match";
+import { toSearchText } from "./filter";
 import type { TTool } from "../../types/tools.d";
 
 const tool: TTool = {
@@ -19,24 +20,4 @@ describe("tool filter rules", () => {
             expect(matchesQuery(text, query)).toBe(true);
         }
     );
-
-    it("requires every word to match", () => {
-        expect(matchesQuery(text, "terminal database")).toBe(false);
-    });
-
-    it("matches everything when the query is blank", () => {
-        expect(matchesQuery(text, "")).toBe(true);
-        expect(matchesQuery(text, "   ")).toBe(true);
-    });
-
-    it("treats special characters as plain text", () => {
-        expect(matchesQuery(text, ".*")).toBe(false);
-        expect(matchesQuery(text, "[a-z]")).toBe(false);
-    });
-
-    it("describes the result, and stays silent without a query", () => {
-        expect(describeMatches(3, 10, "ai")).toBe("Showing 3 of 10 tools.");
-        expect(describeMatches(0, 10, " zz ")).toBe('No tools match "zz". Try a shorter word.');
-        expect(describeMatches(10, 10, " ")).toBe("");
-    });
 });

@@ -37,6 +37,12 @@ without being asked. A feature is not done until all of these hold:
 6. **Tested**: unit tests cover the key handling. Also use the built page in a
    browser with the keyboard only.
 
+## Search
+
+Build every site search from `src/components/SearchField/` and
+`src/utils/search/`, so all searches look and behave the same. When nothing
+matches, show `SearchNoResults` directly below the field.
+
 ## TypeScript usage
 
 - **Strict Types**: Avoid `any` at all costs.

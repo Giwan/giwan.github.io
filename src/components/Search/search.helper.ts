@@ -1,57 +1,29 @@
+import { describeMatches, matchesQuery, normalize, toWords } from "../../utils/search/match";
 
-type Post = {
+export type Post = {
     id: string;
-    date: string;
+    date?: string;
     title: string;
-}
-
-const regAND = ".*";
-const regOR = "|";
-const MAX_KEYWORD_LENGTH = 120;
-
-const escapeRegExp = (value: string) =>
-    value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
-
-const buildRegExp = (keyword: string, operator = regAND): RegExp | null => {
-    const normalized = keyword?.trim();
-
-    if (!normalized || normalized.length > MAX_KEYWORD_LENGTH) {
-        return null;
-    }
-
-    const tokens = normalized.split(/\s+/).map(escapeRegExp).filter(Boolean);
-
-    if (!tokens.length) {
-        return null;
-    }
-
-    try {
-        return new RegExp(tokens.join(operator), "i");
-    } catch {
-        return null;
-    }
 };
 
-export const getReg = (keyword: string) => (operator = regAND) =>
-    buildRegExp(keyword, operator);
+export type PostSearch = {
+    posts: Post[];
+    /** True when no title has every word, so the posts match only some of them. */
+    isPartial: boolean;
+};
 
-export const filterMatchingPosts =
-    (posts: Post[]) =>
-        (keyword: string): Post[] => {
-            const sanitizedKeyword = keyword?.trim() ?? "";
-            if (!sanitizedKeyword || sanitizedKeyword.length > MAX_KEYWORD_LENGTH) {
-                return [];
-            }
+export const searchPosts = (posts: readonly Post[], query: string): PostSearch => {
+    const words = toWords(query);
+    if (words.length === 0) return { posts: [], isPartial: false };
 
-            const regexFactory = getReg(sanitizedKeyword);
-            const matchWith = (regExp: RegExp | null) =>
-                regExp ? posts.filter((p) => regExp.test(p.title)) : [];
+    const complete = posts.filter((post) => matchesQuery(normalize(post.title), query));
+    if (complete.length > 0) return { posts: complete, isPartial: false };
 
-            let results = matchWith(regexFactory());
+    const partial = posts.filter((post) => words.some((word) => normalize(post.title).includes(word)));
+    return { posts: partial, isPartial: partial.length > 0 };
+};
 
-            if (!results.length) {
-                results = matchWith(regexFactory(regOR));
-            }
-
-            return results;
-        };
+export const describePostSearch = (search: PostSearch, total: number, query: string): string => {
+    const summary = describeMatches({ matches: search.posts.length, total, query, noun: "articles" });
+    return search.isPartial ? `No article matches every word. ${summary}` : summary;
+};

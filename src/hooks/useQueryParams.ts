@@ -1,42 +1,24 @@
-/**
- * A custom hook to get and set the
- * query parameter
- */
-
 import { useEffect, useState } from "react";
+import { browserQueryUrl } from "../utils/search/queryUrl";
 
+/** The search query as state, kept in the `q` parameter of the page URL. */
 function useQueryParams() {
-    const [queryValue, updateQueryValue] = useState<string | null | undefined>();
+    const [query, setQuery] = useState("");
 
+    // The URL is unknown while the page is prerendered, so read it after mounting.
     useEffect(() => {
-        const getQ = () => new URLSearchParams(window.location.search).get("q");
-
-        // Initial detection
-        updateQueryValue(getQ());
-
-        // Handle browser back/forward buttons
-        const handlePopState = () => {
-            updateQueryValue(getQ());
-        };
-
-        window.addEventListener("popstate", handlePopState);
-        return () => window.removeEventListener("popstate", handlePopState);
+        const readUrl = () => setQuery(browserQueryUrl.read());
+        readUrl();
+        window.addEventListener("popstate", readUrl);
+        return () => window.removeEventListener("popstate", readUrl);
     }, []);
 
-    const setQueryValue = (value: string) => {
-        const url = new URL(window.location.href);
-        if (value) {
-            url.searchParams.set("q", value);
-        } else {
-            url.searchParams.delete("q");
-        }
+    const updateQuery = (value: string) => {
+        setQuery(value);
+        browserQueryUrl.write(value);
+    };
 
-        // Update URL without a hard reload
-        window.history.pushState({}, "", url);
-        updateQueryValue(value);
-    }
-
-    return [queryValue, setQueryValue] as const;
+    return [query, updateQuery] as const;
 }
 
 export default useQueryParams;

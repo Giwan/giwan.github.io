@@ -4,6 +4,7 @@
  */
 
 import { isBlogPage, restoreToScrollPosition } from "@/components/articleDataHandler.mjs";
+import { createSearchShortcut, focusSearchField } from "./searchShortcut";
 
 export function initializeNavigationHandler(): void {
     // Override Astro's default scroll behavior for article navigation
@@ -15,16 +16,23 @@ export function initializeNavigationHandler(): void {
 }
 
 /**
- * Cmd/Ctrl + K jumps to search, matching the shortcut advertised in the header.
+ * Cmd/Ctrl + K jumps to the article search, as advertised in the header.
+ * "/" focuses the search field of the current page.
  */
 export function initializeSearchShortcut(): void {
     document.addEventListener("keydown", (event: KeyboardEvent) => {
         if (!(event.metaKey || event.ctrlKey) || event.key.toLowerCase() !== "k") return;
-        // On the search page the SearchQuery component focuses its own input.
-        if (window.location.pathname.startsWith("/search")) return;
         event.preventDefault();
+        if (window.location.pathname.startsWith("/search") && focusSearchField(document)) return;
         window.location.assign("/search/");
     });
+    document.addEventListener(
+        "keydown",
+        createSearchShortcut({
+            root: document,
+            readPreferences: () => localStorage.getItem("accessibility-preferences"),
+        })
+    );
 }
 
 // Auto-initialize when script loads

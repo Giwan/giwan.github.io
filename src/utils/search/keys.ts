@@ -3,7 +3,7 @@ export type KeyPress = Pick<
     "key" | "metaKey" | "ctrlKey" | "altKey" | "shiftKey" | "isComposing"
 >;
 
-export type FilterFieldAction = "clear" | "go-to-results";
+export type SearchFieldAction = "clear" | "go-to-results";
 
 export type ShortcutContext = {
     isTyping: boolean;
@@ -11,12 +11,12 @@ export type ShortcutContext = {
 };
 
 /**
- * "/" moves focus to the filter from anywhere on the page, except while typing.
+ * "/" moves focus to the search field from anywhere on the page, except while typing.
  * Visitors can switch it off, because speech input can trigger single-key
  * shortcuts by accident (WCAG 2.1.4). Shift is allowed because some keyboard
  * layouts need it to type a slash.
  */
-export const isFilterShortcut = (
+export const isSearchShortcut = (
     { key, metaKey, ctrlKey, altKey, isComposing }: KeyPress,
     { isTyping, shortcutsEnabled }: ShortcutContext
 ): boolean =>
@@ -41,8 +41,8 @@ export const areShortcutsEnabled = (storedPreferences: string | null): boolean =
     }
 };
 
-/** What a key does while the filter field has focus. Null leaves it to the browser. */
-export const filterFieldAction = (press: KeyPress): FilterFieldAction | null => {
+/** What a key does while the search field has focus. Null leaves it to the browser. */
+export const searchFieldAction = (press: KeyPress): SearchFieldAction | null => {
     const { key, metaKey, ctrlKey, altKey, shiftKey, isComposing } = press;
     if (isComposing || metaKey || ctrlKey || altKey || shiftKey) return null;
     if (key === "Escape") return "clear";

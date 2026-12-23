@@ -1,36 +1,27 @@
-import { filterMatchingPosts, getReg } from "../search.helper.ts";
-import { describe, expect, it } from "@jest/globals";
+import { describePostSearch, searchPosts } from "../search.helper";
 
-const matchingPost = {
-    id: "",
-    date: "",
-    title: "bla test"
-}
+const docker = { id: "docker", date: "2018-11-22", title: "React served by Express running in Docker" };
+const cafe = { id: "cafe", date: "2020-01-01", title: "Café tests" };
+const posts = [docker, cafe];
 
-const otherPost = {
-    id: "",
-    date: "",
-    title: "react served by express running in docker"
-}
-const postsData = [matchingPost, otherPost];
+describe("searchPosts", () => {
+    it("finds titles with every word, in any order and without accents", () => {
+        expect(searchPosts(posts, "docker react")).toEqual({ posts: [docker], isPartial: false });
+        expect(searchPosts(posts, "cafe")).toEqual({ posts: [cafe], isPartial: false });
+    });
 
-describe(" filter matching posts ", () => {
-    it("should find a list of articles or nothing", () => {
-        expect(filterMatchingPosts(postsData)("bla")).toMatchObject([matchingPost]);
-        expect(filterMatchingPosts(postsData)("random")).toMatchObject([]);
-    })
+    it("falls back to titles with some of the words, and says so", () => {
+        const search = searchPosts(posts, "react jsp");
+        expect(search).toEqual({ posts: [docker], isPartial: true });
+        expect(describePostSearch(search, 2, "react jsp")).toBe(
+            "No article matches every word. Showing 1 of 2 articles."
+        );
+    });
 
-    it("should find a list of articles with multiple keywords", () => {
-        expect(filterMatchingPosts(postsData)("react")).toMatchObject([otherPost]);
-        expect(filterMatchingPosts(postsData)("react docker")).toMatchObject([otherPost]);
-        expect(filterMatchingPosts(postsData)("react docker jsp")).toMatchObject([otherPost]);
-    })
-})
-
-describe("check the regular expression ", () => {
-    it("should return a formatted regex", () => {
-        expect(getReg("react docker")()).toStrictEqual(/react.*docker/i);
-        expect(getReg("docker react")()).toStrictEqual(/docker.*react/i);
-        expect(getReg("docker react")("|")).toStrictEqual(/docker|react/i);
-    })
-})
+    it("finds nothing for an unknown word or a blank query", () => {
+        const search = searchPosts(posts, "random");
+        expect(search.posts).toEqual([]);
+        expect(describePostSearch(search, 2, "random")).toBe('No articles found for "random".');
+        expect(searchPosts(posts, " ").posts).toEqual([]);
+    });
+});

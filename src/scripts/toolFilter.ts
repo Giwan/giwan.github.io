@@ -1,5 +1,6 @@
-import { describeMatches, matchesQuery } from "../utils/tools/filter";
-import { areShortcutsEnabled, filterFieldAction, isFilterShortcut } from "../utils/tools/filterKeys";
+import { searchFieldAction } from "../utils/search/keys";
+import { describeMatches, matchesQuery } from "../utils/search/match";
+import type { QueryUrl } from "../utils/search/queryUrl";
 
 export type FilterItem = {
     text: string;
@@ -10,81 +11,72 @@ export type FilterItem = {
 export type ToolFilterDependencies = {
     items: readonly FilterItem[];
     setStatus: (message: string) => void;
+    /** Receives the query when nothing matches it, and null otherwise. */
+    setUnmatchedQuery: (query: string | null) => void;
 };
 
-export const createToolFilter = ({ items, setStatus }: ToolFilterDependencies) => ({
+export const createToolFilter = ({ items, setStatus, setUnmatchedQuery }: ToolFilterDependencies) => ({
     apply: (query: string): void => {
-        const matches = items.map((item) => matchesQuery(item.text, query));
-        items.forEach((item, index) => item.setVisible(matches[index]));
-        setStatus(describeMatches(matches.filter(Boolean).length, items.length, query));
+        const visible = items.map((item) => matchesQuery(item.text, query));
+        const matches = visible.filter(Boolean).length;
+        items.forEach((item, index) => item.setVisible(visible[index]));
+        setStatus(describeMatches({ matches, total: items.length, query, noun: "tools" }));
+        setUnmatchedQuery(matches === 0 ? query.trim() : null);
     },
     focusFirstMatch: (query: string): void => {
         items.find((item) => matchesQuery(item.text, query))?.focus();
     },
 });
 
-export type FilterShortcutDependencies = {
-    root: ParentNode;
-    readPreferences: () => string | null;
-};
-
-const isTypingIn = (target: EventTarget | null): boolean =>
-    target instanceof HTMLElement &&
-    (target.isContentEditable || target.matches("input, textarea, select"));
-
-/**
- * Moves focus to the filter from anywhere on the page. Register it once per
- * document: it looks the field up on each press, so it survives page swaps.
- */
-export const createFilterShortcut = ({ root, readPreferences }: FilterShortcutDependencies) => (
-    event: KeyboardEvent
-): void => {
-    const context = {
-        isTyping: isTypingIn(event.target),
-        shortcutsEnabled: areShortcutsEnabled(readPreferences()),
-    };
-    if (!isFilterShortcut(event, context)) return;
-    const input = root.querySelector<HTMLInputElement>("[data-tool-filter]:not([hidden]) input");
-    if (!input) return;
-    event.preventDefault();
-    input.focus();
-    input.select();
-};
+const toFilterItem = (card: HTMLElement): FilterItem => ({
+    text: card.dataset.toolSearch ?? "",
+    setVisible: (visible) => {
+        card.hidden = !visible;
+    },
+    focus: () => card.querySelector<HTMLElement>("a[href]")?.focus(),
+});
 
 /** Wires the filter to the page. Does nothing on pages without the filter. */
-export const initToolFilter = (root: ParentNode): void => {
+export const initToolFilter = (root: ParentNode, queryUrl: QueryUrl): void => {
     const container = root.querySelector<HTMLElement>("[data-tool-filter]");
-    const input = container?.querySelector<HTMLInputElement>("input");
-    const status = container?.querySelector<HTMLElement>("[data-tool-filter-status]");
-    if (!container || !input || !status) return;
+    const input = container?.querySelector<HTMLInputElement>("[data-search-field]");
+    const status = container?.querySelector<HTMLElement>("[data-search-status]");
+    const noResults = root.querySelector<HTMLElement>("[data-search-no-results]");
+    const unmatched = noResults?.querySelector<HTMLElement>("[data-search-no-results-query]");
+    if (!container || !input || !status || !noResults || !unmatched) return;
 
-    const cards = [...root.querySelectorAll<HTMLElement>("[data-tool-search]")];
     const filter = createToolFilter({
-        items: cards.map((card) => ({
-            text: card.dataset.toolSearch ?? "",
-            setVisible: (visible) => {
-                card.hidden = !visible;
-            },
-            focus: () => card.querySelector<HTMLElement>("a[href]")?.focus(),
-        })),
+        items: [...root.querySelectorAll<HTMLElement>("[data-tool-search]")].map(toFilterItem),
         setStatus: (message) => {
             status.textContent = message;
         },
+        setUnmatchedQuery: (query) => {
+            noResults.hidden = query === null;
+            unmatched.textContent = query ?? "";
+        },
     });
+    const search = (query: string): void => {
+        filter.apply(query);
+        queryUrl.write(query);
+    };
+    const clear = (): void => {
+        input.value = "";
+        search("");
+        input.focus();
+    };
 
-    input.addEventListener("input", () => filter.apply(input.value));
+    input.addEventListener("input", () => search(input.value));
     input.addEventListener("keydown", (event) => {
-        const action = filterFieldAction(event);
+        const action = searchFieldAction(event);
         if (!action) return;
         event.preventDefault();
-        if (action === "go-to-results") {
-            filter.focusFirstMatch(input.value);
-            return;
-        }
-        input.value = "";
-        filter.apply("");
+        if (action === "clear") clear();
+        else filter.focusFirstMatch(input.value);
     });
+    noResults.querySelector("[data-search-clear]")?.addEventListener("click", clear);
+
+    // The query comes from a shared link, or the browser restored it on return.
+    input.value = queryUrl.read() || input.value;
     container.hidden = false;
-    // The browser can restore an earlier query when the visitor comes back.
     if (input.value) filter.apply(input.value);
 };
