@@ -19,7 +19,7 @@
         "test:pwa": "npm run validate-pwa-final && npm run test-pwa-functionality",
         "audit:pwa": "npm run lighthouse-audit",
         "predeploy": "npm run build:pwa",
-        "test": "jest",
+        "test": "npm run populateSearchData && jest",
         "clean": "rm -rf docs/*",
         "validate:tools": "eslint src/data/tools.ts && tsx scripts/tools-cli.ts validate",
         "validate:tools:quick": "eslint src/data/tools.ts && tsx scripts/tools-cli.ts validate --quick",
@@ -31,7 +31,7 @@
         "maintenance:checklist": "node scripts/maintenance-scheduler.js checklist",
         "maintenance:complete": "node scripts/maintenance-scheduler.js complete",
         "tools:freshness": "tsx scripts/tools-cli.ts freshness",
-        "check": "astro check --minimumFailingSeverity error --minimumSeverity error",
+        "check": "npm run populateSearchData && astro check --minimumFailingSeverity error --minimumSeverity error",
         "lint": "eslint src --ext .ts,.tsx,.astro",
         "lint:putout": "npx putout \"src/**/*.{js,ts,tsx,json,md}\"",
         "lint:putout:fix": "npx putout \"src/**/*.{js,ts,tsx,json,md}\" --fix"
