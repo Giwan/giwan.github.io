@@ -1,6 +1,15 @@
 import type { TToolCatalog } from "../types/tools.d";
 
 const tools: TToolCatalog = Object.freeze({
+    "ai.internxt.com": {
+        title: "Internxt AI",
+        url: "https://ai.internxt.com/",
+        description: "Free AI chat from the Spanish cloud storage company Internxt. Runs open-source models without an account, and keeps chats encrypted on your device.",
+        pricing: { kind: "free" },
+        category: "Software",
+        labels: ["ai-powered", "privacy", "opensource", "productivity"],
+        lastVerified: "2026-12-23",
+    },
     "aider.chat": {
         title: "Aider",
         url: "https://aider.chat/",
@@ -126,6 +135,15 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "privacy", "browser", "productivity"],
+        lastVerified: "2026-12-23",
+    },
+    "camocopy.com": {
+        title: "CamoCopy",
+        url: "https://www.camocopy.com/",
+        description: "AI assistant and search engine from Luxembourg. Encrypts chats, documents, and images, and adds workspaces and custom assistants. Made by the team behind xPrivo.",
+        pricing: { kind: "freemium" },
+        category: "Software",
+        labels: ["ai-powered", "privacy", "search", "productivity"],
         lastVerified: "2026-12-23",
     },
     "chatgpt.com": {
@@ -308,6 +326,15 @@ const tools: TToolCatalog = Object.freeze({
         labels: ["productivity", "database", "management", "opensource"],
         lastVerified: "2026-12-22",
     },
+    "dentro.chat": {
+        title: "DentroChat",
+        url: "https://dentro.chat/",
+        description: "AI chat from Estonia that runs only on European infrastructure, without US providers. Includes web search, images, and files. Starts with 15 free messages.",
+        pricing: { kind: "paid", amount: 12, currency: "EUR" },
+        category: "Software",
+        labels: ["ai-powered", "privacy", "gdpr", "productivity"],
+        lastVerified: "2026-12-23",
+    },
     "devin.ai": {
         title: "Devin",
         url: "https://devin.ai/",
@@ -382,6 +409,15 @@ const tools: TToolCatalog = Object.freeze({
         labels: ["ai-powered", "privacy", "productivity"],
         lastVerified: "2026-12-23",
     },
+    "ecosia.org/ai-chat": {
+        title: "Ecosia AI Chat",
+        url: "https://www.ecosia.org/ai-chat",
+        description: "AI chat from the Berlin search engine Ecosia. Uses small models, mainly from Mistral, to limit energy and water use. In beta and not yet open to everyone.",
+        pricing: { kind: "freemium" },
+        category: "Software",
+        labels: ["ai-powered", "search", "productivity"],
+        lastVerified: "2026-12-23",
+    },
     "etherpad.org": {
         title: "Etherpad",
         url: "https://etherpad.org/",
@@ -398,6 +434,15 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["ai-powered", "privacy", "productivity", "writing"],
+        lastVerified: "2026-12-23",
+    },
+    "evanesca.app": {
+        title: "Evanesca",
+        url: "https://evanesca.app/",
+        description: "AI chat and agent from France that runs models from several makers in Europe and keeps no copy of your messages. Pay per answer with credit from 5 euros.",
+        pricing: { kind: "paid", amount: 5, currency: "EUR" },
+        category: "Software",
+        labels: ["ai-powered", "privacy", "productivity", "api"],
         lastVerified: "2026-12-23",
     },
     "excalidraw.com": {
@@ -453,6 +498,15 @@ const tools: TToolCatalog = Object.freeze({
         category: "Frameworks",
         labels: ["framework", "react", "jamstack", "graphql", "performance"],
         lastVerified: "2026-12-22",
+    },
+    "gdprchat.eu": {
+        title: "GDPRchat",
+        url: "https://gdprchat.eu/",
+        description: "AI assistant from Denmark that processes and stores chats in the EU and never trains on them. The free plan has daily credits for light use.",
+        pricing: { kind: "freemium" },
+        category: "Software",
+        labels: ["ai-powered", "privacy", "gdpr", "productivity"],
+        lastVerified: "2026-12-23",
     },
     "ghost.org": {
         title: "Ghost",
@@ -1530,6 +1584,15 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["productivity", "email"],
         lastVerified: "2026-12-22",
+    },
+    "xprivo.com": {
+        title: "xPrivo",
+        url: "https://www.xprivo.com/",
+        description: "Open-source AI chat and search engine from Luxembourg, hosted in the EU. Works without an account or can be self-hosted. The free plan shows ads.",
+        pricing: { kind: "freemium" },
+        category: "Software",
+        labels: ["ai-powered", "privacy", "opensource", "search"],
+        lastVerified: "2026-12-23",
     },
     "zed.dev": {
         title: "Zed",
