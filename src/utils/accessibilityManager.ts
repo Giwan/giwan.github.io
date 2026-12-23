@@ -213,12 +213,6 @@ export class AccessibilityManager {
                 this.navigateForward();
             }
 
-            // Focus search with Ctrl+K or Cmd+K
-            if ((event.ctrlKey || event.metaKey) && event.key === "k") {
-                event.preventDefault();
-                this.focusSearch();
-            }
-
             // Escape key to close modals/panels
             if (event.key === "Escape") {
                 this.handleEscapeKey();
@@ -521,29 +515,6 @@ export class AccessibilityManager {
     }
 
     /**
-     * Focus on search input if available, otherwise navigate to search page
-     */
-    private focusSearch(): void {
-        const searchInput = document.querySelector(
-            'input[type="search"], input[name="search"], #search-input',
-        ) as HTMLInputElement;
-        if (searchInput) {
-            searchInput.focus();
-            if (this.preferences.screenReaderAnnouncements) {
-                this.announce({
-                    message: "Search focused",
-                    priority: "polite",
-                });
-            }
-        } else {
-            // If search input not found, navigate to search page
-            if (typeof window !== "undefined") {
-                window.location.href = "/search";
-            }
-        }
-    }
-
-    /**
      * Handle escape key press
      */
     private handleEscapeKey(): void {
@@ -636,17 +607,18 @@ export class AccessibilityManager {
     private getPageTitle(path: string): string {
         const pathMap: Record<string, string> = {
             "/": "Home",
-            "/blog": "Blog",
-            "/tools": "Tools",
-            "/about": "About",
-            "/contact": "Contact",
-            "/search": "Search",
-            "/offline": "Offline",
+            "/blog/": "Blog",
+            "/tools/": "Tools",
+            "/about/": "About",
+            "/contact/": "Contact",
+            "/search/": "Search",
+            "/offline/": "Offline",
         };
 
         // Check for exact matches first
-        if (pathMap[path]) {
-            return pathMap[path];
+        const exactMatch = pathMap[path.endsWith("/") ? path : `${path}/`];
+        if (exactMatch) {
+            return exactMatch;
         }
 
         // Check for pattern matches

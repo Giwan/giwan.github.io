@@ -162,7 +162,7 @@ curriculum proved me wrong.
   - **The GOAT:** Built by Jeremy Howard for people who "learn by doing." It’s
     how I finally understood what was happening "under the hood" when I was
     building my
-    [SolidJS Pomodoro app](/blog/2025-11-24-building-basic-pomo-with-antigravity).
+    [SolidJS Pomodoro app](/blog/2025-11-24-building-basic-pomo-with-antigravity/).
 - **[CS50’s Introduction to AI with Python](https://cs50.harvard.edu/ai/)** 🆓
   🔴 Advanced
   - **The Vibe:** Harvard level rigor. If you want to understand the algorithms
@@ -221,7 +221,7 @@ deployable:
 2. **Jumping to transformers too early:** If you don't understand basic neural
    networks or backpropagation, you're going to get lost in the weeds of
    attention mechanisms.
-   [custom vending machine](/blog/2025-12-19-project-vend-ai-vending-machine))
+   [custom vending machine](/blog/2025-12-19-project-vend-ai-vending-machine/))
    and put it on your resume.
 3. **Ignoring Deployment:** It's not "done" until it's deployed. A Jupyter
    notebook on your hard drive doesn't count. Use Vercel, Streamlit, or Hugging

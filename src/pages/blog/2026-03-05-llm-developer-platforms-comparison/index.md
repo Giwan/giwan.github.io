@@ -46,7 +46,7 @@ While AGENTS.md is a README, [Skills.sh](https://skills.sh/) (utilizing the `SKI
 - **Target Audience:** Developers building specialized workflows (e.g., "Run this specific DB migration and then verify the SEO tags").
 - **Strengths:** Portable, version-controlled, and actionable. It can activate specific logic only when needed, preventing "prompt bloat."
 - **Pricing:** Open standard, with a community registry at Skills.sh.
-- **More Detail:** We've previously covered how to [leverage agent skills for web development](/blog/2026-02-18-leveraging-agent-skills-in-web-development).
+- **More Detail:** We've previously covered how to [leverage agent skills for web development](/blog/2026-02-18-leveraging-agent-skills-in-web-development/).
 
 #### Why Use Skills?
 Skills excel when your workflow requires a specific sequence of "thought" and "action." Instead of hoping the agent remembers to check for broken links after a build, you create a skill that *forces* that check. It transforms the LLM from a generalist into a specialized artisan for your codebase.

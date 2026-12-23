@@ -5,6 +5,7 @@ import { AstroPWAIntegration } from "@vite-pwa/astro";
 import tailwindcss from "@tailwindcss/vite";
 import sitemap from "@astrojs/sitemap";
 import headersIntegration from "./src/integrations/headers";
+import internalLinksIntegration from "./src/integrations/internalLinks";
 import pwaValidationIntegration from "./src/integrations/pwaValidation";
 import { SITE_CONFIG, PWA_CONFIG } from "./src/config";
 
@@ -21,7 +22,7 @@ export default defineConfig({
             assetsInlineLimit: (filePath) => (/\.woff2?$/.test(filePath) ? false : undefined),
         },
     },
-    integrations: [mdx(), react(), sitemap(), headersIntegration(), AstroPWAIntegration({
+    integrations: [mdx(), react(), sitemap(), headersIntegration(), internalLinksIntegration(SITE_CONFIG.siteUrl), AstroPWAIntegration({
         scope: '/',
         registerType: 'prompt',
         manifestFilename: 'manifest.json',

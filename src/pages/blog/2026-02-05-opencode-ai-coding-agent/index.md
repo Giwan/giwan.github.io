@@ -31,7 +31,7 @@ attention to frontend development**—and when it actually makes sense to use th
 free models available through the [OpenCode CLI](https://opencode.ai/) instead
 of paying for a premium API directly. If you're looking to optimize your
 workflow, check out our guide on
-[leveraging agent skills in web development](/blog/2026-02-18-leveraging-agent-skills-in-web-development).
+[leveraging agent skills in web development](/blog/2026-02-18-leveraging-agent-skills-in-web-development/).
 
 ---
 
@@ -108,7 +108,7 @@ opencode --model kimi-k2.5
 ```
 
 To get the most out of these models, mastering
-[prompt engineering](/blog/2025-05-31-prompt-engineering-do-dont) is essential.
+[prompt engineering](/blog/2025-05-31-prompt-engineering-do-dont/) is essential.
 Small changes in how you frame your requests can significantly impact the
 quality of the generated code.
 
@@ -141,7 +141,7 @@ quality of the generated code.
   - Very strong at structured coding workflows and logic; in one benchmark it
     was rated "best for speed & logic" when building full apps. It's a key part
     of the
-    [Google AI Tools for Developers](/blog/2026-01-14-google-tools-for-developers)
+    [Google AI Tools for Developers](/blog/2026-01-14-google-tools-for-developers/)
     ecosystem.
   - Good at iterating quickly and keeping output clean and minimal, which
     matters a lot in production code.

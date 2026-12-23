@@ -329,6 +329,8 @@ describe('AccessibilityManager', () => {
       expect(manager['getPageTitle']('/')).toBe('Home');
       expect(manager['getPageTitle']('/blog')).toBe('Blog');
       expect(manager['getPageTitle']('/tools')).toBe('Tools');
+      expect(manager['getPageTitle']('/tools/')).toBe('Tools');
+      expect(manager['getPageTitle']('/search/')).toBe('Search');
       expect(manager['getPageTitle']('/about')).toBe('About');
       expect(manager['getPageTitle']('/contact')).toBe('Contact');
       expect(manager['getPageTitle']('/search')).toBe('Search');
@@ -417,20 +419,6 @@ describe('AccessibilityManager', () => {
       manager['navigateForward']();
 
       expect(mockHistory.forward).toHaveBeenCalled();
-    });
-
-    it('should focus search when available', () => {
-      const manager = new AccessibilityManager();
-      const mockSearchInput = {
-        focus: jest.fn(),
-      };
-
-      mockQuerySelector.mockReturnValue(mockSearchInput);
-
-      // Call the focus search method directly
-      manager['focusSearch']();
-
-      expect(mockSearchInput.focus).toHaveBeenCalled();
     });
   });
 

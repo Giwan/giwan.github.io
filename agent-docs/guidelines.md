@@ -37,6 +37,19 @@ without being asked. A feature is not done until all of these hold:
 6. **Tested**: unit tests cover the key handling. Also use the built page in a
    browser with the keyboard only.
 
+## Internal Links
+
+Internal URLs end with a slash and point to a page that exists. Two checks
+enforce this, and the deploy workflow runs both:
+
+- `npm run lint` rejects a path without the slash in `href` attributes and in
+  `window.location` navigation.
+- `npm run build` checks every link on every built page and fails with a list of
+  the broken ones. The rules are in `src/utils/links/internalLinks.ts`.
+
+Handle each keyboard shortcut in one place, `src/scripts/`, so two handlers
+cannot navigate to different URLs.
+
 ## Search
 
 Build every site search from `src/components/SearchField/` and

@@ -326,7 +326,7 @@ export function updateIdentity(currentIdentity, newData) {
 ## 🤖 AI as a First-Class Reader
 
 In 2026, AIs read your code as much as humans. Coding agents like
-[OpenCode](/blog/2026-02-05-opencode-ai-coding-agent) thrive on **Semantic
+[OpenCode](/blog/2026-02-05-opencode-ai-coding-agent/) thrive on **Semantic
 Signaling**[^1].
 
 Logic buried in `useEffect` forces the AI to parse framework reconciliation
