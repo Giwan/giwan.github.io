@@ -70,7 +70,8 @@ describe("pure tool validation", () => {
     });
 
     it("validates the real canonical catalog", () => {
-        const result = validateCatalog(catalog, NOW);
+        // The catalog changes over time, so check its dates against the real clock.
+        const result = validateCatalog(catalog, new Date());
         expect(result.errors).toEqual([]);
         expect(result.warnings).toEqual([]);
     });

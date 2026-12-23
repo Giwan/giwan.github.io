@@ -27,6 +27,7 @@ describe("tool domain rules", () => {
 
     describe("pricing", () => {
         it("formats free pricing", () => {
+            expect(formatPrice({ kind: "paid", amount: 4.5, currency: "EUR" })).toBe("EUR 4.50");
             expect(formatPrice({ kind: "free" })).toBe("Free");
             expect(describePricing({ kind: "free" })).toBe("Free tool.");
         });

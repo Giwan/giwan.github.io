@@ -18,6 +18,9 @@ export const slugFromUrl = (url: string): string => {
 /** Every category page that lists the tool, starting with its main category. */
 export const categoriesOf = ({ category, alsoIn = [] }: TTool): TCategory[] => [category, ...alsoIn];
 
+const formatAmount = (amount: number): string =>
+    Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
+
 export const formatPrice = (pricing: TPricing): string => {
     switch (pricing.kind) {
         case "free":
@@ -25,7 +28,7 @@ export const formatPrice = (pricing: TPricing): string => {
         case "freemium":
             return "Free plan";
         case "paid":
-            return `${pricing.currency} ${pricing.amount}`;
+            return `${pricing.currency} ${formatAmount(pricing.amount)}`;
     }
 };
 

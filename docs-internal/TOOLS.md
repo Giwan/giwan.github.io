@@ -71,7 +71,8 @@ still lists it once. Three categories hold AI tools:
   An agent with its own desktop app for opening files and reviewing code changes
   also belongs here through `alsoIn`. An extension for someone else's editor is
   not enough.
-- **Software**: general chat and search assistants.
+- **Software**: general chat and search assistants, and apps that run AI models
+  on your own computer.
 
 `categoryPages` in the same file holds the URL slug, page title, and description
 of each category. TypeScript rejects a category without an entry, and
