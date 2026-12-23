@@ -30,6 +30,8 @@ export type TTool = {
     labels: TLabel[];
     /** Home country of a European maker. Adds the "european" and country labels. */
     europeanCountry?: TEuropeanCountry;
+    /** Titles of non-European catalog tools that this European tool can replace. */
+    alternativeTo?: readonly string[];
     rating?: TRating;
     lastVerified?: string;
 };

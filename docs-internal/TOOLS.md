@@ -20,6 +20,7 @@ banners and point here.
 | `alsoIn` | `TCategory[]?` | Other categories that list the tool too; no repeats |
 | `labels` | `TLabel[]` | 1 to 5 unique values from `src/data/labels.ts` |
 | `europeanCountry` | `TEuropeanCountry?` | Country code from `src/data/countries.ts`; see [European tools](#european-tools) |
+| `alternativeTo` | `string[]?` | 1 or 2 titles of non-European catalog tools; see [European tools](#european-tools) |
 | `rating` | `TRating?` | `{ stars, reason }` with 1 to 5 whole `stars` and a `reason` of 20 to 90 characters; leave out for unrated tools |
 | `lastVerified` | `string?` | Past or current ISO date (`YYYY-MM-DD`) |
 
@@ -129,6 +130,12 @@ country name, each with a flag. Do not write them in `labels`.
 `/tools/european/` lists these tools by country. `src/pages/tools/european.astro`
 builds it from `groupByCountry` in `src/utils/tools/domain.ts`, so a tool with
 the field appears there without further changes.
+
+`alternativeTo` adds a line such as "European alternative to Figma" to the card,
+the search text, and the screen reader label. Name a tool only when both do the
+same main job. A plain virtual server, for example, does not replace a platform
+that deploys from Git. Validation rejects titles that are missing from the
+catalog or belong to European tools.
 
 A new country needs its name in `src/data/countries.ts` and its flag in
 `src/components/ToolsList/Flag.tsx`. The type check fails without the flag.

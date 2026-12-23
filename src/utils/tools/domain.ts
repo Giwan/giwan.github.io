@@ -31,6 +31,12 @@ export const labelsOf = ({ labels, europeanCountry }: TTool): TCardLabel[] => {
     ];
 };
 
+/** The line on a European tool's card, such as "European alternative to Netlify and GitHub Pages". */
+export const describeAlternative = ({ alternativeTo = [] }: TTool): string =>
+    alternativeTo.length === 0
+        ? ""
+        : `European alternative to ${new Intl.ListFormat("en").format(alternativeTo)}`;
+
 const formatAmount = (amount: number): string =>
     Number.isInteger(amount) ? String(amount) : amount.toFixed(2);
 
@@ -70,7 +76,8 @@ export const sortByRating = (tools: readonly TTool[]): TTool[] =>
 
 export const formatAriaLabel = (tool: TTool): string => {
     const separator = tool.description.trimEnd().endsWith(".") ? " " : ". ";
-    return `Visit ${tool.title}. ${tool.description.trimEnd()}${separator}${describePricing(tool.pricing)}${describeRating(tool.rating)}`;
+    const alternative = describeAlternative(tool);
+    return `Visit ${tool.title}. ${tool.description.trimEnd()}${separator}${alternative && `${alternative}. `}${describePricing(tool.pricing)}${describeRating(tool.rating)}`;
 };
 
 export type TCountryGroup = {

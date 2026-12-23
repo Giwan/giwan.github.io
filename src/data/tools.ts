@@ -9,6 +9,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "opensource", "productivity"],
         europeanCountry: "ES",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "aider.chat": {
@@ -156,6 +157,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "search", "productivity"],
         europeanCountry: "LU",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "chatgpt.com": {
@@ -203,6 +205,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Hosting",
         labels: ["hosting", "deployment", "cloud", "database", "devops"],
         europeanCountry: "FR",
+        alternativeTo: ["Heroku", "Render"],
         lastVerified: "2026-12-23",
     },
     "clickup.com": {
@@ -275,6 +278,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Monitoring",
         labels: ["analytics", "ux", "heatmaps", "feedback", "behavior"],
         europeanCountry: "FR",
+        alternativeTo: ["LogRocket"],
         lastVerified: "2026-12-22",
     },
     "coolors.co": {
@@ -285,6 +289,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Design",
         labels: ["design", "productivity", "accessibility"],
         europeanCountry: "IT",
+        alternativeTo: ["Adobe Color"],
         lastVerified: "2026-12-22",
     },
     "copilot.com": {
@@ -359,6 +364,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "gdpr", "productivity"],
         europeanCountry: "EE",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "devin.ai": {
@@ -444,6 +450,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "search", "productivity"],
         europeanCountry: "DE",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "etherpad.org": {
@@ -463,6 +470,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "productivity", "writing"],
         europeanCountry: "CH",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "evanesca.app": {
@@ -473,6 +481,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "productivity", "api"],
         europeanCountry: "FR",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "excalidraw.com": {
@@ -483,6 +492,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Design",
         labels: ["productivity", "collaboration", "wireframe", "opensource"],
         europeanCountry: "CZ",
+        alternativeTo: ["FigJam", "Miro"],
         lastVerified: "2026-12-22",
     },
     "figma.com": {
@@ -539,6 +549,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "gdpr", "productivity"],
         europeanCountry: "DK",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "ghost.org": {
@@ -622,6 +633,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "productivity", "api"],
         europeanCountry: "NL",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "grok.com/product-build": {
@@ -688,6 +700,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Developer",
         labels: ["productivity", "api", "testing", "opensource", "collaboration"],
         europeanCountry: "GB",
+        alternativeTo: ["Insomnia"],
         lastVerified: "2026-12-22",
     },
     "httpie.io": {
@@ -772,6 +785,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Developer",
         labels: ["productivity", "engineering"],
         europeanCountry: "PL",
+        alternativeTo: ["Codepen"],
         lastVerified: "2026-12-22",
     },
     "kilo.ai": {
@@ -810,6 +824,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "productivity", "writing", "privacy"],
         europeanCountry: "NL",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-22",
     },
     "logrocket.com": {
@@ -884,6 +899,7 @@ const tools: TToolCatalog = Object.freeze({
         alsoIn: ["IDE"],
         labels: ["ai-powered", "engineering", "terminal", "productivity"],
         europeanCountry: "FR",
+        alternativeTo: ["Claude Code", "ChatGPT"],
         rating: { stars: 3, reason: "Open-source CLI with a free plan, built around Mistral's own models." },
         lastVerified: "2026-12-22",
     },
@@ -1079,6 +1095,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Design",
         labels: ["productivity", "design", "prototype", "opensource", "collaboration"],
         europeanCountry: "ES",
+        alternativeTo: ["Figma"],
         lastVerified: "2026-12-22",
     },
     "percy.io": {
@@ -1161,6 +1178,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Monitoring",
         labels: ["analytics", "privacy", "web", "gdpr", "lightweight"],
         europeanCountry: "EE",
+        alternativeTo: ["Google Analytics"],
         lastVerified: "2026-12-22",
     },
     "playwright.dev": {
@@ -1226,6 +1244,7 @@ const tools: TToolCatalog = Object.freeze({
         alsoIn: ["Agents (CLI)"],
         labels: ["ai-powered", "privacy", "productivity", "terminal", "opensource"],
         europeanCountry: "CH",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "radix-ui.com/colors": {
@@ -1345,6 +1364,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Hosting",
         labels: ["hosting", "deployment", "cloud", "database", "devops"],
         europeanCountry: "FR",
+        alternativeTo: ["Heroku", "Render"],
         lastVerified: "2026-12-23",
     },
     "selenium.dev": {
@@ -1418,6 +1438,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Hosting",
         labels: ["hosting", "deployment", "jamstack", "privacy"],
         europeanCountry: "SE",
+        alternativeTo: ["Netlify", "GitHub Pages"],
         lastVerified: "2026-12-23",
     },
     "storybook.js.org": {
@@ -1512,6 +1533,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Project Management",
         labels: ["productivity", "management", "tracking"],
         europeanCountry: "EE",
+        alternativeTo: ["Clockify"],
         lastVerified: "2026-12-22",
     },
     "transip.eu/vps": {
@@ -1579,6 +1601,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Monitoring",
         labels: ["monitoring", "uptime", "alerts", "availability", "status"],
         europeanCountry: "SK",
+        alternativeTo: ["Pingdom"],
         lastVerified: "2026-12-22",
     },
     "usebruno.com": {
@@ -1716,6 +1739,7 @@ const tools: TToolCatalog = Object.freeze({
         category: "Software",
         labels: ["ai-powered", "privacy", "opensource", "search"],
         europeanCountry: "LU",
+        alternativeTo: ["ChatGPT"],
         lastVerified: "2026-12-23",
     },
     "zed.dev": {

@@ -18,6 +18,7 @@ export type ValidationResult = {
 
 const PRICING_KINDS: readonly TPricing["kind"][] = ["free", "freemium", "paid"];
 const REASON_LENGTH = { min: 20, max: 90 };
+const MAX_ALTERNATIVES = 2;
 const CURRENCIES: readonly CurrencyCode[] = ["USD", "EUR", "GBP"];
 const validCategories: readonly string[] = Object.values(subCategories);
 const validLabels: readonly string[] = Object.values(labels);
@@ -130,6 +131,28 @@ export const validateTool = (
     return { isValid: errors.length === 0, errors, warnings };
 };
 
+/** Checks the `alternativeTo` titles of one tool against the other tools in the catalog. */
+const findAlternativeIssues = (
+    slug: string,
+    { alternativeTo, europeanCountry }: TTool,
+    toolsByTitle: ReadonlyMap<string, TTool>
+): ValidationIssue[] => {
+    if (alternativeTo === undefined) return [];
+
+    const messages = alternativeTo.flatMap((title) => {
+        const target = toolsByTitle.get(title);
+        if (!target) return [`"${title}" is not the title of a tool in the catalog`];
+        return target.europeanCountry ? [`"${title}" is a European tool`] : [];
+    });
+    if (europeanCountry === undefined) messages.push("needs a europeanCountry");
+    if (alternativeTo.length < 1 || alternativeTo.length > MAX_ALTERNATIVES) {
+        messages.push(`must name 1 to ${MAX_ALTERNATIVES} tools`);
+    }
+    if (new Set(alternativeTo).size !== alternativeTo.length) messages.push("must not repeat a tool");
+
+    return messages.map((message) => ({ slug, field: "alternativeTo", message }));
+};
+
 const formatIssue = (issue: ValidationIssue) =>
     `${issue.slug ?? "catalog"}.${issue.field}: ${issue.message}`;
 
@@ -141,10 +164,11 @@ export const validateCatalog = (
     const warnings: ValidationIssue[] = [];
     const titles = new Map<string, string>();
     const urls = new Map<string, string>();
+    const toolsByTitle = new Map(Object.values(catalog).map((tool) => [tool.title, tool]));
 
     for (const [slug, tool] of Object.entries(catalog)) {
         const result = validateTool(slug, tool, now);
-        errors.push(...result.errors);
+        errors.push(...result.errors, ...findAlternativeIssues(slug, tool, toolsByTitle));
         warnings.push(...result.warnings);
 
         if (tool.title) {

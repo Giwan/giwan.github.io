@@ -70,6 +70,25 @@ describe("pure tool validation", () => {
         expect(result.errors.filter((issue) => issue.field === "url")).toHaveLength(1);
     });
 
+    it.each<[string, Partial<TTool>]>([
+        ["is not in the catalog", { europeanCountry: "NL", alternativeTo: ["Gone"] }],
+        ["is European too", { europeanCountry: "NL", alternativeTo: ["European"] }],
+        ["replaces nothing", { europeanCountry: "NL", alternativeTo: [] }],
+        ["is named twice", { europeanCountry: "NL", alternativeTo: ["Known", "Known"] }],
+        ["belongs to a tool without a European country", { alternativeTo: ["Known"] }],
+    ])("rejects an alternative that %s", (_, overrides) => {
+        const withTool = (tool: Partial<TTool>): TToolCatalog => ({
+            "known.example": makeTool({ title: "Known", url: "https://known.example/" }),
+            "european.example": makeTool({ title: "European", url: "https://european.example/", europeanCountry: "FR" }),
+            "tool.example": makeTool({ title: "Tool", url: "https://tool.example/", ...tool }),
+        });
+
+        const fields = (tool: Partial<TTool>) =>
+            validateCatalog(withTool(tool), NOW).errors.map((issue) => issue.field);
+        expect(fields(overrides)).toEqual(["alternativeTo"]);
+        expect(fields({ europeanCountry: "NL", alternativeTo: ["Known"] })).toEqual([]);
+    });
+
     it("validates the real canonical catalog", () => {
         // The catalog changes over time, so check its dates against the real clock.
         const result = validateCatalog(catalog, new Date());

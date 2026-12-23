@@ -83,6 +83,23 @@ describe("tool domain rules", () => {
         );
     });
 
+    it("tells screen readers which tools a European tool can replace", () => {
+        const tool: TTool = {
+            title: "Example",
+            url: "https://example.com",
+            description: "Hosts static sites.",
+            pricing: { kind: "free" },
+            category: "Hosting",
+            labels: ["hosting"],
+            europeanCountry: "SE",
+            alternativeTo: ["Netlify", "GitHub Pages"],
+        };
+
+        expect(formatAriaLabel(tool)).toBe(
+            "Visit Example. Hosts static sites. European alternative to Netlify and GitHub Pages. Free tool."
+        );
+    });
+
     describe("labelsOf", () => {
         const base: TTool = {
             title: "Example",

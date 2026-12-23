@@ -1,6 +1,6 @@
 import type { TTool } from "../../types/tools.d";
 import { normalize } from "../search/match";
-import { categoriesOf, formatPrice, labelsOf } from "./domain";
+import { categoriesOf, describeAlternative, formatPrice, labelsOf } from "./domain";
 
 export const toSearchText = (tool: TTool): string =>
     normalize(
@@ -9,6 +9,7 @@ export const toSearchText = (tool: TTool): string =>
             tool.description,
             ...categoriesOf(tool),
             ...labelsOf(tool).map(({ text }) => text),
+            describeAlternative(tool),
             formatPrice(tool.pricing),
         ].join(" ")
     );

@@ -6,7 +6,7 @@ import {
 import PricingBadge from "./PricingBadge";
 import ToolLabels from "./ToolLabels";
 import ToolRating from "./ToolRating";
-import { formatAriaLabel, formatPrice, labelsOf } from "../../utils/tools/domain";
+import { describeAlternative, formatAriaLabel, formatPrice, labelsOf } from "../../utils/tools/domain";
 import { toSearchText } from "../../utils/tools/filter";
 
 const STYLES = {
@@ -14,6 +14,7 @@ const STYLES = {
     LINK: "flex h-full flex-col hover:no-underline group focus-editorial",
     TITLE: "text-2xl font-black text-foreground group-hover:text-editorial transition-colors leading-none tracking-tight flex-grow uppercase",
     DESCRIPTION: "text-foreground leading-relaxed text-sm sm:text-base font-serif opacity-90 text-justify hyphens-auto line-clamp-4",
+    ALTERNATIVE: "mt-3 text-sm font-medium text-foreground",
     PRICE_LABEL: "text-[11px] font-mono uppercase tracking-widest text-muted-foreground",
     READ_MORE: "text-[11px] font-mono uppercase tracking-widest text-editorial font-bold group-hover:underline"
 };
@@ -45,6 +46,9 @@ const ToolItem = React.memo(({ tool }) => {
                     <p className={STYLES.DESCRIPTION}>
                         {tool.description}
                     </p>
+                    {tool.alternativeTo && (
+                        <p className={STYLES.ALTERNATIVE}>{describeAlternative(tool)}</p>
+                    )}
 
                     <div className="mt-auto flex items-center justify-between pt-4">
                         {tool.pricing.kind === "paid" && (

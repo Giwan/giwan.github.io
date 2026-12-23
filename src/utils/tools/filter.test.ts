@@ -27,4 +27,9 @@ describe("tool filter rules", () => {
         expect(matchesQuery(dutchText, "netherlands")).toBe(true);
         expect(matchesQuery(text, "europe")).toBe(false);
     });
+
+    it("finds a European tool by the tool it can replace", () => {
+        const penpot = toSearchText({ ...tool, europeanCountry: "ES", alternativeTo: ["Figma"] });
+        expect(matchesQuery(penpot, "figma alternative")).toBe(true);
+    });
 });
