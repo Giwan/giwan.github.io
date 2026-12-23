@@ -256,6 +256,7 @@ export const AccessibilityControls: React.FC = () => {
                 <div><kbd className="rounded-none bg-muted px-1 py-0.5 text-xs">Alt + ←</kbd> Navigate back</div>
                 <div><kbd className="rounded-none bg-muted px-1 py-0.5 text-xs">Alt + →</kbd> Navigate forward</div>
                 <div><kbd className="rounded-none bg-muted px-1 py-0.5 text-xs">Ctrl/Cmd + K</kbd> Search</div>
+                <div><kbd className="rounded-none bg-muted px-1 py-0.5 text-xs">/</kbd> Search tools, on the tools page</div>
               </div>
             </div>
           </div>

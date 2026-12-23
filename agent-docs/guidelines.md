@@ -18,6 +18,25 @@ Standardized practices for code quality and maintainability.
   defined in `:root`.
 - **Theming**: Refer to `tailwind.config.js` for colors and typography.
 
+## Keyboard Access
+
+Every feature must work fully with a keyboard. This applies to every change,
+without being asked. A feature is not done until all of these hold:
+
+1. **Reachable**: Tab reaches every control in reading order. Use native links,
+   buttons, and inputs. Do not put click handlers on other elements.
+2. **Operable**: every mouse, touch, or drag action has a keyboard equivalent.
+   Escape closes or clears, and focus is never trapped.
+3. **Visible**: the focused element has a clear outline. Use `focus-editorial`.
+4. **Predictable**: focus never disappears. When a feature removes or hides the
+   focused element, move focus to a sensible place.
+5. **Efficient**: a control behind a long list of links gets a shortcut or an
+   earlier position. Show shortcuts on the page and list them in
+   `AccessibilityControls.tsx`. Check that list for conflicts first. Single-key
+   shortcuts must respect the Keyboard Navigation switch in that panel.
+6. **Tested**: unit tests cover the key handling. Also use the built page in a
+   browser with the keyboard only.
+
 ## TypeScript usage
 
 - **Strict Types**: Avoid `any` at all costs.

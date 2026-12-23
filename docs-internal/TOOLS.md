@@ -92,6 +92,16 @@ HTML with their search text in `data-tool-search`, so `src/scripts/toolFilter.ts
 only shows and hides them. Without JavaScript the box stays hidden and the full
 list remains.
 
+Keyboard control:
+
+| Key | Where | Result |
+| --- | --- | --- |
+| `/` | Anywhere on `/tools/`, except in a text field | Focuses the box and selects its text |
+| Down or Enter | In the box | Focuses the first matching tool |
+| Escape | In the box | Clears the text and shows all tools |
+
+The Keyboard Navigation switch in the footer's accessibility panel turns `/` off.
+
 Labels are predefined strings in `src/data/labels.ts`. Add a label there before
 using it, keep 2 to 5 labels per tool, and remove unused labels when entries are
 removed.
@@ -104,6 +114,7 @@ Pure modules under `src/utils/tools/` hold the domain rules and take values:
 - `validation.ts` validates one tool and the whole catalog, including duplicate
   titles, URLs, categories, labels, pricing, and verification dates.
 - `filter.ts` builds the search text of a tool and matches a query against it.
+- `filterKeys.ts` maps key presses to filter actions.
 - `freshness.ts` classifies tools by verification age against an injected `now`.
 - `pool.ts` bounds concurrency for async work.
 - `audit.ts` exports `createUrlAuditor`, a factory with injected `fetchUrl`,

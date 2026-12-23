@@ -25,6 +25,12 @@ directory:
 Before starting any task, an agent **must** read this file and `@import` it into
 its context.
 
+## Keyboard Access
+
+Every feature must be fully keyboard accessible, always, without being asked.
+Apply the Keyboard Access checklist in `agent-docs/guidelines.md` to every plan
+and code change, and test it with the keyboard before reporting the work as done.
+
 ## Architecture and Plan Review
 
 Apply the five pure-function and injected-dependency factory rules in

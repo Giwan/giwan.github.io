@@ -3,6 +3,7 @@
  * Text filter for the tool cards on the page. The controls stay hidden until the
  * script runs, so visitors without JavaScript see the full list and no dead input.
  */
+const keyClass = "border border-border px-1.5 py-0.5 font-mono text-[11px]";
 ---
 
 <search class="block" data-tool-filter hidden>
@@ -14,14 +15,28 @@
         type="search"
         autocomplete="off"
         spellcheck="false"
+        aria-describedby="tool-filter-keys"
+        aria-keyshortcuts="/"
         class="focus-editorial h-11 w-full max-w-md rounded-none border border-border bg-background px-3 text-base text-foreground"
     />
+    <p
+        id="tool-filter-keys"
+        class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-muted-foreground pointer-coarse:hidden"
+    >
+        <span><kbd class={keyClass}>/</kbd> to search</span>
+        <span><kbd class={keyClass}>↓</kbd> or <kbd class={keyClass}>Enter</kbd> for the results</span>
+        <span><kbd class={keyClass}>Esc</kbd> to clear</span>
+    </p>
     <p class="mt-2 min-h-6 text-sm text-muted-foreground" role="status" data-tool-filter-status></p>
 </search>
 
 <script>
-    import { initToolFilter } from "../../scripts/toolFilter";
+    import { createFilterShortcut, initToolFilter } from "../../scripts/toolFilter";
 
     // Client-side navigation swaps the page without reloading scripts.
     document.addEventListener("astro:page-load", () => initToolFilter(document));
+    document.addEventListener("keydown", createFilterShortcut({
+        root: document,
+        readPreferences: () => localStorage.getItem("accessibility-preferences"),
+    }));
 </script>
