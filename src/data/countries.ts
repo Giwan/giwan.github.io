@@ -1,14 +1,21 @@
 /** European home countries of tool makers, by ISO 3166 code. Add one when a tool needs it. */
 export const europeanCountries = Object.freeze({
     CH: "switzerland",
+    CZ: "czechia",
     DE: "germany",
     DK: "denmark",
     EE: "estonia",
     ES: "spain",
     FI: "finland",
     FR: "france",
+    GB: "united kingdom",
+    HU: "hungary",
+    IT: "italy",
     LU: "luxembourg",
+    LV: "latvia",
     NL: "netherlands",
+    PL: "poland",
     SE: "sweden",
     SI: "slovenia",
+    SK: "slovakia",
 } as const);

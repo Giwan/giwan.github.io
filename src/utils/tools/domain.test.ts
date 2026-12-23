@@ -1,4 +1,5 @@
 import {
+    groupByCountry,
     labelsOf,
     describePricing,
     formatAriaLabel,
@@ -101,6 +102,28 @@ describe("tool domain rules", () => {
                 { text: "hosting" },
                 { text: "european", flag: "EU" },
                 { text: "netherlands", flag: "NL" },
+            ]);
+        });
+    });
+
+    describe("groupByCountry", () => {
+        const make = (title: string, europeanCountry?: TTool["europeanCountry"], stars?: TStars): TTool => ({
+            title,
+            url: `https://${title}.example`,
+            description: "A description that is long enough.",
+            pricing: { kind: "free" },
+            category: "Hosting",
+            labels: ["hosting"],
+            europeanCountry,
+            rating: stars && { stars, reason: "A reason that is long enough." },
+        });
+
+        it("groups European tools by country name and leaves out the rest", () => {
+            const groups = groupByCountry([make("a", "GB"), make("b"), make("c", "DE"), make("d", "GB", 4)]);
+
+            expect(groups.map(({ name, id, tools }) => [name, id, tools.map((tool) => tool.title)])).toEqual([
+                ["Germany", "germany", ["c"]],
+                ["United Kingdom", "united-kingdom", ["d", "a"]],
             ]);
         });
     });

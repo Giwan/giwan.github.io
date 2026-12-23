@@ -37,6 +37,15 @@ export const toolsPage: TPageMeta = {
         "A curated collection of tools for developers and designers, from AI coding agents and frameworks to hosting, testing, and design, with ratings and prices.",
 };
 
+/** `src/pages/tools/european.astro`: tools from every category, grouped by country. */
+export const europeanToolsPage: TPageMeta = {
+    title: "European tools for developers and designers",
+    description:
+        "Developer and design tools made in Europe, grouped by country: hosting, AI assistants, analytics, and design apps from makers based in Europe.",
+};
+
+export const europeanToolsPath = "/tools/european/";
+
 export const categoryPages: Readonly<Record<TSubCategory, TCategoryPage>> = {
     Design: {
         slug: "Design",

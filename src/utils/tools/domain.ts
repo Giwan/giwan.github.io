@@ -1,5 +1,5 @@
 import { europeanCountries } from "../../data/countries";
-import type { TCardLabel, TCategory, TPricing, TRating, TTool } from "../../types/tools.d";
+import type { TCardLabel, TCategory, TEuropeanCountry, TPricing, TRating, TTool } from "../../types/tools.d";
 
 export const MAX_RATING = 5;
 
@@ -72,3 +72,27 @@ export const formatAriaLabel = (tool: TTool): string => {
     const separator = tool.description.trimEnd().endsWith(".") ? " " : ". ";
     return `Visit ${tool.title}. ${tool.description.trimEnd()}${separator}${describePricing(tool.pricing)}${describeRating(tool.rating)}`;
 };
+
+export type TCountryGroup = {
+    country: TEuropeanCountry;
+    /** Country name for headings, such as "United Kingdom". */
+    name: string;
+    /** Anchor of the group on the page, such as "united-kingdom". */
+    id: string;
+    tools: TTool[];
+};
+
+const toTitleCase = (text: string): string =>
+    text.replace(/(^|\s)\S/g, (start) => start.toUpperCase());
+
+/** European tools per country, in alphabetical order. Leaves out countries without tools. */
+export const groupByCountry = (tools: readonly TTool[]): TCountryGroup[] =>
+    (Object.keys(europeanCountries) as TEuropeanCountry[])
+        .map((country) => ({
+            country,
+            name: toTitleCase(europeanCountries[country]),
+            id: europeanCountries[country].replace(/\s+/g, "-"),
+            tools: sortByRating(tools.filter((tool) => tool.europeanCountry === country)),
+        }))
+        .filter((group) => group.tools.length > 0)
+        .sort((a, b) => a.name.localeCompare(b.name, "en"));

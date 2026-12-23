@@ -2,7 +2,8 @@
 import Categories from "../../components/Categories/Categories";
 import ToolFilter from "../../components/ToolsList/ToolFilter.astro";
 import ToolsList from "../../components/ToolsList/ToolsList";
-import { toolsPage } from "../../data/categories";
+import Flag from "../../components/ToolsList/Flag";
+import { europeanToolsPath, toolsPage } from "../../data/categories";
 import PageLayout from "../../layouts/PageLayout.astro";
 ---
 
@@ -11,6 +12,15 @@ import PageLayout from "../../layouts/PageLayout.astro";
         <header>
             <h1 class="text-3xl font-serif font-bold tracking-tight mb-4">Developer Tools</h1>
             <p class="text-muted-foreground text-lg">{toolsPage.description}</p>
+            <p class="mt-4">
+                <a
+                    href={europeanToolsPath}
+                    class="focus-editorial inline-flex items-center gap-2 text-editorial underline underline-offset-4"
+                >
+                    <Flag code="EU" />
+                    European tools by country
+                </a>
+            </p>
         </header>
         <ToolFilter />
         <Categories category="all" />

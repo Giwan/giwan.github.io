@@ -274,6 +274,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Monitoring",
         labels: ["analytics", "ux", "heatmaps", "feedback", "behavior"],
+        europeanCountry: "FR",
         lastVerified: "2026-12-22",
     },
     "coolors.co": {
@@ -283,6 +284,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Design",
         labels: ["design", "productivity", "accessibility"],
+        europeanCountry: "IT",
         lastVerified: "2026-12-22",
     },
     "copilot.com": {
@@ -301,6 +303,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Project Management",
         labels: ["productivity", "notes", "design", "collaboration"],
+        europeanCountry: "HU",
         lastVerified: "2026-12-22",
     },
     "create.t3.gg": {
@@ -412,6 +415,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Design",
         labels: ["productivity", "image", "diagram"],
+        europeanCountry: "GB",
         lastVerified: "2026-12-22",
     },
     "dribbble.com": {
@@ -478,6 +482,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Design",
         labels: ["productivity", "collaboration", "wireframe", "opensource"],
+        europeanCountry: "CZ",
         lastVerified: "2026-12-22",
     },
     "figma.com": {
@@ -514,6 +519,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Design",
         labels: ["productivity", "design", "prototype"],
+        europeanCountry: "NL",
         lastVerified: "2026-12-22",
     },
     "gatsbyjs.com": {
@@ -596,6 +602,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Writing",
         labels: ["documentation"],
+        europeanCountry: "GB",
         lastVerified: "2026-12-22",
     },
     "grafana.com": {
@@ -680,6 +687,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Developer",
         labels: ["productivity", "api", "testing", "opensource", "collaboration"],
+        europeanCountry: "GB",
         lastVerified: "2026-12-22",
     },
     "httpie.io": {
@@ -698,6 +706,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Design",
         labels: ["design", "productivity", "accessibility"],
+        europeanCountry: "CZ",
         lastVerified: "2026-12-22",
     },
     "iconify.design": {
@@ -707,6 +716,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Design",
         labels: ["design", "opensource", "productivity"],
+        europeanCountry: "EE",
         lastVerified: "2026-12-22",
     },
     "insomnia.rest": {
@@ -761,6 +771,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Developer",
         labels: ["productivity", "engineering"],
+        europeanCountry: "PL",
         lastVerified: "2026-12-22",
     },
     "kilo.ai": {
@@ -991,6 +1002,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Design",
         labels: ["productivity", "prototype"],
+        europeanCountry: "LV",
         lastVerified: "2026-12-22",
     },
     "ollama.com": {
@@ -1066,6 +1078,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Design",
         labels: ["productivity", "design", "prototype", "opensource", "collaboration"],
+        europeanCountry: "ES",
         lastVerified: "2026-12-22",
     },
     "percy.io": {
@@ -1147,6 +1160,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "paid", amount: 9, currency: "USD" },
         category: "Monitoring",
         labels: ["analytics", "privacy", "web", "gdpr", "lightweight"],
+        europeanCountry: "EE",
         lastVerified: "2026-12-22",
     },
     "playwright.dev": {
@@ -1458,6 +1472,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Design",
         labels: ["design", "opensource", "productivity"],
+        europeanCountry: "PL",
         lastVerified: "2026-12-22",
     },
     "testing-library.com": {
@@ -1476,6 +1491,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Design",
         labels: ["productivity", "prototype"],
+        europeanCountry: "GB",
         lastVerified: "2026-12-22",
     },
     "tiny-helpers.dev": {
@@ -1485,6 +1501,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Software",
         labels: ["productivity", "project"],
+        europeanCountry: "DE",
         lastVerified: "2026-12-22",
     },
     "toggl.com": {
@@ -1494,6 +1511,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Project Management",
         labels: ["productivity", "management", "tracking"],
+        europeanCountry: "EE",
         lastVerified: "2026-12-22",
     },
     "transip.eu/vps": {
@@ -1522,6 +1540,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Project Management",
         labels: ["productivity", "design"],
+        europeanCountry: "LV",
         lastVerified: "2026-12-22",
     },
     "txtfiddle.com": {
@@ -1531,6 +1550,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "free" },
         category: "Writing",
         labels: ["productivity", "writing"],
+        europeanCountry: "DE",
         lastVerified: "2026-12-22",
     },
     "unsplash.com": {
@@ -1558,6 +1578,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Monitoring",
         labels: ["monitoring", "uptime", "alerts", "availability", "status"],
+        europeanCountry: "SK",
         lastVerified: "2026-12-22",
     },
     "usebruno.com": {
@@ -1684,6 +1705,7 @@ const tools: TToolCatalog = Object.freeze({
         pricing: { kind: "freemium" },
         category: "Software",
         labels: ["productivity", "email"],
+        europeanCountry: "NL",
         lastVerified: "2026-12-22",
     },
     "xprivo.com": {

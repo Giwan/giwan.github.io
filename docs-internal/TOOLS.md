@@ -19,7 +19,7 @@ banners and point here.
 | `category` | `TCategory` | One of the 12 values in `subCategories` (`src/data/categories.ts`) |
 | `alsoIn` | `TCategory[]?` | Other categories that list the tool too; no repeats |
 | `labels` | `TLabel[]` | 1 to 5 unique values from `src/data/labels.ts` |
-| `europeanCountry` | `TEuropeanCountry?` | Home country of a European maker, a code from `src/data/countries.ts` |
+| `europeanCountry` | `TEuropeanCountry?` | Country code from `src/data/countries.ts`; see [European tools](#european-tools) |
 | `rating` | `TRating?` | `{ stars, reason }` with 1 to 5 whole `stars` and a `reason` of 20 to 90 characters; leave out for unrated tools |
 | `lastVerified` | `string?` | Past or current ISO date (`YYYY-MM-DD`) |
 
@@ -114,12 +114,24 @@ Labels are predefined strings in `src/data/labels.ts`. Add a label there before
 using it, keep 2 to 5 labels per tool, and remove unused labels when entries are
 removed.
 
-`europeanCountry` adds two labels to the card and the search text: "european" and
-the country name, each with a flag on the card. A new country needs its name in
-`src/data/countries.ts` and its flag in `src/components/ToolsList/Flag.tsx`; the
-type check fails without the flag. Do not write the two labels in `labels`. Use the country where the maker
-is based, not where it hosts its servers. "European" includes countries outside
-the EU, such as Switzerland.
+## European tools
+
+Set `europeanCountry` when the maker is based and registered in Europe, and is
+not part of a company from elsewhere. Investors from outside Europe do not
+matter. For a tool made by one person, use the country where that person lives.
+Leave the field out when sources disagree. The country of the maker says nothing
+about where a tool stores data. Europe includes countries outside the EU, such
+as Switzerland and the United Kingdom.
+
+The field adds two labels to the card and the search text: "european" and the
+country name, each with a flag. Do not write them in `labels`.
+
+`/tools/european/` lists these tools by country. `src/pages/tools/european.astro`
+builds it from `groupByCountry` in `src/utils/tools/domain.ts`, so a tool with
+the field appears there without further changes.
+
+A new country needs its name in `src/data/countries.ts` and its flag in
+`src/components/ToolsList/Flag.tsx`. The type check fails without the flag.
 
 ## Code shape
 

@@ -1,0 +1,29 @@
+---
+import CountryLinks from "../../components/ToolsList/CountryLinks";
+import CountrySection from "../../components/ToolsList/CountrySection";
+import { europeanToolsPage } from "../../data/categories";
+import tools from "../../data/tools";
+import PageLayout from "../../layouts/PageLayout.astro";
+import { groupByCountry } from "../../utils/tools/domain";
+
+const groups = groupByCountry(Object.values(tools));
+const toolCount = groups.reduce((total, group) => total + group.tools.length, 0);
+---
+
+<PageLayout content={europeanToolsPage}>
+    <div class="space-y-8">
+        <header>
+            <h1 class="text-3xl font-serif font-bold tracking-tight mb-4">European Tools</h1>
+            <p class="text-muted-foreground text-lg">
+                {toolCount} tools from {groups.length} European countries, inside and outside the EU. Each maker is based in
+                Europe and is not part of a company from elsewhere, though it can have investors from outside Europe. Data
+                may still be stored elsewhere, so check that with the maker.
+            </p>
+            <p class="mt-4">
+                <a href="/tools/" class="focus-editorial text-editorial underline underline-offset-4">All tools</a>
+            </p>
+        </header>
+        <CountryLinks groups={groups} />
+        {groups.map((group) => <CountrySection {...group} />)}
+    </div>
+</PageLayout>
