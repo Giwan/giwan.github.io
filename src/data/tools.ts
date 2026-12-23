@@ -1036,6 +1036,16 @@ const tools: TToolCatalog = Object.freeze({
         labels: ["framework", "typescript", "performance", "resumable", "jamstack"],
         lastVerified: "2026-12-22",
     },
+    "proton.me/lumo": {
+        title: "Lumo",
+        url: "https://proton.me/lumo",
+        description: "Private AI assistant from Proton in Switzerland. Encrypts saved chats so only you can read them. Includes Lumo Code, an open-source coding agent for the terminal.",
+        pricing: { kind: "freemium" },
+        category: "Software",
+        alsoIn: ["Agents (CLI)"],
+        labels: ["ai-powered", "privacy", "productivity", "terminal", "opensource"],
+        lastVerified: "2026-12-23",
+    },
     "radix-ui.com/colors": {
         title: "Radix Colors",
         url: "https://www.radix-ui.com/colors",
