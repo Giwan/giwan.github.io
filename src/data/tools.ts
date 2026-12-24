@@ -1441,6 +1441,16 @@ const tools: TToolCatalog = Object.freeze({
         alternativeTo: ["Netlify", "GitHub Pages"],
         lastVerified: "2026-12-23",
     },
+    "stitch.google.com": {
+        title: "Stitch",
+        url: "https://stitch.google.com/",
+        description: "Google's AI UI generator. Turn a text prompt or sketch into screen designs and export HTML, Tailwind code, or Figma layouts.",
+        pricing: { kind: "freemium" },
+        category: "IDE",
+        alsoIn: ["Design"],
+        labels: ["ai-powered", "design", "prototype", "productivity"],
+        lastVerified: "2026-12-24",
+    },
     "storybook.js.org": {
         title: "Storybook",
         url: "https://storybook.js.org/",
@@ -1554,6 +1564,16 @@ const tools: TToolCatalog = Object.freeze({
         category: "Project Management",
         labels: ["project", "management", "productivity"],
         lastVerified: "2026-12-22",
+    },
+    "tryjuice.ai": {
+        title: "Juice",
+        url: "https://tryjuice.ai/",
+        description: "AI design model that turns a brief into a website, web app, or mobile interface as one HTML file with hosted images. Pay-as-you-go credits from USD 1 via the playground, API, or MCP.",
+        pricing: { kind: "paid", amount: 1, currency: "USD" },
+        category: "IDE",
+        alsoIn: ["Design"],
+        labels: ["ai-powered", "design", "prototype", "productivity"],
+        lastVerified: "2026-12-24",
     },
     "tweek.so": {
         title: "Tweek",
