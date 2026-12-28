@@ -8,7 +8,6 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import { AccessibilityControls } from '../AccessibilityControls';
 import { useAccessibility } from '../../hooks/useAccessibility';
 
-// Mock the useAccessibility hook
 jest.mock('../../hooks/useAccessibility');
 
 const mockUseAccessibility = useAccessibility as jest.MockedFunction<typeof useAccessibility>;
@@ -34,57 +33,49 @@ beforeEach(() => {
   mockUseAccessibility.mockReturnValue(mockAccessibilityHook);
 });
 
+const openPanel = () => {
+  fireEvent.click(screen.getByRole('button', { name: 'Accessibility settings' }));
+  return screen.getByRole('dialog');
+};
+
 describe('AccessibilityControls', () => {
-  it('should render the toggle button', () => {
+  it('exposes a stable trigger name with expanded state', () => {
     render(<AccessibilityControls />);
-    
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    expect(toggleButton).toBeInTheDocument();
+
+    const trigger = screen.getByRole('button', { name: 'Accessibility settings' });
+    expect(trigger).toHaveAttribute('aria-haspopup', 'dialog');
+    expect(trigger).toHaveAttribute('aria-expanded', 'false');
+    openPanel();
+    expect(trigger).toHaveAttribute('aria-expanded', 'true');
   });
 
-  it('should open the controls panel when toggle button is clicked', () => {
+  it('labels the dialog before its content opens and announces opening', () => {
     render(<AccessibilityControls />);
-    
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-    
-    expect(screen.getByRole('dialog')).toBeInTheDocument();
+    const dialog = openPanel();
+
+    expect(dialog).toHaveAttribute('aria-labelledby', 'accessibility-controls-title');
     expect(screen.getByText('Accessibility Settings')).toBeInTheDocument();
-  });
-
-  it('should announce panel opening', () => {
-    render(<AccessibilityControls />);
-    
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-    
     expect(mockAccessibilityHook.announce).toHaveBeenCalledWith({
       message: 'Accessibility settings opened',
       priority: 'polite'
     });
   });
 
-  it('should display all accessibility controls', () => {
+  it('uses stable toggle names with matching aria-pressed states', () => {
     render(<AccessibilityControls />);
+    openPanel();
 
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-
-    expect(screen.getByText('Reduced Motion')).toBeInTheDocument();
-    expect(screen.getByText('Screen Reader Announcements')).toBeInTheDocument();
-    expect(screen.getByText('Focus Management')).toBeInTheDocument();
-    expect(screen.getByText('Keyboard Navigation')).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reduced motion' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Screen reader announcements' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Focus management' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Keyboard navigation enhancements' })).toHaveAttribute('aria-pressed', 'true');
   });
 
-  it('should toggle reduced motion when button is clicked', () => {
+  it('toggles reduced motion and announces the new state', () => {
     render(<AccessibilityControls />);
+    openPanel();
 
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-
-    const reducedMotionButton = screen.getByRole('button', { name: /enable reduced motion/i });
-    fireEvent.click(reducedMotionButton);
-
+    fireEvent.click(screen.getByRole('button', { name: 'Reduced motion' }));
     expect(mockAccessibilityHook.toggleReducedMotion).toHaveBeenCalled();
     expect(mockAccessibilityHook.announce).toHaveBeenCalledWith({
       message: 'Reduced motion enabled',
@@ -92,15 +83,11 @@ describe('AccessibilityControls', () => {
     });
   });
 
-  it('should toggle screen reader announcements when button is clicked', () => {
+  it('toggles screen reader announcements', () => {
     render(<AccessibilityControls />);
+    openPanel();
 
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-
-    const screenReaderButton = screen.getByRole('button', { name: /disable screen reader announcements/i });
-    fireEvent.click(screenReaderButton);
-
+    fireEvent.click(screen.getByRole('button', { name: 'Screen reader announcements' }));
     expect(mockAccessibilityHook.toggleScreenReaderAnnouncements).toHaveBeenCalled();
     expect(mockAccessibilityHook.announce).toHaveBeenCalledWith({
       message: 'Screen reader announcements disabled',
@@ -108,15 +95,11 @@ describe('AccessibilityControls', () => {
     });
   });
 
-  it('should toggle focus management when button is clicked', () => {
+  it('toggles focus management', () => {
     render(<AccessibilityControls />);
+    openPanel();
 
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-
-    const focusManagementButton = screen.getByRole('button', { name: /disable focus management/i });
-    fireEvent.click(focusManagementButton);
-
+    fireEvent.click(screen.getByRole('button', { name: 'Focus management' }));
     expect(mockAccessibilityHook.toggleFocusManagement).toHaveBeenCalled();
     expect(mockAccessibilityHook.announce).toHaveBeenCalledWith({
       message: 'Focus management disabled',
@@ -124,15 +107,11 @@ describe('AccessibilityControls', () => {
     });
   });
 
-  it('should toggle keyboard navigation when button is clicked', () => {
+  it('toggles keyboard navigation', () => {
     render(<AccessibilityControls />);
+    openPanel();
 
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-    
-    const keyboardNavButton = screen.getByRole('button', { name: /disable keyboard navigation enhancements/i });
-    fireEvent.click(keyboardNavButton);
-
+    fireEvent.click(screen.getByRole('button', { name: 'Keyboard navigation enhancements' }));
     expect(mockAccessibilityHook.toggleKeyboardNavigation).toHaveBeenCalled();
     expect(mockAccessibilityHook.announce).toHaveBeenCalledWith({
       message: 'Keyboard navigation enhancements disabled',
@@ -140,28 +119,22 @@ describe('AccessibilityControls', () => {
     });
   });
 
-  it('should display keyboard shortcuts information', () => {
+  it('lists shortcuts and notes which ones respect the switch', () => {
     render(<AccessibilityControls />);
-
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
+    openPanel();
 
     expect(screen.getByText('Keyboard Shortcuts:')).toBeInTheDocument();
-    expect(screen.getByText('Skip to main content')).toBeInTheDocument();
-    expect(screen.getByText('Navigate back')).toBeInTheDocument();
-    expect(screen.getByText('Navigate forward')).toBeInTheDocument();
+    expect(screen.getByText(/Skip to main content/)).toBeInTheDocument();
+    expect(screen.getByText(/Navigate back/)).toBeInTheDocument();
+    expect(screen.getByText(/Navigate forward/)).toBeInTheDocument();
+    expect(screen.getByText(/respect the Keyboard Navigation switch/)).toBeInTheDocument();
   });
 
-  it('should close the panel when close button is clicked', () => {
+  it('closes the panel when the close button is clicked', () => {
     render(<AccessibilityControls />);
+    const dialog = openPanel();
 
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-
-    // Get the close button inside the dialog (the × button)
-    const dialog = screen.getByRole('dialog');
-    const closeButton = dialog.querySelector('button[aria-label="Close accessibility settings"]');
-    fireEvent.click(closeButton!);
+    fireEvent.click(screen.getByRole('button', { name: 'Close accessibility settings' }));
 
     expect(dialog).not.toHaveAttribute('open');
     expect(mockAccessibilityHook.announce).toHaveBeenCalledWith({
@@ -170,7 +143,7 @@ describe('AccessibilityControls', () => {
     });
   });
 
-  it('should reflect current preference states in button labels', () => {
+  it('reflects current preference states in aria-pressed', () => {
     mockUseAccessibility.mockReturnValue({
       ...mockAccessibilityHook,
       preferences: {
@@ -182,13 +155,11 @@ describe('AccessibilityControls', () => {
     });
 
     render(<AccessibilityControls />);
+    openPanel();
 
-    const toggleButton = screen.getByRole('button', { name: /open accessibility settings/i });
-    fireEvent.click(toggleButton);
-
-    expect(screen.getByRole('button', { name: /disable reduced motion/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /enable screen reader announcements/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /disable focus management/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /enable keyboard navigation enhancements/i })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Reduced motion' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Screen reader announcements' })).toHaveAttribute('aria-pressed', 'false');
+    expect(screen.getByRole('button', { name: 'Focus management' })).toHaveAttribute('aria-pressed', 'true');
+    expect(screen.getByRole('button', { name: 'Keyboard navigation enhancements' })).toHaveAttribute('aria-pressed', 'false');
   });
 });

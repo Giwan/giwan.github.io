@@ -12,9 +12,9 @@ export function StepPanel({ steps, dividend, divisor, result }: Props) {
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="steps-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="steps-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="steps-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           Step by step
-        </h3>
+        </h2>
         <p className="text-sm text-muted-foreground" aria-live="polite">
           mod({dividend}, {divisor}) = <strong className="font-mono text-editorial">{result}</strong>
         </p>

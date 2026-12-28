@@ -151,23 +151,23 @@ const NetworkErrorHandler: React.FC<NetworkErrorHandlerProps> = ({
   const canRetry = errorType !== 'not-found';
 
   return (
-    <div className="bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg p-4 my-4">
+    <div role="alert" className="bg-background border border-control-border rounded-lg p-4 my-4">
       <div className="flex items-start">
-        <AlertTriangle className="h-5 w-5 text-red-500 mt-0.5 mr-3 flex-shrink-0" />
+        <AlertTriangle className="h-5 w-5 text-destructive mt-0.5 mr-3 flex-shrink-0" aria-hidden="true" />
         <div className="flex-1 min-w-0">
-          <h3 className="text-sm font-medium text-red-800 dark:text-red-200 mb-1">
+          <h3 className="text-sm font-medium text-destructive mb-1">
             {errorMessage.title}
           </h3>
-          <p className="text-sm text-red-700 dark:text-red-300 mb-3">
+          <p className="text-sm text-foreground mb-3">
             {errorMessage.description}
           </p>
 
           {/* Network Status Indicator */}
-          <div className="flex items-center mb-3 text-xs text-red-600 dark:text-red-400">
+          <div className="flex items-center mb-3 text-xs text-muted-foreground">
             {networkStatus.isOnline ? (
-              <Wifi className="h-3 w-3 mr-1" />
+              <Wifi className="h-3 w-3 mr-1" aria-hidden="true" />
             ) : (
-              <WifiOff className="h-3 w-3 mr-1" />
+              <WifiOff className="h-3 w-3 mr-1" aria-hidden="true" />
             )}
             <span>
               {networkStatus.isOnline ? 'Online' : 'Offline'}
@@ -179,7 +179,7 @@ const NetworkErrorHandler: React.FC<NetworkErrorHandlerProps> = ({
 
           {/* Retry Information */}
           {retryCount > 0 && (
-            <div className="mb-3 text-xs text-red-600 dark:text-red-400">
+            <div className="mb-3 text-xs text-muted-foreground">
               Retry attempts: {retryCount}
               {lastRetryTime && (
                 <span className="ml-2">
@@ -193,18 +193,18 @@ const NetworkErrorHandler: React.FC<NetworkErrorHandlerProps> = ({
           <div className="flex flex-wrap gap-2">
             {canRetry && (
               <button
-                onClick={handleManualRetry}
-                disabled={isRetrying}
-                className="inline-flex items-center px-3 py-1.5 bg-red-100 hover:bg-red-200 dark:bg-red-800 dark:hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed text-red-800 dark:text-red-200 text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+                onClick={isRetrying ? undefined : handleManualRetry}
+                aria-disabled={isRetrying}
+                className="focus-editorial inline-flex min-h-8 items-center px-3 py-1.5 bg-muted hover:bg-accent text-foreground text-xs font-medium rounded-md transition-colors"
               >
-                <RefreshCw className={`h-3 w-3 mr-1 ${isRetrying ? 'animate-spin' : ''}`} />
+                <RefreshCw className={`h-3 w-3 mr-1 ${isRetrying ? 'animate-spin' : ''}`} aria-hidden="true" />
                 {isRetrying ? 'Retrying...' : 'Try Again'}
               </button>
             )}
 
             <button
               onClick={() => window.location.reload()}
-              className="inline-flex items-center px-3 py-1.5 bg-red-100 hover:bg-red-200 dark:bg-red-800 dark:hover:bg-red-700 text-red-800 dark:text-red-200 text-xs font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+              className="focus-editorial inline-flex min-h-8 items-center px-3 py-1.5 bg-muted hover:bg-accent text-foreground text-xs font-medium rounded-md transition-colors"
             >
               Reload Page
             </button>
@@ -212,18 +212,18 @@ const NetworkErrorHandler: React.FC<NetworkErrorHandlerProps> = ({
 
           {/* Custom Content */}
           {children && (
-            <div className="mt-3 pt-3 border-t border-red-200 dark:border-red-700">
+            <div className="mt-3 pt-3 border-t border-border">
               {children}
             </div>
           )}
 
           {/* Technical Details (Development Only) */}
           {process.env.NODE_ENV === 'development' && (
-            <details className="mt-3 pt-3 border-t border-red-200 dark:border-red-700">
-              <summary className="text-xs font-medium text-red-700 dark:text-red-300 cursor-pointer">
+            <details className="mt-3 pt-3 border-t border-border">
+              <summary className="focus-editorial min-h-6 text-xs font-medium text-foreground cursor-pointer">
                 Technical Details
               </summary>
-              <div className="mt-2 p-2 bg-red-100 dark:bg-red-900/40 rounded text-xs font-mono text-red-800 dark:text-red-300 overflow-auto max-h-32">
+              <div className="mt-2 p-2 bg-muted rounded text-xs font-mono text-foreground overflow-auto max-h-32">
                 <div className="font-semibold mb-1">{error.name}</div>
                 <div className="mb-2">{error.message}</div>
                 {url && (
@@ -232,7 +232,7 @@ const NetworkErrorHandler: React.FC<NetworkErrorHandlerProps> = ({
                   </div>
                 )}
                 {error.stack && (
-                  <div className="text-red-600 dark:text-red-400 whitespace-pre-wrap">
+                  <div className="text-muted-foreground whitespace-pre-wrap">
                     {error.stack.split('\n').slice(0, 5).join('\n')}
                   </div>
                 )}

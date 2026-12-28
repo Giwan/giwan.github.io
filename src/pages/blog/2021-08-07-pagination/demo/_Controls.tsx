@@ -11,13 +11,13 @@ type Props = {
 };
 
 const inputClass =
-  'focus-editorial w-20 rounded-none border border-border bg-background px-2 py-1 text-sm text-foreground';
+  'focus-editorial w-20 rounded-none border border-control-border bg-background px-2 py-1 text-sm text-foreground';
 const buttonClass =
-  'focus-editorial rounded-none border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial';
+  'focus-editorial rounded-none border border-control-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial';
 
 export function Controls({ summary, valid, onTotalChange, onCurrentChange, onReset }: Props) {
   return (
-    <fieldset className="rounded-none border border-border p-4">
+    <fieldset className="rounded-none border border-control-border p-4">
       <legend className="px-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Controls
       </legend>

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useRef } from "react";
 import { useStore } from "@nanostores/react";
 import { $isMobileMenuOpen } from "../stores/mobileMenuStore";
 
@@ -8,19 +8,25 @@ interface ConditionalContentProps {
 }
 
 /**
- * ConditionalContent component that conditionally renders its children
- * based on whether the mobile menu is open or not.
- * 
- * @param {Object} props - Component props
- * @param {React.ReactNode} props.children - Content to conditionally render
- * @param {boolean} [props.hideWhenMenuOpen=true] - Whether to hide content when menu is open
- * @returns {React.ReactNode|null} The children or null based on menu state
+ * Hides the page body behind the mobile menu. Focus is moved to the menu
+ * trigger first so hiding the subtree never drops keyboard focus.
  */
+const wrapperClassName = (shouldHide: boolean): string => (shouldHide ? "hidden" : "contents");
+
 const ConditionalContent = ({ children, hideWhenMenuOpen = true }: ConditionalContentProps) => {
   const isMobileMenuOpen = useStore($isMobileMenuOpen);
+  const wrapperRef = useRef<HTMLDivElement>(null);
+  const shouldHide = isMobileMenuOpen && hideWhenMenuOpen;
+
+  useEffect(() => {
+    if (!shouldHide) return;
+    if (wrapperRef.current?.contains(document.activeElement)) {
+      document.querySelector<HTMLElement>(".menu-button")?.focus();
+    }
+  }, [shouldHide]);
 
   return (
-    <div className={isMobileMenuOpen && hideWhenMenuOpen ? 'hidden' : 'contents'}>
+    <div ref={wrapperRef} className={wrapperClassName(shouldHide)}>
       {children}
     </div>
   );

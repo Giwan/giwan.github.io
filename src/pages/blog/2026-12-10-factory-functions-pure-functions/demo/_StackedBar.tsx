@@ -16,9 +16,9 @@ export function StackedBar({ state, products }: Props) {
 
   return (
     <section className="mt-4" aria-labelledby="stacked-bar-heading">
-      <h3 id="stacked-bar-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+      <h2 id="stacked-bar-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Server truth vs optimistic delta
-      </h3>
+      </h2>
 
       <svg
         viewBox={`0 0 ${BAR_CHART_WIDTH} ${barChartHeight(rows.length)}`}

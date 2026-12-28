@@ -35,8 +35,16 @@ const variantForIndex = (index: number): "featured" | "secondary" | "standard" =
     index === 0 ? "featured" : index <= 2 ? "secondary" : "standard";
 ---
 
-<section class="col-span-full">
-    <ul id="articles-list" class="grid grid-cols-1 md:grid-cols-6 gap-x-8 gap-y-12 mt-12 w-full border-t border-border pt-12">
+<section class="col-span-full" aria-labelledby="articles-heading">
+    <header class="mt-12 border-t border-border pt-12">
+        <h1 id="articles-heading" class="font-serif text-4xl md:text-6xl font-bold tracking-tight text-primary">
+            Articles
+        </h1>
+        <p class="mt-3 font-serif text-lg text-muted-foreground">
+            Notes on code, tools, and building for the web.
+        </p>
+    </header>
+    <ul id="articles-list" class="grid grid-cols-1 md:grid-cols-6 gap-x-8 gap-y-12 mt-12 w-full">
         {
             initialPosts.map((post, index) => (
                 <ArticleCard {...toCard(post)} variant={variantForIndex(index)} />
@@ -80,18 +88,26 @@ const variantForIndex = (index: number): "featured" | "secondary" | "standard" =
             const cursor = Number(button.dataset.cursor || 0);
             const nextPosts = remainingPosts.slice(cursor, cursor + postsPerPage);
 
+            let firstNewLink = null;
             nextPosts.forEach((post) => {
                 const clone = template.content.firstElementChild.cloneNode(true);
                 clone.querySelector('[data-date]').textContent = post.formattedDate;
                 clone.querySelector('[data-title]').textContent = post.title;
                 clone.querySelector('[data-description]').textContent = post.description;
-                clone.querySelector('a').setAttribute('href', post.url);
+                const link = clone.querySelector('a');
+                link.setAttribute('href', post.url);
                 articlesList.appendChild(clone);
+                firstNewLink ??= link;
             });
 
             const newCursor = cursor + nextPosts.length;
-            if (newCursor >= remainingPosts.length) button.remove();
-            else button.dataset.cursor = String(newCursor);
+            if (newCursor >= remainingPosts.length) {
+                // The button is going away, so hand focus to the first new article.
+                firstNewLink?.focus();
+                button.remove();
+            } else {
+                button.dataset.cursor = String(newCursor);
+            }
         });
     }
 </script>

@@ -15,9 +15,9 @@ export function WrapGrid({ divisor, rows }: Props) {
 
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="wrap-heading">
-      <h3 id="wrap-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+      <h2 id="wrap-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Wrap-around slots
-      </h3>
+      </h2>
       <div
         role="img"
         aria-label={`${divisor} slots numbered 0 to ${divisor - 1}. ${labels}.`}

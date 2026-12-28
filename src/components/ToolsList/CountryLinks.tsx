@@ -3,7 +3,7 @@ import type { TCountryGroup } from "../../utils/tools/domain";
 import Flag from "./Flag";
 
 const LINK =
-    "focus-editorial inline-flex h-9 items-center gap-2 rounded-none border border-border px-3 text-[11px] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:border-editorial hover:text-editorial";
+    "focus-editorial inline-flex h-9 items-center gap-2 rounded-none border border-control-border px-3 text-[11px] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:border-editorial hover:text-editorial";
 
 /** Jumps to a country further down the page. */
 const CountryLinks = ({ groups }: { groups: readonly TCountryGroup[] }) => (

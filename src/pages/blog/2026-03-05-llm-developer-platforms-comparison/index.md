@@ -62,7 +62,7 @@ Introduced by Anthropic, [MCP](https://modelcontextprotocol.io/) is the "Univers
 - **Case Study:** A developer at a fintech startup used an MCP server to let Claude query their internal staging database directly. This turned a 20-minute manual data lookup into a 5-second chat query.
 - **Beginner Tip:** Use [Smithery.ai](https://smithery.ai/) to find and install pre-built MCP servers without writing code.
 
-#### The Security Edge
+### The Security Edge
 MCP servers run locally. This means your sensitive API keys or database credentials never need to be sent to the LLM provider. The agent only gets the *output* of the tool, keeping your "secrets" within your own infrastructure.
 
 > [!TIP]

@@ -6,7 +6,7 @@ export type SearchShortcutDependencies = {
 };
 
 /** An empty search field does not count, so "/" never ends up as the first character. */
-const isTypingIn = (target: EventTarget | null): boolean =>
+export const isTypingIn = (target: EventTarget | null): boolean =>
     target instanceof HTMLElement &&
     !(target.matches("[data-search-field]") && (target as HTMLInputElement).value === "") &&
     (target.isContentEditable || target.matches("input, textarea, select"));

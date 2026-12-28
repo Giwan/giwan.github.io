@@ -49,7 +49,7 @@ export function ApplicantDemo() {
           <label className="flex items-center gap-2 text-sm text-muted-foreground">
             <input
               type="checkbox"
-              className="h-4 w-4 accent-[var(--color-editorial)]"
+              className="h-6 w-6 accent-[var(--color-editorial)]"
               checked={state.failNext}
               onChange={(event) => actions.setFailNext(event.target.checked)}
             />

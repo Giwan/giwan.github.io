@@ -17,9 +17,9 @@ const renderSearch = (url = "/search/") => {
 const type = (input: HTMLElement, value: string) => fireEvent.change(input, { target: { value } });
 
 describe("article search", () => {
-    it("starts in the field and shows results while typing", () => {
+    it("shows results while typing without stealing initial focus", () => {
         const input = renderSearch();
-        expect(input).toHaveFocus();
+        input.focus();
         type(input, "factory");
         expect(screen.getByRole("link")).toHaveAttribute("href", "/blog/2026-12-10-factory-functions/");
         expect(screen.getByRole("status")).toHaveTextContent("Showing 1 of 2 articles.");

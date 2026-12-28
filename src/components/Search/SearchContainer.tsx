@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useRef } from "react";
 import type { KeyboardEvent } from "react";
 import { posts } from "@/cache/searchData";
 import useQueryParams from "../../hooks/useQueryParams";
@@ -19,9 +19,6 @@ const SearchContainer = () => {
     const inputRef = useRef<HTMLInputElement>(null);
     const resultsRef = useRef<HTMLElement>(null);
     const search = searchPosts(posts, query);
-
-    // Searching is the only purpose of this page, so typing can start right away.
-    useEffect(() => inputRef.current?.focus(), []);
 
     const clear = () => {
         setQuery("");

@@ -6,7 +6,7 @@ import {
 import PricingBadge from "./PricingBadge";
 import ToolLabels from "./ToolLabels";
 import ToolRating from "./ToolRating";
-import { describeAlternative, formatAriaLabel, formatPrice, labelsOf } from "../../utils/tools/domain";
+import { describeAlternative, formatPrice, labelsOf } from "../../utils/tools/domain";
 import { toSearchText } from "../../utils/tools/filter";
 
 const STYLES = {
@@ -36,7 +36,6 @@ const ToolItem = React.memo(({ tool }) => {
                     href={tool.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label={formatAriaLabel(tool)}
                 >
                     <ToolHeader title={tool.title} pricing={tool.pricing} />
                     {tool.rating && <ToolRating rating={tool.rating} />}
@@ -52,12 +51,13 @@ const ToolItem = React.memo(({ tool }) => {
 
                     <div className="mt-auto flex items-center justify-between pt-4">
                         {tool.pricing.kind === "paid" && (
-                            <p className={STYLES.PRICE_LABEL} aria-label="Pricing information">
+                            <p className={STYLES.PRICE_LABEL}>
                                 Rate: {formatPrice(tool.pricing)}
                             </p>
                         )}
                         <span className={STYLES.READ_MORE}>
-                            Read More →
+                            Read More <span aria-hidden="true">→</span>
+                            <span className="sr-only"> (opens in a new tab)</span>
                         </span>
                     </div>
                 </a>

@@ -12,7 +12,7 @@ type Props = {
 };
 
 const buttonClass =
-  'focus-editorial rounded-none border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial';
+  'focus-editorial rounded-none border border-control-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial';
 
 const strategies: Strategy[] = ['recursive', 'loop'];
 
@@ -26,7 +26,7 @@ export function Controls({
   onReset,
 }: Props) {
   return (
-    <fieldset className="rounded-none border border-border p-4">
+    <fieldset className="rounded-none border border-control-border p-4">
       <legend className="px-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Controls
       </legend>
@@ -70,7 +70,7 @@ export function Controls({
               type="text"
               value={url}
               onChange={(event) => onUrlChange(index, event.target.value)}
-              className="focus-editorial min-w-0 flex-1 rounded-none border border-border bg-background px-2 py-1 font-mono text-sm"
+              className="focus-editorial min-w-0 flex-1 rounded-none border border-control-border bg-background px-2 py-1 font-mono text-sm"
             />
             <button
               type="button"

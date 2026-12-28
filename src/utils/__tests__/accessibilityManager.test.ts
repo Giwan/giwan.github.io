@@ -102,6 +102,11 @@ beforeAll(() => {
 beforeEach(() => {
   jest.clearAllMocks();
   mockLocalStorage.getItem.mockReturnValue(null);
+  mockMatchMedia.mockReturnValue({
+    matches: false,
+    addEventListener: jest.fn(),
+    removeEventListener: jest.fn(),
+  });
 });
 
 describe('AccessibilityManager', () => {
@@ -301,7 +306,6 @@ describe('AccessibilityManager', () => {
       // Simulate transition completion
       manager['handleTransitionComplete']();
 
-      expect(mockMainContent.setAttribute).toHaveBeenCalledWith('tabindex', '-1');
       expect(mockMainContent.focus).toHaveBeenCalled();
     });
 
@@ -378,47 +382,38 @@ describe('AccessibilityManager', () => {
       // Call the skip to main content method directly
       manager['skipToMainContent']();
 
-      expect(mockMainContent.setAttribute).toHaveBeenCalledWith('tabindex', '-1');
       expect(mockMainContent.focus).toHaveBeenCalled();
       expect(mockMainContent.scrollIntoView).toHaveBeenCalledWith({ behavior: 'smooth' });
     });
 
-    it('should navigate back when requested', () => {
+    it('respects reduced motion when skipping to main content', () => {
       const manager = new AccessibilityManager();
-      const mockHistory = {
-        back: jest.fn(),
-        forward: jest.fn(),
-        length: 2,
+      manager.updatePreferences({ reducedMotion: true });
+      const mockMainContent = {
+        focus: jest.fn(),
+        scrollIntoView: jest.fn(),
       };
-
-      Object.defineProperty(window, 'history', {
-        value: mockHistory,
+      Object.defineProperty(document, 'getElementById', {
+        value: jest.fn().mockReturnValue(mockMainContent),
         configurable: true,
       });
 
-      // Call the navigate back method directly
-      manager['navigateBack']();
+      manager['skipToMainContent']();
 
-      expect(mockHistory.back).toHaveBeenCalled();
+      expect(mockMainContent.scrollIntoView).toHaveBeenCalledWith({ behavior: 'auto' });
     });
+  });
 
-    it('should navigate forward when requested', () => {
+  describe('runtime preference changes', () => {
+    it('creates the announcer when announcements are turned on mid-session', () => {
+      mockLocalStorage.getItem.mockReturnValue(
+        JSON.stringify({ screenReaderAnnouncements: false })
+      );
       const manager = new AccessibilityManager();
-      const mockHistory = {
-        back: jest.fn(),
-        forward: jest.fn(),
-        length: 2,
-      };
+      expect(mockAppendChild).not.toHaveBeenCalled();
 
-      Object.defineProperty(window, 'history', {
-        value: mockHistory,
-        configurable: true,
-      });
-
-      // Call the navigate forward method directly
-      manager['navigateForward']();
-
-      expect(mockHistory.forward).toHaveBeenCalled();
+      manager.updatePreferences({ screenReaderAnnouncements: true });
+      expect(mockAppendChild).toHaveBeenCalled();
     });
   });
 

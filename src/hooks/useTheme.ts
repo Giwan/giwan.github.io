@@ -1,6 +1,13 @@
 import { useState, useEffect } from 'react';
 import isServer from "../utils/helpers/isServer";
 import { devConsole } from '../utils/isDev';
+import { ACCESSIBILITY_PREFERENCES_KEY, isReducedMotionEnabled } from '../utils/accessibilityPreferences';
+
+const prefersReducedMotion = () =>
+  isReducedMotionEnabled(
+    typeof localStorage !== "undefined" ? localStorage.getItem(ACCESSIBILITY_PREFERENCES_KEY) : null,
+    typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches
+  );
 
 export type Theme = 'light' | 'dark' | 'system';
 export type ThemeLimited = Exclude<Theme, 'system'>;
@@ -72,7 +79,7 @@ export const useTheme = () => {
       const isPageTransitioning = document.documentElement.hasAttribute(DATA_TRANSITION_ATTR);
 
       // Use view transition API if available and supported, but coordinate with page transitions
-      if (typeof document !== 'undefined' && 'startViewTransition' in document && !isPageTransitioning) {
+      if (typeof document !== 'undefined' && 'startViewTransition' in document && !isPageTransitioning && !prefersReducedMotion()) {
         try {
           (document as Document & {
             startViewTransition: (callback: () => void) => void;

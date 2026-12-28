@@ -14,9 +14,9 @@ export function ResultsTable({ view, status, error }: Props) {
   return (
     <section className="space-y-3" aria-labelledby="results-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="results-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="results-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           Applicants
-        </h3>
+        </h2>
         <p className="text-sm text-muted-foreground" aria-live="polite">
           {status === 'loading' ? 'Loading applicants…' : `${view.resultCount} result${view.resultCount === 1 ? '' : 's'}`}
         </p>

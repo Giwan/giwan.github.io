@@ -10,9 +10,9 @@ type Props = {
 export function HelperPanel({ rows, dividend, divisor }: Props) {
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="helpers-heading">
-      <h3 id="helpers-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+      <h2 id="helpers-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         The same inputs, other helpers
-      </h3>
+      </h2>
       <table className="mt-3 w-full text-sm">
         <caption className="sr-only">
           Pure helper results for {dividend} and {divisor}

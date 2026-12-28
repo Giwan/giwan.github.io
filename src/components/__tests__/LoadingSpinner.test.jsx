@@ -36,8 +36,8 @@ describe('LoadingSpinner', () => {
     
     // The component should have proper accessibility attributes
     const svg = container.querySelector('svg');
-    expect(svg.getAttribute('aria-label')).toBe('Loading');
-    
+    expect(svg.getAttribute('aria-hidden')).toBe('true');
+
     // Should have a screen reader only text
     const srOnly = container.querySelector('.sr-only');
     expect(srOnly).toBeInTheDocument();

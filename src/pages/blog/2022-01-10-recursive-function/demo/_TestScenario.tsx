@@ -14,7 +14,7 @@ export function TestScenario({ name, description, results }: Props) {
   return (
     <li className="border-b border-border py-1 last:border-0">
       <details>
-        <summary className="cursor-pointer">
+        <summary className="min-h-6 cursor-pointer">
           <span className={passed ? 'text-editorial' : 'bg-editorial px-1 text-editorial-foreground'}>
             {passed ? 'PASS' : 'FAIL'}
           </span>

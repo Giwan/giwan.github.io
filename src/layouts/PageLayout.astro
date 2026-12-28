@@ -82,7 +82,7 @@ const {
             >
                 <Header transition:name="header" />
                 <ConditionalContent client:load>
-                    <main id="main-content" role="main" transition:name="main-content" transition:animate="slide">
+                    <main id="main-content" tabindex="-1" role="main" transition:name="main-content" transition:animate="slide">
                         <slot />
                     </main>
                     <Footer transition:name="footer" />

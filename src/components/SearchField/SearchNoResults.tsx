@@ -22,7 +22,7 @@ const SearchNoResults = ({ noun, query = "", hidden = false, onClear }: TProps) 
         <button
             type="button"
             onClick={onClear}
-            className="focus-editorial inline-flex h-11 items-center rounded-none border border-border px-4 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial"
+            className="focus-editorial inline-flex h-11 items-center rounded-none border border-control-border px-4 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial"
             data-search-clear
         >
             Clear search

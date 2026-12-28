@@ -13,9 +13,9 @@ export function StatePanel({ state, products }: Props) {
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="state-panel-heading">
       <div className="flex items-baseline justify-between gap-4">
-        <h3 id="state-panel-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="state-panel-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           State
-        </h3>
+        </h2>
         <p className="text-sm text-muted-foreground">
           Badge (<code>totalItems</code>): <strong className="text-editorial">{totalItems(state)}</strong>
         </p>

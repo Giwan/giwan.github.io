@@ -1,5 +1,5 @@
 import { europeanCountries } from "../../data/countries";
-import type { TCardLabel, TCategory, TEuropeanCountry, TPricing, TRating, TTool } from "../../types/tools.d";
+import type { TCardLabel, TCategory, TEuropeanCountry, TPricing, TTool } from "../../types/tools.d";
 
 export const MAX_RATING = 5;
 
@@ -62,23 +62,12 @@ export const describePricing = (pricing: TPricing): string => {
     }
 };
 
-export const describeRating = (rating?: TRating): string =>
-    rating === undefined
-        ? ""
-        : ` Rated ${rating.stars} out of ${MAX_RATING} stars: ${rating.reason}`;
-
 /**
  * Orders tools from highest to lowest rating. Unrated tools come last, and
  * tools with equal ratings keep their original order.
  */
 export const sortByRating = (tools: readonly TTool[]): TTool[] =>
     [...tools].sort((a, b) => (b.rating?.stars ?? 0) - (a.rating?.stars ?? 0));
-
-export const formatAriaLabel = (tool: TTool): string => {
-    const separator = tool.description.trimEnd().endsWith(".") ? " " : ". ";
-    const alternative = describeAlternative(tool);
-    return `Visit ${tool.title}. ${tool.description.trimEnd()}${separator}${alternative && `${alternative}. `}${describePricing(tool.pricing)}${describeRating(tool.rating)}`;
-};
 
 export type TCountryGroup = {
     country: TEuropeanCountry;

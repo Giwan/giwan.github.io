@@ -20,9 +20,9 @@ export function TimelineChart({ entries, products }: Props) {
 
   return (
     <section className="mt-4" aria-labelledby="timeline-heading">
-      <h3 id="timeline-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+      <h2 id="timeline-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Timeline — displayed quantity
-      </h3>
+      </h2>
 
       <svg
         viewBox={`0 0 ${TIMELINE.width} ${TIMELINE.height}`}

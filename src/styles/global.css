@@ -14,7 +14,9 @@
   --font-heading: "Inter", "system-ui", "sans-serif";
 
   --color-border: hsl(20 10% 88%);
-  --color-input: hsl(20 10% 88%);
+  /* 3:1+ boundary for interactive controls (WCAG 1.4.11) */
+  --color-control-border: hsl(20 8% 44%);
+  --color-input: hsl(20 8% 44%);
   --color-ring: hsl(240 5.9% 10%);
   --color-background: hsl(36 33% 98%);
   --color-foreground: hsl(240 6% 10%);
@@ -25,7 +27,7 @@
   --color-secondary: hsl(36 20% 94%);
   --color-secondary-foreground: hsl(240 6% 10%);
 
-  --color-destructive: hsl(0 84.2% 60.2%);
+  --color-destructive: hsl(0 72% 42%);
   --color-destructive-foreground: hsl(36 33% 98%);
 
   --color-muted: hsl(36 20% 94%);
@@ -56,13 +58,14 @@
   --primary-foreground: 36 33% 98%;
   --ring: 240 5.9% 10%;
   --accent: 36 20% 94%;
-  --destructive: 0 84.2% 60.2%;
+  --destructive: 0 72% 42%;
 }
 
 .dark {
   color-scheme: dark;
   --color-border: hsl(240 3.7% 15.9%);
-  --color-input: hsl(240 3.7% 15.9%);
+  --color-control-border: hsl(240 5% 55%);
+  --color-input: hsl(240 5% 55%);
   --color-ring: hsl(240 4.9% 83.9%);
   --color-background: hsl(240 10% 3.9%);
   --color-foreground: hsl(0 0% 98%);
@@ -70,8 +73,8 @@
   --color-primary-foreground: hsl(240 5.9% 10%);
   --color-secondary: hsl(240 3.7% 15.9%);
   --color-secondary-foreground: hsl(0 0% 98%);
-  --color-destructive: hsl(0 62.8% 30.6%);
-  --color-destructive-foreground: hsl(0 0% 98%);
+  --color-destructive: hsl(0 75% 70%);
+  --color-destructive-foreground: hsl(240 10% 4%);
   --color-muted: hsl(240 3.7% 15.9%);
   --color-muted-foreground: hsl(240 5% 75%);
   --color-accent: hsl(240 3.7% 15.9%);
@@ -89,7 +92,7 @@
   --primary-foreground: 240 5.9% 10%;
   --ring: 240 4.9% 83.9%;
   --accent: 240 3.7% 15.9%;
-  --destructive: 0 62.8% 30.6%;
+  --destructive: 0 75% 70%;
 }
 
 /* Import accessibility enhancements */
@@ -148,5 +151,11 @@
   .focus-editorial:focus-visible {
     outline: 2px solid var(--color-editorial) !important;
     outline-offset: 3px !important;
+  }
+
+  /* Astro's github-dark highlighter bakes #6A737D comments into old posts.
+     That is 3.04:1 on #24292E and fails WCAG 1.4.3; #9AA5B1 is 5.86:1. */
+  .astro-code span[style*="6a737d" i] {
+    color: #9aa5b1 !important;
   }
 }

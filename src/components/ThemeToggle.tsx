@@ -41,7 +41,7 @@ export const ThemeToggle = () => {
         toggleTheme();
         document.removeEventListener('astro:after-swap', handleTransitionEnd);
       };
-      document.addEventListener('astro:after-swap', handleTransitionEnd);
+      document.addEventListener('astro:after-swap', handleTransitionEnd, { once: true });
     } else {
       // No page transition in progress, change theme immediately
       toggleTheme();
@@ -55,12 +55,8 @@ export const ThemeToggle = () => {
     setIsHydrated(true);
   }, []);
 
-  // Add transition:name for visual continuity
-  useEffect(() => {
-    if (buttonRef.current) {
-      buttonRef.current.style.viewTransitionName = 'theme-toggle';
-    }
-  }, []);
+  const buttonLabel = () =>
+    isHydrated ? getAriaLabel() : "Loading theme toggle";
 
   // Ensure disabled is always a boolean to prevent hydration mismatch
   const isDisabled = !isHydrated;
@@ -71,8 +67,8 @@ export const ThemeToggle = () => {
       variant="ghost"
       size="icon"
       onClick={handleThemeToggle}
-      aria-label={isHydrated ? getAriaLabel() : "Loading theme toggle"}
-      className="h-9 w-9"
+      aria-label={buttonLabel()}
+      className="focus-editorial h-9 w-9"
       disabled={isDisabled}
       style={{ viewTransitionName: 'theme-toggle' }}
     >

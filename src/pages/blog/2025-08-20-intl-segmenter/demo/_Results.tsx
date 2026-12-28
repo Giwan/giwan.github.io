@@ -13,9 +13,9 @@ export function Results({ rows, stats, error, isEmpty }: Props) {
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="results-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="results-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="results-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           Segments
-        </h3>
+        </h2>
         <p className="text-sm text-muted-foreground" aria-live="polite">
           <strong className="text-editorial">{stats.count}</strong> sentence{stats.count === 1 ? '' : 's'} ·{' '}
           {stats.characters} characters · {stats.averageLength} average

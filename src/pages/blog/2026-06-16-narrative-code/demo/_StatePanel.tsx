@@ -7,9 +7,9 @@ export function StatePanel({ view }: Props) {
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="discount-state-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="discount-state-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="discount-state-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           Domain state
-        </h3>
+        </h2>
         <p className="text-sm text-muted-foreground" aria-live="polite">
           Discount <strong className="font-mono text-editorial">{view.discount}</strong>
         </p>

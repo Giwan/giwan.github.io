@@ -10,12 +10,12 @@ export function StatePanel({ summary }: Props) {
 
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="state-heading">
-      <h3
+      <h2
         id="state-heading"
         className="text-sm font-semibold uppercase tracking-wide text-muted-foreground"
       >
         State, read from the pure model
-      </h3>
+      </h2>
 
       <table className="mt-3 w-full border-collapse text-sm">
         <caption className="sr-only">Page state derived by the page-number helpers</caption>

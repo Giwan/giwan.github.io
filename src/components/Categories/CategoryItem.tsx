@@ -21,7 +21,7 @@ const CategoryItem = ({ c, selectedCategory }: TProps) => {
                     "focus-editorial inline-flex h-9 items-center rounded-none border px-4 text-[11px] font-bold uppercase tracking-widest transition-colors",
                     isSelected
                         ? "border-primary bg-primary text-primary-foreground"
-                        : "border-border text-muted-foreground hover:border-editorial hover:text-editorial"
+                        : "border-control-border text-muted-foreground hover:border-editorial hover:text-editorial"
                 )}
             >
                 {c}

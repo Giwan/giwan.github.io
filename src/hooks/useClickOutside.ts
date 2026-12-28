@@ -8,15 +8,14 @@ export const useClickOutside = (
   useEffect(() => {
     if (!isOpen) return;
 
-    const handleClickOutside = (e: Event) => {
-      const target = e.target as Element;
-      const isExcluded = excludeSelectors.some(selector =>
+    const handleClickOutside = (event: Event) => {
+      const target = event.target;
+      if (!(target instanceof Element)) return;
+      const isExcluded = excludeSelectors.some((selector) =>
         target.closest(selector)
       );
 
-      if (!isExcluded) {
-        onClose();
-      }
+      if (!isExcluded) onClose();
     };
 
     document.addEventListener("click", handleClickOutside);

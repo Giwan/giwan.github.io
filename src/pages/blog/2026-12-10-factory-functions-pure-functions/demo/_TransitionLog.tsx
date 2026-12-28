@@ -12,9 +12,9 @@ export function TransitionLog({ entries }: Props) {
 
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="log-heading">
-      <h3 id="log-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+      <h2 id="log-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Transition log
-      </h3>
+      </h2>
 
       {entries.length === 0 ? (
         <p className="mt-3 text-sm text-muted-foreground">No transitions yet. Add a product to begin.</p>

@@ -10,7 +10,7 @@ type Props = {
 };
 
 const inputClass =
-  'focus-editorial rounded-none border border-border bg-background px-2 py-1 text-sm text-foreground';
+  'focus-editorial rounded-none border border-control-border bg-background px-2 py-1 text-sm text-foreground';
 
 export function Controls({
   magnitude,
@@ -21,7 +21,7 @@ export function Controls({
   onNegativeChange,
 }: Props) {
   return (
-    <fieldset className="rounded-none border border-border p-4">
+    <fieldset className="rounded-none border border-control-border p-4">
       <legend className="px-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Dividend and divisor
       </legend>
@@ -61,7 +61,7 @@ export function Controls({
         <label className="flex items-center gap-2 text-sm text-muted-foreground">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-[var(--color-editorial)]"
+            className="h-6 w-6 accent-[var(--color-editorial)]"
             checked={negative}
             onChange={(event) => onNegativeChange(event.target.checked)}
           />

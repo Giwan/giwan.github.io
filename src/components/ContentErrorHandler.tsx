@@ -81,15 +81,15 @@ const ContentErrorHandler: React.FC<ContentErrorHandlerProps> = ({
   const getContentTypeIcon = () => {
     switch (contentType) {
       case 'page':
-        return <FileText className="h-8 w-8 text-gray-400" />;
+        return <FileText className="h-8 w-8 text-muted-foreground" />;
       case 'image':
-        return <Image className="h-8 w-8 text-gray-400" />;
+        return <Image className="h-8 w-8 text-muted-foreground" />;
       case 'search':
-        return <Search className="h-8 w-8 text-gray-400" />;
+        return <Search className="h-8 w-8 text-muted-foreground" />;
       case 'api':
-        return <WifiOff className="h-8 w-8 text-gray-400" />;
+        return <WifiOff className="h-8 w-8 text-muted-foreground" />;
       default:
-        return <AlertTriangle className="h-8 w-8 text-gray-400" />;
+        return <AlertTriangle className="h-8 w-8 text-muted-foreground" />;
     }
   };
 
@@ -165,22 +165,22 @@ const ContentErrorHandler: React.FC<ContentErrorHandlerProps> = ({
     const errorMessage = getErrorMessage();
     
     return (
-      <div className="flex flex-col items-center justify-center p-8 text-center">
-        <div className="mb-4">
+      <div role="alert" className="flex flex-col items-center justify-center p-8 text-center">
+        <div className="mb-4" aria-hidden="true">
           {getContentTypeIcon()}
         </div>
         
-        <h2 className="text-xl font-semibold text-gray-900 dark:text-gray-100 mb-2">
+        <h2 className="text-xl font-semibold text-foreground mb-2">
           {errorMessage.title}
         </h2>
         
-        <p className="text-gray-600 dark:text-gray-400 mb-6 max-w-md">
+        <p className="text-muted-foreground mb-6 max-w-md">
           {errorMessage.description}
         </p>
 
         {/* Network Status */}
-        <div className="mb-4 flex items-center text-sm text-gray-500 dark:text-gray-400">
-          <div className={`w-2 h-2 rounded-full mr-2 ${
+        <div className="mb-4 flex items-center text-sm text-muted-foreground">
+          <div aria-hidden="true" className={`w-2 h-2 rounded-full mr-2 ${
             networkStatus.isOnline ? 'bg-green-500' : 'bg-red-500'
           }`} />
           {networkStatus.isOnline ? 'Online' : 'Offline'}
@@ -192,17 +192,17 @@ const ContentErrorHandler: React.FC<ContentErrorHandlerProps> = ({
         {/* Action Buttons */}
         <div className="flex flex-wrap gap-3 justify-center">
           <button
-            onClick={handleRetry}
-            disabled={isRetrying}
-            className="inline-flex items-center px-4 py-2 bg-blue-500 hover:bg-blue-600 disabled:bg-blue-400 disabled:cursor-not-allowed text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+            onClick={isRetrying ? undefined : handleRetry}
+            aria-disabled={isRetrying}
+            className="focus-editorial inline-flex min-h-9 items-center px-4 py-2 bg-primary hover:bg-primary/90 text-primary-foreground font-medium rounded-lg transition-colors"
           >
-            <RefreshCw className={`h-4 w-4 mr-2 ${isRetrying ? 'animate-spin' : ''}`} />
+            <RefreshCw className={`h-4 w-4 mr-2 ${isRetrying ? 'animate-spin' : ''}`} aria-hidden="true" />
             {isRetrying ? 'Retrying...' : 'Try Again'}
           </button>
 
           <button
             onClick={() => window.history.back()}
-            className="inline-flex items-center px-4 py-2 bg-gray-500 hover:bg-gray-600 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+            className="focus-editorial inline-flex min-h-9 items-center px-4 py-2 bg-secondary hover:bg-accent text-secondary-foreground font-medium rounded-lg transition-colors"
           >
             Go Back
           </button>
@@ -210,7 +210,7 @@ const ContentErrorHandler: React.FC<ContentErrorHandlerProps> = ({
           {onFallback && (
             <button
               onClick={onFallback}
-              className="inline-flex items-center px-4 py-2 bg-green-500 hover:bg-green-600 text-white font-medium rounded-lg transition-colors focus:outline-none focus:ring-2 focus:ring-green-500 focus:ring-offset-2 dark:focus:ring-offset-gray-900"
+              className="focus-editorial inline-flex min-h-9 items-center px-4 py-2 bg-editorial hover:bg-editorial/90 text-editorial-foreground font-medium rounded-lg transition-colors"
             >
               Show Alternative
             </button>
@@ -219,7 +219,7 @@ const ContentErrorHandler: React.FC<ContentErrorHandlerProps> = ({
 
         {/* Additional Content */}
         {children && (
-          <div className="mt-6 pt-6 border-t border-gray-200 dark:border-gray-700 w-full max-w-md">
+          <div className="mt-6 pt-6 border-t border-border w-full max-w-md">
             {children}
           </div>
         )}

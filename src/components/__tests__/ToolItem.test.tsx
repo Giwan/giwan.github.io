@@ -13,14 +13,15 @@ const baseTool: TTool = {
 };
 
 describe("ToolItem", () => {
-    it("shows a Free badge and formatted aria label for free tools", () => {
+    it("derives an accessible name from its content, including visible text and new-tab notice", () => {
         render(<ToolItem tool={baseTool} />);
 
-        expect(screen.getByText("Free")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Free tool/ })).toHaveAttribute(
-            "href",
-            "https://example.com/"
-        );
+        const link = screen.getByRole("link", { name: /Example Tool/ });
+        expect(link).toHaveAttribute("href", "https://example.com/");
+        expect(link).not.toHaveAttribute("aria-label");
+        expect(link).toHaveTextContent("Read More");
+        expect(link).toHaveTextContent("(opens in a new tab)");
+        expect(link).toHaveTextContent("Free");
     });
 
     it("shows a Free plan badge, not a Free one, for tools with paid options", () => {
@@ -31,34 +32,34 @@ describe("ToolItem", () => {
         expect(screen.queryByText(/Rate:/)).not.toBeInTheDocument();
     });
 
-    it("shows formatted paid pricing without a Free badge", () => {
+    it("keeps paid pricing visible and readable without overriding paragraph text", () => {
         render(
             <ToolItem
                 tool={{ ...baseTool, pricing: { kind: "paid", amount: 10, currency: "USD" } }}
             />
         );
 
-        expect(screen.queryByText("Free")).not.toBeInTheDocument();
-        expect(screen.getByText("Rate: USD 10")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Pricing starts at USD 10/ }))
-            .toBeInTheDocument();
+        const price = screen.getByText("Rate: USD 10");
+        expect(price).not.toHaveAttribute("aria-label");
+        expect(screen.getByRole("link", { name: /Rate: USD 10/ })).toBeInTheDocument();
     });
 
-    it("shows stars with their reason and announces them only for rated tools", () => {
+    it("announces star ratings once without hiding the visible reason", () => {
         const { rerender } = render(
             <ToolItem tool={{ ...baseTool, rating: { stars: 4, reason: "Works with many models." } }} />
         );
 
         expect(screen.getByText("★★★★")).toBeInTheDocument();
         expect(screen.getByText("☆")).toBeInTheDocument();
-        expect(screen.getByRole("link", { name: /Rated 4 out of 5 stars: Works with many models/ }))
+        expect(screen.getByRole("link", { name: /Rated 4 out of 5 stars/ }))
             .toBeInTheDocument();
-        expect(screen.getByText("Works with many models.")).toBeInTheDocument();
+        expect(screen.getByRole("link", { name: /Works with many models/ }))
+            .toBeInTheDocument();
 
         rerender(<ToolItem tool={baseTool} />);
 
         expect(screen.queryByText(/[★☆]/)).not.toBeInTheDocument();
-        expect(screen.getByRole("link").getAttribute("aria-label")).not.toMatch(/Rated/);
+        expect(screen.getByRole("link").getAttribute("aria-label")).toBeNull();
     });
 
     it("renders label chips", () => {

@@ -13,9 +13,9 @@ export function TestPanel() {
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="tests-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="tests-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="tests-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           Tests — same scenarios as Jest
-        </h3>
+        </h2>
         <p className="text-sm">
           <strong className={passedCount === assertionCount ? 'text-editorial' : 'bg-editorial px-1 text-editorial-foreground'}>
             {scenarioCount}/{runs.length} scenarios · {passedCount}/{assertionCount} assertions

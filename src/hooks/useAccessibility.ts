@@ -22,18 +22,19 @@ export const useAccessibility = (): UseAccessibilityReturn => {
     accessibilityManager.getPreferences()
   );
 
-  // Update local state when preferences change
+  // Keep local state in sync with system and cross-tab preference changes
   useEffect(() => {
-    const updatePreferences = () => {
+    const syncPreferences = () => {
       setPreferences(accessibilityManager.getPreferences());
     };
 
-    // Listen for system reduced motion changes
     const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-    mediaQuery.addEventListener('change', updatePreferences);
+    mediaQuery.addEventListener('change', syncPreferences);
+    window.addEventListener('storage', syncPreferences);
 
     return () => {
-      mediaQuery.removeEventListener('change', updatePreferences);
+      mediaQuery.removeEventListener('change', syncPreferences);
+      window.removeEventListener('storage', syncPreferences);
     };
   }, []);
 

@@ -15,9 +15,9 @@ export function TracePanel({ result, strategy }: Props) {
   return (
     <section className="rounded-none border border-border p-4" aria-labelledby="trace-heading">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <h3 id="trace-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+        <h2 id="trace-heading" className="text-sm font-semibold uppercase tracking-wide text-muted-foreground">
           Call trace — {strategyName}
-        </h3>
+        </h2>
         <p aria-live="polite" className="text-sm">
           <strong className={result.passed ? 'text-editorial' : 'bg-editorial px-1 text-editorial-foreground'}>
             {result.passed ? 'PASS' : 'FAIL'}

@@ -15,7 +15,7 @@ type Props = {
 };
 
 const buttonClass =
-  'focus-editorial rounded-none border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial disabled:cursor-not-allowed disabled:opacity-50';
+  'focus-editorial rounded-none border border-control-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial disabled:cursor-not-allowed disabled:opacity-50';
 
 export function Controls({
   mode,
@@ -32,7 +32,7 @@ export function Controls({
   const modes: ApiMode[] = ['instant', 'slow'];
 
   return (
-    <fieldset className="rounded-none border border-border p-4">
+    <fieldset className="rounded-none border border-control-border p-4">
       <legend className="px-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Controls
       </legend>
@@ -71,7 +71,7 @@ export function Controls({
         <label className="flex items-center gap-2 text-muted-foreground">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-[var(--color-editorial)]"
+            className="h-6 w-6 accent-[var(--color-editorial)]"
             checked={failNext}
             onChange={(event) => onFailNextChange(event.target.checked)}
           />

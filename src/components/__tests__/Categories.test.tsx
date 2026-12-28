@@ -47,7 +47,7 @@ describe('Categories Component', () => {
     expect(frameworksLink).toHaveClass('bg-primary');
 
     // Non-selected category should have neutral outlined styling
-    expect(designLink).toHaveClass('border-border');
+    expect(designLink).toHaveClass('border-control-border');
   });
 
   it('renders proper navigation structure', () => {

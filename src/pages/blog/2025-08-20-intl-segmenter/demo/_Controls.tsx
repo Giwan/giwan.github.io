@@ -12,7 +12,7 @@ type Props = {
 };
 
 const buttonClass =
-  'focus-editorial rounded-none border border-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial';
+  'focus-editorial rounded-none border border-control-border bg-background px-3 py-1.5 text-sm font-medium text-foreground transition-colors hover:border-editorial hover:text-editorial';
 
 export function Controls({
   text,
@@ -24,7 +24,7 @@ export function Controls({
   onReset,
 }: Props) {
   return (
-    <fieldset className="rounded-none border border-border p-4">
+    <fieldset className="rounded-none border border-control-border p-4">
       <legend className="px-1 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
         Input and settings
       </legend>
@@ -36,7 +36,7 @@ export function Controls({
         id="segment-text"
         aria-label="Text to segment"
         rows={8}
-        className="focus-editorial mt-2 w-full rounded-none border border-border bg-background p-3 font-mono text-sm text-foreground"
+        className="focus-editorial mt-2 w-full rounded-none border border-control-border bg-background p-3 font-mono text-sm text-foreground"
         value={text}
         onChange={(event) => onTextChange(event.target.value)}
       />
@@ -49,7 +49,7 @@ export function Controls({
           <select
             id="segment-locale"
             aria-label="Locale"
-            className="focus-editorial mt-1 rounded-none border border-border bg-background px-2 py-1.5 text-sm"
+            className="focus-editorial mt-1 rounded-none border border-control-border bg-background px-2 py-1.5 text-sm"
             value={locale}
             onChange={(event) => onLocaleChange(event.target.value)}
           >
@@ -64,7 +64,7 @@ export function Controls({
         <label className="flex items-center gap-2 text-sm text-muted-foreground">
           <input
             type="checkbox"
-            className="h-4 w-4 accent-[var(--color-editorial)]"
+            className="h-6 w-6 accent-[var(--color-editorial)]"
             checked={protectAbbreviations}
             onChange={(event) => onProtectAbbreviationsChange(event.target.checked)}
           />

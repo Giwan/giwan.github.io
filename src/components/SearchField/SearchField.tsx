@@ -41,7 +41,7 @@ const SearchField = ({ id, label, status = "", ...inputProps }: TProps) => (
                 aria-describedby={`${id}-keys`}
                 aria-keyshortcuts="/"
                 data-search-field
-                className="focus-editorial h-14 w-full rounded-none border border-border bg-background pl-12 pr-4 text-lg text-foreground"
+                className="focus-editorial h-14 w-full rounded-none border border-control-border bg-background pl-12 pr-4 text-lg text-foreground"
             />
         </div>
         <SearchKeyHints id={`${id}-keys`} />

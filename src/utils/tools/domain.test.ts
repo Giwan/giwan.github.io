@@ -1,8 +1,8 @@
 import {
     groupByCountry,
     labelsOf,
+    describeAlternative,
     describePricing,
-    formatAriaLabel,
     formatPrice,
     slugFromUrl,
     sortByRating,
@@ -65,25 +65,7 @@ describe("tool domain rules", () => {
         expect(tools.map((tool) => tool.title)).toEqual(["a", "b", "c", "d", "e", "f"]);
     });
 
-    it("describes a tool for screen readers", () => {
-        const tool: TTool = {
-            title: "GitHub Copilot",
-            url: "https://github.com/features/copilot",
-            description: "AI code completion.",
-            pricing: { kind: "paid", amount: 10, currency: "USD" },
-            category: "IDE",
-            labels: ["ai-powered"],
-        };
-
-        expect(formatAriaLabel(tool)).toBe(
-            "Visit GitHub Copilot. AI code completion. Pricing starts at USD 10."
-        );
-        expect(formatAriaLabel({ ...tool, rating: { stars: 4, reason: "Works well." } })).toBe(
-            "Visit GitHub Copilot. AI code completion. Pricing starts at USD 10. Rated 4 out of 5 stars: Works well."
-        );
-    });
-
-    it("tells screen readers which tools a European tool can replace", () => {
+    it("describes which tools a European tool can replace, or returns an empty string", () => {
         const tool: TTool = {
             title: "Example",
             url: "https://example.com",
@@ -92,12 +74,12 @@ describe("tool domain rules", () => {
             category: "Hosting",
             labels: ["hosting"],
             europeanCountry: "SE",
-            alternativeTo: ["Netlify", "GitHub Pages"],
         };
 
-        expect(formatAriaLabel(tool)).toBe(
-            "Visit Example. Hosts static sites. European alternative to Netlify and GitHub Pages. Free tool."
+        expect(describeAlternative({ ...tool, alternativeTo: ["Netlify", "GitHub Pages"] })).toBe(
+            "European alternative to Netlify and GitHub Pages"
         );
+        expect(describeAlternative({ ...tool, alternativeTo: [] })).toBe("");
     });
 
     describe("labelsOf", () => {
